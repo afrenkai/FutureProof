@@ -1,0 +1,8 @@
+{"id":"lower_stability","replacement":"reflexive"}
+{"id":"upper_stability","replacement":"reflexive"}
+{"id":"map_transport","replacement":"reflexive"}
+{"id":"chunk_composition","replacement":"reflexive"}
+{"id":"map_length","replacement":"reflexive"}
+{"id":"append_length","replacement":"reflexive"}
+{"id":"map_fusion","replacement":"reflexive"}
+{"id":"arithmetic","replacement":"assumption"}

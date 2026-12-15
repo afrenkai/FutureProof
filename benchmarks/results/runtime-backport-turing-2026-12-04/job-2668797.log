@@ -1,0 +1,431 @@
+Loading cmake/3.31.8/dmx7o2x
+  Loading requirement: glibc/2.31/nm2n32h gcc-runtime/12.1.0/usjy2ic
+    nghttp2/1.65.0/i6td2ex zlib-ng/2.1.5/lovduqa openssl/3.4.1/kmahmzy
+    curl/8.15.0/t4vs6pm glibc/2.39/thy5vqo gcc-runtime/15.1.0/pld5ncw
+    gmake/4.4.1/2j56t47 ncurses/6.5-20250705/t2t6syg
+
+Loading libuv/1.49.2/advcgfx
+  Loading requirement: gcc-runtime/13.2.0/yimvxxm
+
+Loading openssl/3.6.1/6geqbdk
+  Loading requirement: gcc-runtime/15.1.0/smvwocl zlib-ng/2.3.3/uhtudix
+2026-12-04T20:12:19.174Z sfp-j8-w8 stock round=warmup wall=4.928 cpu=25.428
+2026-12-04T20:12:23.343Z sfp-j8-w8 patched round=warmup wall=4.075 cpu=19.813
+2026-12-04T20:12:27.633Z sfp-j16-w16 stock round=warmup wall=4.203 cpu=32.922
+2026-12-04T20:12:31.281Z sfp-j16-w16 patched round=warmup wall=3.545 cpu=23.399
+2026-12-04T20:12:35.562Z sfp-j32-w32 stock round=warmup wall=4.190 cpu=39.047
+2026-12-04T20:12:39.224Z sfp-j32-w32 patched round=warmup wall=3.571 cpu=28.254
+2026-12-04T20:12:45.911Z native-j32 stock round=warmup wall=6.597 cpu=31.480
+2026-12-04T20:12:52.067Z native-j32 patched round=warmup wall=6.066 cpu=16.338
+2026-12-04T20:12:56.843Z sfp-j8-w8 stock round=1 wall=4.676 cpu=24.517
+2026-12-04T20:13:01.144Z sfp-j8-w8 patched round=1 wall=4.212 cpu=20.179
+2026-12-04T20:13:05.299Z sfp-j16-w16 stock round=1 wall=4.065 cpu=32.651
+2026-12-04T20:13:08.952Z sfp-j16-w16 patched round=1 wall=3.564 cpu=23.102
+2026-12-04T20:13:13.128Z sfp-j32-w32 stock round=1 wall=4.083 cpu=38.882
+2026-12-04T20:13:17.142Z sfp-j32-w32 patched round=1 wall=3.910 cpu=29.613
+2026-12-04T20:13:23.835Z native-j32 stock round=1 wall=6.604 cpu=32.742
+2026-12-04T20:13:29.973Z native-j32 patched round=1 wall=6.045 cpu=16.300
+2026-12-04T20:13:33.716Z sfp-j16-w16 patched round=2 wall=3.652 cpu=23.611
+2026-12-04T20:13:37.909Z sfp-j16-w16 stock round=2 wall=4.102 cpu=33.190
+2026-12-04T20:13:41.875Z sfp-j32-w32 patched round=2 wall=3.874 cpu=30.196
+2026-12-04T20:13:46.290Z sfp-j32-w32 stock round=2 wall=4.324 cpu=39.737
+2026-12-04T20:13:52.431Z native-j32 patched round=2 wall=6.048 cpu=16.604
+2026-12-04T20:13:59.204Z native-j32 stock round=2 wall=6.620 cpu=32.670
+2026-12-04T20:14:03.562Z sfp-j8-w8 patched round=2 wall=4.258 cpu=20.459
+2026-12-04T20:14:08.563Z sfp-j8-w8 stock round=2 wall=4.906 cpu=25.617
+2026-12-04T20:14:12.619Z sfp-j32-w32 stock round=3 wall=3.962 cpu=39.269
+2026-12-04T20:14:16.527Z sfp-j32-w32 patched round=3 wall=3.817 cpu=29.643
+2026-12-04T20:14:23.372Z native-j32 stock round=3 wall=6.657 cpu=32.914
+2026-12-04T20:14:29.544Z native-j32 patched round=3 wall=6.082 cpu=16.356
+2026-12-04T20:14:34.443Z sfp-j8-w8 stock round=3 wall=4.806 cpu=24.783
+2026-12-04T20:14:38.648Z sfp-j8-w8 patched round=3 wall=4.105 cpu=19.614
+2026-12-04T20:14:43.114Z sfp-j16-w16 stock round=3 wall=4.374 cpu=34.757
+2026-12-04T20:14:46.850Z sfp-j16-w16 patched round=3 wall=3.641 cpu=23.430
+2026-12-04T20:14:53.094Z native-j32 patched round=4 wall=6.150 cpu=16.958
+2026-12-04T20:14:59.846Z native-j32 stock round=4 wall=6.651 cpu=32.142
+2026-12-04T20:15:04.336Z sfp-j8-w8 patched round=4 wall=4.332 cpu=20.508
+2026-12-04T20:15:09.451Z sfp-j8-w8 stock round=4 wall=5.019 cpu=26.048
+2026-12-04T20:15:13.138Z sfp-j16-w16 patched round=4 wall=3.557 cpu=23.301
+2026-12-04T20:15:17.423Z sfp-j16-w16 stock round=4 wall=4.197 cpu=33.465
+2026-12-04T20:15:21.186Z sfp-j32-w32 patched round=4 wall=3.660 cpu=29.178
+2026-12-04T20:15:25.331Z sfp-j32-w32 stock round=4 wall=4.052 cpu=39.898
+2026-12-04T20:15:30.303Z sfp-j8-w8 stock round=5 wall=4.833 cpu=25.257
+2026-12-04T20:15:34.490Z sfp-j8-w8 patched round=5 wall=4.093 cpu=20.253
+2026-12-04T20:15:38.825Z sfp-j16-w16 stock round=5 wall=4.243 cpu=33.767
+2026-12-04T20:15:42.438Z sfp-j16-w16 patched round=5 wall=3.522 cpu=23.235
+2026-12-04T20:15:46.531Z sfp-j32-w32 stock round=5 wall=3.998 cpu=38.120
+2026-12-04T20:15:50.681Z sfp-j32-w32 patched round=5 wall=4.053 cpu=30.621
+2026-12-04T20:15:57.497Z native-j32 stock round=5 wall=6.725 cpu=36.196
+2026-12-04T20:16:03.702Z native-j32 patched round=5 wall=6.109 cpu=16.482
+2026-12-04T20:16:07.421Z sfp-j16-w16 patched round=6 wall=3.630 cpu=23.240
+2026-12-04T20:16:11.642Z sfp-j16-w16 stock round=6 wall=4.124 cpu=32.124
+2026-12-04T20:16:15.468Z sfp-j32-w32 patched round=6 wall=3.733 cpu=29.734
+2026-12-04T20:16:20.127Z sfp-j32-w32 stock round=6 wall=4.566 cpu=39.706
+2026-12-04T20:16:26.296Z native-j32 patched round=6 wall=6.078 cpu=16.439
+2026-12-04T20:16:32.975Z native-j32 stock round=6 wall=6.588 cpu=31.734
+2026-12-04T20:16:37.104Z sfp-j8-w8 patched round=6 wall=4.035 cpu=19.695
+2026-12-04T20:16:41.851Z sfp-j8-w8 stock round=6 wall=4.655 cpu=24.063
+2026-12-04T20:16:46.108Z sfp-j32-w32 stock round=7 wall=4.163 cpu=38.797
+2026-12-04T20:16:49.978Z sfp-j32-w32 patched round=7 wall=3.754 cpu=28.655
+2026-12-04T20:16:56.693Z native-j32 stock round=7 wall=6.625 cpu=31.122
+2026-12-04T20:17:02.851Z native-j32 patched round=7 wall=6.066 cpu=16.088
+2026-12-04T20:17:07.620Z sfp-j8-w8 stock round=7 wall=4.677 cpu=24.696
+2026-12-04T20:17:11.837Z sfp-j8-w8 patched round=7 wall=4.122 cpu=19.924
+2026-12-04T20:17:16.015Z sfp-j16-w16 stock round=7 wall=4.080 cpu=32.942
+2026-12-04T20:17:19.592Z sfp-j16-w16 patched round=7 wall=3.491 cpu=23.269
+2026-12-04T20:17:25.777Z native-j32 patched round=8 wall=6.091 cpu=15.950
+2026-12-04T20:17:32.569Z native-j32 stock round=8 wall=6.702 cpu=34.406
+2026-12-04T20:17:36.658Z sfp-j8-w8 patched round=8 wall=3.991 cpu=19.523
+2026-12-04T20:17:41.533Z sfp-j8-w8 stock round=8 wall=4.761 cpu=25.033
+2026-12-04T20:17:45.285Z sfp-j16-w16 patched round=8 wall=3.591 cpu=23.133
+2026-12-04T20:17:49.437Z sfp-j16-w16 stock round=8 wall=4.056 cpu=32.927
+2026-12-04T20:17:53.499Z sfp-j32-w32 patched round=8 wall=3.966 cpu=30.146
+2026-12-04T20:17:57.667Z sfp-j32-w32 stock round=8 wall=4.072 cpu=39.279
+{
+  "summaries": [
+    {
+      "id": "sfp-j8-w8",
+      "threads": 8,
+      "workers": 8,
+      "source": "WideSFP.lean",
+      "variant": "stock",
+      "wallSeconds": 4.783517617499456,
+      "checkedConstructionSeconds": 3.5554145,
+      "cpuSeconds": 24.907896,
+      "userSeconds": 23.248172500000003,
+      "systemSeconds": 1.6730395,
+      "peakRssKiB": 1017932
+    },
+    {
+      "id": "sfp-j8-w8",
+      "threads": 8,
+      "workers": 8,
+      "source": "WideSFP.lean",
+      "variant": "patched",
+      "wallSeconds": 4.1135882250382565,
+      "checkedConstructionSeconds": 2.8969880000000003,
+      "cpuSeconds": 20.051417,
+      "userSeconds": 19.260604999999998,
+      "systemSeconds": 0.7720795,
+      "peakRssKiB": 1031874
+    },
+    {
+      "id": "sfp-j16-w16",
+      "threads": 16,
+      "workers": 16,
+      "source": "WideSFP.lean",
+      "variant": "stock",
+      "wallSeconds": 4.113093464518897,
+      "checkedConstructionSeconds": 2.8949865,
+      "cpuSeconds": 33.06626,
+      "userSeconds": 25.9626345,
+      "systemSeconds": 7.1879455,
+      "peakRssKiB": 1081620
+    },
+    {
+      "id": "sfp-j16-w16",
+      "threads": 16,
+      "workers": 16,
+      "source": "WideSFP.lean",
+      "variant": "patched",
+      "wallSeconds": 3.5774975230451673,
+      "checkedConstructionSeconds": 2.3435259999999998,
+      "cpuSeconds": 23.254358,
+      "userSeconds": 22.100045,
+      "systemSeconds": 1.1682605000000001,
+      "peakRssKiB": 1100610
+    },
+    {
+      "id": "sfp-j32-w32",
+      "threads": 32,
+      "workers": 32,
+      "source": "WideSFP.lean",
+      "variant": "stock",
+      "wallSeconds": 4.077815591532271,
+      "checkedConstructionSeconds": 2.857997,
+      "cpuSeconds": 39.274356,
+      "userSeconds": 25.386462,
+      "systemSeconds": 13.651530000000001,
+      "peakRssKiB": 1160590
+    },
+    {
+      "id": "sfp-j32-w32",
+      "threads": 32,
+      "workers": 32,
+      "source": "WideSFP.lean",
+      "variant": "patched",
+      "wallSeconds": 3.845528784499038,
+      "checkedConstructionSeconds": 2.5905185,
+      "cpuSeconds": 29.6886255,
+      "userSeconds": 27.449472999999998,
+      "systemSeconds": 2.2244444999999997,
+      "peakRssKiB": 1162966
+    },
+    {
+      "id": "native-j32",
+      "threads": 32,
+      "source": "WideNativeDeclarations.lean",
+      "variant": "stock",
+      "wallSeconds": 6.637854389497079,
+      "checkedConstructionSeconds": 5.5302595,
+      "cpuSeconds": 32.705922,
+      "userSeconds": 14.098177,
+      "systemSeconds": 18.498555000000003,
+      "peakRssKiB": 1113038
+    },
+    {
+      "id": "native-j32",
+      "threads": 32,
+      "source": "WideNativeDeclarations.lean",
+      "variant": "patched",
+      "wallSeconds": 6.079664608987514,
+      "checkedConstructionSeconds": 4.9271675,
+      "cpuSeconds": 16.397787,
+      "userSeconds": 15.492812,
+      "systemSeconds": 0.904975,
+      "peakRssKiB": 1115342
+    }
+  ],
+  "comparisons": [
+    {
+      "group": "sfp-j8-w8",
+      "metric": "wallSeconds",
+      "speedup": 1.162857669706347,
+      "confidence95": {
+        "lower": 1.1221241950864589,
+        "upper": 1.1803440333348985,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j8-w8",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.227279678065632,
+      "confidence95": {
+        "lower": 1.1689150285830896,
+        "upper": 1.2578662017467581,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j8-w8",
+      "metric": "cpuSeconds",
+      "speedup": 1.2422012868217742,
+      "confidence95": {
+        "lower": 1.221586150192874,
+        "upper": 1.2710158264892186,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j8-w8",
+      "metric": "userSeconds",
+      "speedup": 1.2070323076559644,
+      "confidence95": {
+        "lower": 1.1848527083560019,
+        "upper": 1.2342572979474846,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j8-w8",
+      "metric": "systemSeconds",
+      "speedup": 2.1669264628836795,
+      "confidence95": {
+        "lower": 1.9933775810122947,
+        "upper": 2.283815527728459,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j8-w8",
+      "metric": "peakRssKiB",
+      "speedup": 0.9864886604372239,
+      "confidence95": {
+        "lower": 0.9803779772378348,
+        "upper": 0.9937192370296006,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j16-w16",
+      "metric": "wallSeconds",
+      "speedup": 1.1497124562696637,
+      "confidence95": {
+        "lower": 1.1296753355681497,
+        "upper": 1.1877965210258443,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j16-w16",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.2353123029144972,
+      "confidence95": {
+        "lower": 1.2021162128595266,
+        "upper": 1.2904883026336176,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j16-w16",
+      "metric": "cpuSeconds",
+      "speedup": 1.4219382018630657,
+      "confidence95": {
+        "lower": 1.4081783624415072,
+        "upper": 1.4501596398499048,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j16-w16",
+      "metric": "userSeconds",
+      "speedup": 1.1747774495481795,
+      "confidence95": {
+        "lower": 1.1284897266585336,
+        "upper": 1.205445095543746,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j16-w16",
+      "metric": "systemSeconds",
+      "speedup": 6.152690688420946,
+      "confidence95": {
+        "lower": 5.893000588528604,
+        "upper": 6.851989561099617,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j16-w16",
+      "metric": "peakRssKiB",
+      "speedup": 0.9827459318014555,
+      "confidence95": {
+        "lower": 0.9556801935554823,
+        "upper": 0.998090233697992,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j32-w32",
+      "metric": "wallSeconds",
+      "speedup": 1.0604043865097459,
+      "confidence95": {
+        "lower": 1.024646045362446,
+        "upper": 1.1303635673934922,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j32-w32",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.1032528816142406,
+      "confidence95": {
+        "lower": 1.0376573198577494,
+        "upper": 1.195036018974759,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j32-w32",
+      "metric": "cpuSeconds",
+      "speedup": 1.3228755234896272,
+      "confidence95": {
+        "lower": 1.2942229108694112,
+        "upper": 1.350579377785264,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j32-w32",
+      "metric": "userSeconds",
+      "speedup": 0.9248433294147397,
+      "confidence95": {
+        "lower": 0.8923221263467402,
+        "upper": 0.9402990983017658,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j32-w32",
+      "metric": "systemSeconds",
+      "speedup": 6.13705129527844,
+      "confidence95": {
+        "lower": 5.755890593717819,
+        "upper": 7.2704080073349635,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j32-w32",
+      "metric": "peakRssKiB",
+      "speedup": 0.9979569480105179,
+      "confidence95": {
+        "lower": 0.9818807581974902,
+        "upper": 1.009648458998349,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "native-j32",
+      "metric": "wallSeconds",
+      "speedup": 1.0918125943467996,
+      "confidence95": {
+        "lower": 1.0866651750911052,
+        "upper": 1.0986502819293504,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "native-j32",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.122401359401725,
+      "confidence95": {
+        "lower": 1.115117962888614,
+        "upper": 1.1294745609418353,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "native-j32",
+      "metric": "cpuSeconds",
+      "speedup": 1.9945326768788982,
+      "confidence95": {
+        "lower": 1.9352348582159289,
+        "upper": 2.095524308295436,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "native-j32",
+      "metric": "userSeconds",
+      "speedup": 0.909981803174272,
+      "confidence95": {
+        "lower": 0.889889159313736,
+        "upper": 0.9278440337702053,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "native-j32",
+      "metric": "systemSeconds",
+      "speedup": 20.440956932511952,
+      "confidence95": {
+        "lower": 19.755589057417502,
+        "upper": 22.27196020186181,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "native-j32",
+      "metric": "peakRssKiB",
+      "speedup": 0.9979342659022973,
+      "confidence95": {
+        "lower": 0.9958532078552705,
+        "upper": 1.003365874929277,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Lean and documentation outputs
+/paper/fp.pdf
+/paper/fp.aux
+/paper/fp.bbl
+/paper/fp.blg
+/paper/fp.fdb_latexmk
+/paper/fp.fls
+/paper/fp.log
+/paper/fp.out
+/paper/fp.synctex.gz
+/paper/fp.toc
+.lake/
+.toolchains/
+blueprint/.venv/
+blueprint/web/
+blueprint/print/
+blueprint/lean_decls
+blueprint/src/*.paux
+blueprint/*.log
+docs/.venv/
+docs/_build/
+
+docs/node_modules/
+docs/_static/reference.js
+**/.ruff_cache/
+**/.pytest_cache/

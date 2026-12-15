@@ -1,0 +1,699 @@
+{
+  "source": "https://github.com/leanprover-community/mathlib4/commit/31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "checkout": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+  "families": {
+    "lower": "Nat.nthRoot.pow_go_le",
+    "root": "Nat.nthRoot.lt_pow_go_succ",
+    "stirling": "Stirling.log_stirlingSeq_sdiff_le"
+  },
+  "toolchain": "Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)",
+  "cpu": "Ryzen 5 PRO 4650U",
+  "threads": 12,
+  "affinity": "Cpus_allowed_list:\t0-11",
+  "protocol": "Warm Lean LSP. Rotating order, one discarded warmup each. Each correction must clear an observed proof failure and pass the transitive axiom audit. Time through diagnostics. Cycle includes broken and fixed documents. Both exclude finding the edit. Ratios equal baseline median divided by target median. Intervals resample paired rounds, not proofs.",
+  "scope": "Three reconstructed edits from a single Mathlib migration. Adapted binders and proof layout. One closing theorem per family. Boundaries and fixes chosen by the researcher.",
+  "modes": {
+    "local": "Lean local facts",
+    "declarations": "Lean separate theorems",
+    "staged": "DSL whole lemma",
+    "factored": "Lean conditional helper for whole lemma",
+    "focused": "DSL geometric sum",
+    "helper": "Lean conditional helper for geometric sum"
+  },
+  "default": {
+    "reportDelayMs": 200,
+    "lower": {
+      "family": "lower",
+      "rounds": 8,
+      "warmups": 1,
+      "correction": {
+        "ms": {
+          "local": 298.0964255,
+          "declarations": 223.248619,
+          "staged": 229.691331,
+          "factored": 232.1057835
+        },
+        "comparisons": [
+          {
+            "target": "staged",
+            "baseline": "local",
+            "speedup": 1.2978131312234853,
+            "lower": 1.2473743173342977,
+            "upper": 1.321881976376804,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "declarations",
+            "speedup": 0.97195056525664,
+            "lower": 0.952106025826763,
+            "upper": 1.0131557278976604,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "factored",
+            "speedup": 1.0105117267137957,
+            "lower": 0.9829232597163543,
+            "upper": 1.0510837043343813,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          }
+        ]
+      },
+      "cycle": {
+        "ms": {
+          "local": 526.025438,
+          "declarations": 461.77601000000004,
+          "staged": 448.6742445,
+          "factored": 468.84401449999996
+        },
+        "comparisons": [
+          {
+            "target": "staged",
+            "baseline": "local",
+            "speedup": 1.172399451156818,
+            "lower": 1.1538264902077178,
+            "upper": 1.211215912757996,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "declarations",
+            "speedup": 1.0292010643815772,
+            "lower": 1.0110736301486596,
+            "upper": 1.055090343137567,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "factored",
+            "speedup": 1.0449541515860288,
+            "lower": 1.0006249858875738,
+            "upper": 1.100510007609499,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          }
+        ]
+      }
+    },
+    "root": {
+      "family": "root",
+      "rounds": 8,
+      "warmups": 1,
+      "correction": {
+        "ms": {
+          "local": 238.92499,
+          "declarations": 233.23062950000002,
+          "staged": 224.58643949999998,
+          "factored": 223.278616
+        },
+        "comparisons": [
+          {
+            "target": "staged",
+            "baseline": "local",
+            "speedup": 1.0638442398032675,
+            "lower": 1.009004945794548,
+            "upper": 1.0933149334161736,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "declarations",
+            "speedup": 1.0384893674758133,
+            "lower": 0.9599146871822186,
+            "upper": 1.0726934594003263,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "factored",
+            "speedup": 0.994176747701635,
+            "lower": 0.939202996233138,
+            "upper": 1.0766120919100253,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          }
+        ]
+      },
+      "cycle": {
+        "ms": {
+          "local": 474.99105299999997,
+          "declarations": 469.0402275,
+          "staged": 447.892415,
+          "factored": 468.84234200000003
+        },
+        "comparisons": [
+          {
+            "target": "staged",
+            "baseline": "local",
+            "speedup": 1.0605025606428276,
+            "lower": 1.020534004177635,
+            "upper": 1.1065767385069782,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "declarations",
+            "speedup": 1.047216277373217,
+            "lower": 1.0029593645952681,
+            "upper": 1.0905603893315292,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "factored",
+            "speedup": 1.046774462568204,
+            "lower": 1.0219221526319648,
+            "upper": 1.0694423886197453,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          }
+        ]
+      }
+    },
+    "stirling": {
+      "family": "stirling",
+      "rounds": 12,
+      "warmups": 1,
+      "correction": {
+        "ms": {
+          "local": 1858.7949294999999,
+          "declarations": 765.945014,
+          "staged": 718.464237,
+          "factored": 811.6917504999999,
+          "focused": 373.604066,
+          "helper": 413.6686635
+        },
+        "comparisons": [
+          {
+            "target": "staged",
+            "baseline": "local",
+            "speedup": 2.5871780859427798,
+            "lower": 2.4294239974745078,
+            "upper": 2.992731796073421,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "declarations",
+            "speedup": 1.0660864863618813,
+            "lower": 1.0169409133130172,
+            "upper": 1.0957115652724847,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "factored",
+            "speedup": 1.1297594350545244,
+            "lower": 1.1148325758627842,
+            "upper": 1.1812527007400524,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "focused",
+            "speedup": 0.5200037061830817,
+            "lower": 0.4870072105043116,
+            "upper": 0.5455982398948611,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "helper",
+            "speedup": 0.5757679258014341,
+            "lower": 0.5459082917876847,
+            "upper": 0.6133546614332052,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "local",
+            "speedup": 4.975307012584815,
+            "lower": 4.5164016620859435,
+            "upper": 5.879122388210951,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "declarations",
+            "speedup": 2.0501517079313585,
+            "lower": 1.8951112318561878,
+            "upper": 2.185326192376397,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "staged",
+            "speedup": 1.9230632168762318,
+            "lower": 1.8328504875541825,
+            "upper": 2.0533576884097218,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "factored",
+            "speedup": 2.172598813472228,
+            "lower": 2.083011003068906,
+            "upper": 2.335115106032504,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "helper",
+            "speedup": 1.1072381195658614,
+            "lower": 1.041184657593504,
+            "upper": 1.215622963454267,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          }
+        ]
+      },
+      "cycle": {
+        "ms": {
+          "local": 3909.0897225,
+          "declarations": 1809.042501,
+          "staged": 2514.615811,
+          "factored": 2561.741918,
+          "focused": 2472.5336660000003,
+          "helper": 2542.1968159999997
+        },
+        "comparisons": [
+          {
+            "target": "staged",
+            "baseline": "local",
+            "speedup": 1.5545475000196758,
+            "lower": 1.4298306530386637,
+            "upper": 1.688230182711693,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "declarations",
+            "speedup": 0.7194110897921177,
+            "lower": 0.647439838999142,
+            "upper": 0.7547770797161055,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "factored",
+            "speedup": 1.0187408775503002,
+            "lower": 0.9251031507504243,
+            "upper": 1.049068412079577,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "focused",
+            "speedup": 0.9832649803536927,
+            "lower": 0.885858009127827,
+            "upper": 1.055987682058793,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "helper",
+            "speedup": 1.0109682778893494,
+            "lower": 0.9055468061045966,
+            "upper": 1.0756711109518526,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "local",
+            "speedup": 1.5810056608143266,
+            "lower": 1.4871103909647556,
+            "upper": 1.7311820033161527,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "declarations",
+            "speedup": 0.7316553565584493,
+            "lower": 0.6808251591676806,
+            "upper": 0.7650657056769344,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "staged",
+            "speedup": 1.0170198471222758,
+            "lower": 0.9469807432321206,
+            "upper": 1.1288490815639312,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "factored",
+            "speedup": 1.0360796915434194,
+            "lower": 0.9709041971791115,
+            "upper": 1.071721987499895,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "helper",
+            "speedup": 1.0281748034244964,
+            "lower": 0.9778307468909695,
+            "upper": 1.110470191962964,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          }
+        ]
+      }
+    }
+  },
+  "immediate": {
+    "reportDelayMs": 0,
+    "lower": {
+      "family": "lower",
+      "rounds": 8,
+      "warmups": 1,
+      "correction": {
+        "ms": {
+          "local": 336.9807895,
+          "declarations": 231.8129915,
+          "staged": 222.049492,
+          "factored": 222.558105
+        },
+        "comparisons": [
+          {
+            "target": "staged",
+            "baseline": "local",
+            "speedup": 1.5175931566643712,
+            "lower": 1.4799379740629182,
+            "upper": 1.6787906494460576,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "declarations",
+            "speedup": 1.0439699249570904,
+            "lower": 0.9739307525645398,
+            "upper": 1.168928248334112,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "factored",
+            "speedup": 1.0022905389038226,
+            "lower": 0.9210213192303651,
+            "upper": 1.070743815515426,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          }
+        ]
+      },
+      "cycle": {
+        "ms": {
+          "local": 522.778665,
+          "declarations": 350.24521849999996,
+          "staged": 391.2963815,
+          "factored": 401.7571995
+        },
+        "comparisons": [
+          {
+            "target": "staged",
+            "baseline": "local",
+            "speedup": 1.3360171208227747,
+            "lower": 1.3016654192456973,
+            "upper": 1.4398629866005244,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "declarations",
+            "speedup": 0.8950893365212476,
+            "lower": 0.8648019548428783,
+            "upper": 0.943202897365778,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "factored",
+            "speedup": 1.0267337458115493,
+            "lower": 1.0103296985069528,
+            "upper": 1.0688031091687795,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          }
+        ]
+      }
+    },
+    "root": {
+      "family": "root",
+      "rounds": 8,
+      "warmups": 1,
+      "correction": {
+        "ms": {
+          "local": 168.1813715,
+          "declarations": 97.098874,
+          "staged": 88.2730525,
+          "factored": 97.89338000000001
+        },
+        "comparisons": [
+          {
+            "target": "staged",
+            "baseline": "local",
+            "speedup": 1.9052402373872819,
+            "lower": 1.6696522435505976,
+            "upper": 2.1364806106032916,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "declarations",
+            "speedup": 1.0999831913595601,
+            "lower": 0.9670261014364436,
+            "upper": 1.1836427279858401,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "factored",
+            "speedup": 1.1089837411026429,
+            "lower": 0.9169405413916922,
+            "upper": 1.1628619606458228,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          }
+        ]
+      },
+      "cycle": {
+        "ms": {
+          "local": 306.3382865,
+          "declarations": 195.605454,
+          "staged": 230.634649,
+          "factored": 229.86193550000002
+        },
+        "comparisons": [
+          {
+            "target": "staged",
+            "baseline": "local",
+            "speedup": 1.328240521657264,
+            "lower": 1.2912921035137923,
+            "upper": 1.4444739646564453,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "declarations",
+            "speedup": 0.8481182461010012,
+            "lower": 0.8227305983727415,
+            "upper": 0.9276213304569039,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "factored",
+            "speedup": 0.9966496209335832,
+            "lower": 0.9712137101979547,
+            "upper": 1.1798258883904553,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          }
+        ]
+      }
+    },
+    "stirling": {
+      "family": "stirling",
+      "rounds": 12,
+      "warmups": 1,
+      "correction": {
+        "ms": {
+          "local": 1786.1240644999998,
+          "declarations": 830.0030750000001,
+          "staged": 712.2610864999999,
+          "factored": 796.434493,
+          "focused": 357.23869,
+          "helper": 407.1604365
+        },
+        "comparisons": [
+          {
+            "target": "staged",
+            "baseline": "local",
+            "speedup": 2.5076816610561807,
+            "lower": 2.384684530134356,
+            "upper": 2.594651786088226,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "declarations",
+            "speedup": 1.1653073440788067,
+            "lower": 1.075174968604009,
+            "upper": 1.2158606579894555,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "factored",
+            "speedup": 1.1181777414144891,
+            "lower": 1.0743249915470154,
+            "upper": 1.1491980401093609,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "focused",
+            "speedup": 0.5015558153758553,
+            "lower": 0.475705698088797,
+            "upper": 0.5208400322515511,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "helper",
+            "speedup": 0.5716449265826907,
+            "lower": 0.5471391658863487,
+            "upper": 0.6030303013165295,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "local",
+            "speedup": 4.999805772717394,
+            "lower": 4.8819709095054975,
+            "upper": 5.272257764848385,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "declarations",
+            "speedup": 2.323385171410185,
+            "lower": 2.1775040665821885,
+            "upper": 2.4049642243397544,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "staged",
+            "speedup": 1.9937960429202108,
+            "lower": 1.919975305425502,
+            "upper": 2.1021400500721694,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "factored",
+            "speedup": 2.229418356113667,
+            "lower": 2.172995728194381,
+            "upper": 2.3446311967207083,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "helper",
+            "speedup": 1.1397433925759832,
+            "lower": 1.1074552484679727,
+            "upper": 1.2086538826168118,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          }
+        ]
+      },
+      "cycle": {
+        "ms": {
+          "local": 3679.7452105,
+          "declarations": 1826.3794765,
+          "staged": 2499.7437815000003,
+          "factored": 2456.013949,
+          "focused": 2375.033039,
+          "helper": 2521.918477
+        },
+        "comparisons": [
+          {
+            "target": "staged",
+            "baseline": "local",
+            "speedup": 1.4720489506696268,
+            "lower": 1.444600932905219,
+            "upper": 1.5093561037552738,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "declarations",
+            "speedup": 0.7306266706278433,
+            "lower": 0.7032746940761735,
+            "upper": 0.76659051346859,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "factored",
+            "speedup": 0.9825062741135175,
+            "lower": 0.9668154308201409,
+            "upper": 1.0110059084898824,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "focused",
+            "speedup": 0.9501105899640777,
+            "lower": 0.9266436178354267,
+            "upper": 0.9728162386156183,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "staged",
+            "baseline": "helper",
+            "speedup": 1.0088707873439309,
+            "lower": 0.9892136575358053,
+            "upper": 1.032617675748219,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "local",
+            "speedup": 1.5493448512401937,
+            "lower": 1.52182610936182,
+            "upper": 1.5851004424866542,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "declarations",
+            "speedup": 0.7689911872842793,
+            "lower": 0.7364361193412485,
+            "upper": 0.8064992465678195,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "staged",
+            "speedup": 1.0525090558540227,
+            "lower": 1.0279433672109195,
+            "upper": 1.0791635325087854,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "factored",
+            "speedup": 1.034096750937872,
+            "lower": 1.0216937206213732,
+            "upper": 1.0685180290816436,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          },
+          {
+            "target": "focused",
+            "baseline": "helper",
+            "speedup": 1.0618456398660652,
+            "lower": 1.0400989990185985,
+            "upper": 1.0847201456143918,
+            "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+          }
+        ]
+      }
+    }
+  }
+}

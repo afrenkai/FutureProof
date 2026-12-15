@@ -1,0 +1,351 @@
+{
+  "toolchain": "Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)",
+  "affinity": "Cpus_allowed_list:\t0-11",
+  "threads": 8,
+  "workload": "forwardTransport",
+  "rounds": 12,
+  "warmups": 1,
+  "medianFixedMs": {
+    "serial": 217.523302,
+    "fifo": 220.6323635,
+    "radix": 214.3479185,
+    "native": 223.571401
+  },
+  "comparisons": [
+    {
+      "baseline": "serial",
+      "speedup": 1.0148141559863106,
+      "lower": 0.9958142138876428,
+      "upper": 1.0357228543933492,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "baseline": "fifo",
+      "speedup": 1.0293188991242759,
+      "lower": 1.0070780298787956,
+      "upper": 1.0475698927686683,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "baseline": "native",
+      "speedup": 1.0430304271884032,
+      "lower": 1.0189100314879218,
+      "upper": 1.0506906960296722,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    }
+  ],
+  "edits": [
+    {
+      "brokenNs": 7255386690,
+      "fixedNs": 218248874,
+      "mode": "serial",
+      "round": 0
+    },
+    {
+      "brokenNs": 205856957,
+      "fixedNs": 224213614,
+      "mode": "fifo",
+      "round": 0
+    },
+    {
+      "brokenNs": 205308843,
+      "fixedNs": 216075223,
+      "mode": "radix",
+      "round": 0
+    },
+    {
+      "brokenNs": 220642604,
+      "fixedNs": 258071796,
+      "mode": "native",
+      "round": 0
+    },
+    {
+      "brokenNs": 206426693,
+      "fixedNs": 223916274,
+      "mode": "fifo",
+      "round": 1
+    },
+    {
+      "brokenNs": 204872616,
+      "fixedNs": 211753526,
+      "mode": "radix",
+      "round": 1
+    },
+    {
+      "brokenNs": 213003616,
+      "fixedNs": 224028411,
+      "mode": "native",
+      "round": 1
+    },
+    {
+      "brokenNs": 209334231,
+      "fixedNs": 221629474,
+      "mode": "serial",
+      "round": 1
+    },
+    {
+      "brokenNs": 205117945,
+      "fixedNs": 221038477,
+      "mode": "radix",
+      "round": 2
+    },
+    {
+      "brokenNs": 212356226,
+      "fixedNs": 225638389,
+      "mode": "native",
+      "round": 2
+    },
+    {
+      "brokenNs": 205036266,
+      "fixedNs": 220044744,
+      "mode": "serial",
+      "round": 2
+    },
+    {
+      "brokenNs": 205164705,
+      "fixedNs": 221222479,
+      "mode": "fifo",
+      "round": 2
+    },
+    {
+      "brokenNs": 230288758,
+      "fixedNs": 223732334,
+      "mode": "native",
+      "round": 3
+    },
+    {
+      "brokenNs": 206853853,
+      "fixedNs": 214978702,
+      "mode": "serial",
+      "round": 3
+    },
+    {
+      "brokenNs": 203882473,
+      "fixedNs": 223612873,
+      "mode": "fifo",
+      "round": 3
+    },
+    {
+      "brokenNs": 204790215,
+      "fixedNs": 215184980,
+      "mode": "radix",
+      "round": 3
+    },
+    {
+      "brokenNs": 204206342,
+      "fixedNs": 213681889,
+      "mode": "serial",
+      "round": 4
+    },
+    {
+      "brokenNs": 1128777985,
+      "fixedNs": 216216047,
+      "mode": "fifo",
+      "round": 4
+    },
+    {
+      "brokenNs": 204783577,
+      "fixedNs": 223890008,
+      "mode": "radix",
+      "round": 4
+    },
+    {
+      "brokenNs": 232327853,
+      "fixedNs": 223334171,
+      "mode": "native",
+      "round": 4
+    },
+    {
+      "brokenNs": 208000361,
+      "fixedNs": 219306211,
+      "mode": "fifo",
+      "round": 5
+    },
+    {
+      "brokenNs": 204221893,
+      "fixedNs": 213985308,
+      "mode": "radix",
+      "round": 5
+    },
+    {
+      "brokenNs": 216230080,
+      "fixedNs": 215877660,
+      "mode": "native",
+      "round": 5
+    },
+    {
+      "brokenNs": 206841655,
+      "fixedNs": 225905796,
+      "mode": "serial",
+      "round": 5
+    },
+    {
+      "brokenNs": 203772573,
+      "fixedNs": 215820631,
+      "mode": "radix",
+      "round": 6
+    },
+    {
+      "brokenNs": 227514872,
+      "fixedNs": 226369911,
+      "mode": "native",
+      "round": 6
+    },
+    {
+      "brokenNs": 208823251,
+      "fixedNs": 214855802,
+      "mode": "serial",
+      "round": 6
+    },
+    {
+      "brokenNs": 211321967,
+      "fixedNs": 218768110,
+      "mode": "fifo",
+      "round": 6
+    },
+    {
+      "brokenNs": 214837811,
+      "fixedNs": 215946194,
+      "mode": "native",
+      "round": 7
+    },
+    {
+      "brokenNs": 206368214,
+      "fixedNs": 213183339,
+      "mode": "serial",
+      "round": 7
+    },
+    {
+      "brokenNs": 207523966,
+      "fixedNs": 216188432,
+      "mode": "fifo",
+      "round": 7
+    },
+    {
+      "brokenNs": 203618515,
+      "fixedNs": 214461394,
+      "mode": "radix",
+      "round": 7
+    },
+    {
+      "brokenNs": 204135271,
+      "fixedNs": 214354980,
+      "mode": "serial",
+      "round": 8
+    },
+    {
+      "brokenNs": 205724189,
+      "fixedNs": 223187548,
+      "mode": "fifo",
+      "round": 8
+    },
+    {
+      "brokenNs": 205134797,
+      "fixedNs": 212885178,
+      "mode": "radix",
+      "round": 8
+    },
+    {
+      "brokenNs": 217105295,
+      "fixedNs": 213609452,
+      "mode": "native",
+      "round": 8
+    },
+    {
+      "brokenNs": 207326447,
+      "fixedNs": 223765932,
+      "mode": "fifo",
+      "round": 9
+    },
+    {
+      "brokenNs": 204745824,
+      "fixedNs": 209622438,
+      "mode": "radix",
+      "round": 9
+    },
+    {
+      "brokenNs": 215992257,
+      "fixedNs": 221880729,
+      "mode": "native",
+      "round": 9
+    },
+    {
+      "brokenNs": 208568954,
+      "fixedNs": 215001860,
+      "mode": "serial",
+      "round": 9
+    },
+    {
+      "brokenNs": 203889667,
+      "fixedNs": 214234443,
+      "mode": "radix",
+      "round": 10
+    },
+    {
+      "brokenNs": 216666531,
+      "fixedNs": 224033072,
+      "mode": "native",
+      "round": 10
+    },
+    {
+      "brokenNs": 205799364,
+      "fixedNs": 220636902,
+      "mode": "serial",
+      "round": 10
+    },
+    {
+      "brokenNs": 203971544,
+      "fixedNs": 221500353,
+      "mode": "fifo",
+      "round": 10
+    },
+    {
+      "brokenNs": 225541682,
+      "fixedNs": 224275736,
+      "mode": "native",
+      "round": 11
+    },
+    {
+      "brokenNs": 207185810,
+      "fixedNs": 222450498,
+      "mode": "serial",
+      "round": 11
+    },
+    {
+      "brokenNs": 205560544,
+      "fixedNs": 220042248,
+      "mode": "fifo",
+      "round": 11
+    },
+    {
+      "brokenNs": 204363258,
+      "fixedNs": 213220134,
+      "mode": "radix",
+      "round": 11
+    },
+    {
+      "brokenNs": 204672027,
+      "fixedNs": 220682716,
+      "mode": "serial",
+      "round": 12
+    },
+    {
+      "brokenNs": 204153964,
+      "fixedNs": 217800080,
+      "mode": "fifo",
+      "round": 12
+    },
+    {
+      "brokenNs": 204444015,
+      "fixedNs": 219580068,
+      "mode": "radix",
+      "round": 12
+    },
+    {
+      "brokenNs": 218753228,
+      "fixedNs": 223410468,
+      "mode": "native",
+      "round": 12
+    }
+  ]
+}

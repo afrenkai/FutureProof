@@ -1,0 +1,49 @@
+{
+  "startedAtUtc": "2026-12-04T20:12:13.574Z",
+  "hostname": "compute-4-01.int.turing.wpi.edu",
+  "cpu": "Intel(R) Xeon(R) 6767P",
+  "affinity": "pid 2762051's current affinity list: 1,3,5,7,11,15,17,19,21,23,27,33,35,39,43,47,49,51,53,63,65,69,73,81,85,93,97,101,105,109,121,123",
+  "groups": [
+    {
+      "id": "sfp-j8-w8",
+      "threads": 8,
+      "workers": 8,
+      "source": "WideSFP.lean"
+    },
+    {
+      "id": "sfp-j16-w16",
+      "threads": 16,
+      "workers": 16,
+      "source": "WideSFP.lean"
+    },
+    {
+      "id": "sfp-j32-w32",
+      "threads": 32,
+      "workers": 32,
+      "source": "WideSFP.lean"
+    },
+    {
+      "id": "native-j32",
+      "threads": 32,
+      "source": "WideNativeDeclarations.lean"
+    }
+  ],
+  "toolchains": {
+    "stock": "/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/stock",
+    "patched": "/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1"
+  },
+  "project": "/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/project",
+  "rounds": 8,
+  "measuredProcesses": 64,
+  "jobId": "2668797",
+  "memoryPolicy": "interleave=all",
+  "sourceScope": "Same cleaned-up SFP compiler and unchanged 64-leaf fixtures for both variants. Both toolchains are compiled from Lean 4.35.0 with the same release configuration; the candidate backports upstream PR 13254 in runtime/object.cpp only.",
+  "order": "One excluded warmup per case; eight measured rounds alternate variant order and rotate group order through two full cycles.",
+  "timingScope": "Fresh taskset-pinned lake env lean through exit, including imports, completed kernel checks and the existing axiom audit. The measurement wrapper startup is excluded.",
+  "limitations": [
+    "Thread limits are not physical-core counts; consult the recorded CPU topology and affinity.",
+    "CPU frequency and unrelated machine activity are uncontrolled.",
+    "Both source builds disable optional LLVM support; this is not a comparison against the differently configured official release binary.",
+    "Synthetic arithmetic-padded workload; pointwise intervals without a multiple-comparison adjustment."
+  ]
+}

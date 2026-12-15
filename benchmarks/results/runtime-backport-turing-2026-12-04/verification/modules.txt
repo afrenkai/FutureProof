@@ -1,0 +1,14 @@
+Currently Loaded Modulefiles:
+ 1) wpi-scripts/stable <aL>          11) gmake/4.4.1/2j56t47 <aL>           
+ 2) slurm/current                    12) ncurses/6.5-20250705/t2t6syg <aL>  
+ 3) glibc/2.31/nm2n32h <aL>          13) cmake/3.31.8/dmx7o2x               
+ 4) gcc-runtime/12.1.0/usjy2ic <aL>  14) pkgconf/2.5.1/szyoawy              
+ 5) nghttp2/1.65.0/i6td2ex <aL>      15) gcc-runtime/13.2.0/yimvxxm <aL>    
+ 6) zlib-ng/2.1.5/lovduqa <aL>       16) libuv/1.49.2/advcgfx               
+ 7) openssl/3.4.1/kmahmzy <aL>       17) gcc-runtime/15.1.0/smvwocl <aL>    
+ 8) curl/8.15.0/t4vs6pm <aL>         18) zlib-ng/2.3.3/uhtudix <aL>         
+ 9) glibc/2.39/thy5vqo <aL>          19) openssl/3.6.1/6geqbdk              
+10) gcc-runtime/15.1.0/pld5ncw <aL>  
+
+Key:
+<module-tag>  <aL>=auto-loaded  

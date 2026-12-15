@@ -1,0 +1,1451 @@
+{
+  "schemaVersion": 1,
+  "startedAtUtc": "2026-11-02T17:05:44.751Z",
+  "rounds": 10,
+  "threads": 4,
+  "proofWorkers": 4,
+  "cases": [
+    {
+      "id": "sfp-sequential",
+      "source": "benchmarks/proof-controls/SFP.lean",
+      "frontend": "SFP",
+      "imports": "SFP",
+      "solver": "DSL simplify goal",
+      "layout": "local",
+      "parallel": false
+    },
+    {
+      "id": "sfp-parallel",
+      "source": "benchmarks/proof-controls/SFP.lean",
+      "frontend": "SFP",
+      "imports": "SFP",
+      "solver": "DSL simplify goal",
+      "layout": "local",
+      "parallel": true
+    },
+    {
+      "id": "lean-basic-have-shared",
+      "source": "benchmarks/proof-controls/BasicHaveShared.lean",
+      "frontend": "Lean",
+      "imports": "SFP",
+      "solver": "simp only + direct bound; unfold/split joins",
+      "layout": "local"
+    },
+    {
+      "id": "lean-basic-have-minimal",
+      "source": "benchmarks/proof-controls/BasicHaveMinimal.lean",
+      "frontend": "Lean",
+      "imports": "Lean fixture only",
+      "solver": "simp only + direct bound; unfold/split joins",
+      "layout": "local"
+    },
+    {
+      "id": "lean-basic-declarations-shared",
+      "source": "benchmarks/proof-controls/BasicDeclarationsShared.lean",
+      "frontend": "Lean",
+      "imports": "SFP",
+      "solver": "simp only + direct bound; unfold/split joins",
+      "layout": "separate declarations"
+    },
+    {
+      "id": "lean-basic-declarations-minimal",
+      "source": "benchmarks/proof-controls/BasicDeclarationsMinimal.lean",
+      "frontend": "Lean",
+      "imports": "Lean fixture only",
+      "solver": "simp only + direct bound; unfold/split joins",
+      "layout": "separate declarations"
+    },
+    {
+      "id": "lean-matched-have-shared",
+      "source": "benchmarks/proof-controls/MatchedHaveShared.lean",
+      "frontend": "Lean",
+      "imports": "SFP",
+      "solver": "same simp rules and named conditionals",
+      "layout": "local"
+    },
+    {
+      "id": "lean-matched-have-minimal",
+      "source": "benchmarks/proof-controls/MatchedHaveMinimal.lean",
+      "frontend": "Lean",
+      "imports": "Lean fixture only",
+      "solver": "same simp rules and named conditionals",
+      "layout": "local"
+    },
+    {
+      "id": "lean-matched-declarations-shared",
+      "source": "benchmarks/proof-controls/MatchedDeclarationsShared.lean",
+      "frontend": "Lean",
+      "imports": "SFP",
+      "solver": "same simp rules and named conditionals",
+      "layout": "separate declarations"
+    },
+    {
+      "id": "lean-matched-declarations-minimal",
+      "source": "benchmarks/proof-controls/MatchedDeclarationsMinimal.lean",
+      "frontend": "Lean",
+      "imports": "Lean fixture only",
+      "solver": "same simp rules and named conditionals",
+      "layout": "separate declarations"
+    }
+  ],
+  "warmupsPerMode": 1,
+  "linterPolicy": "unusedSimpArgs and unusedVariables disabled in every measured source",
+  "order": "ten-mode cyclic rotation; one occurrence in every position per ten rounds",
+  "cachePolicy": "warm OS/file caches; new Lean process per sample; no forced cache eviction",
+  "timingScope": "lake env lean command, including Lake setup, process startup, imports, proof construction, axiom audit and completed kernel checking; uv/Python startup excluded",
+  "sourceArchive": "sources.tar.gz: SFP compiler, measured inputs, toolchain/package pins and measurement scripts; dependency packages use the existing checkout",
+  "limitations": [
+    "Synthetic arithmetic padding; this does not establish representative proof-repair or model-generation performance.",
+    "Shared controls activate the SFP import and its parser/elaborator extensions; the contrast includes both loading and per-expression dispatch.",
+    "Matched controls use the same named simp rules, local evidence wildcard and named if branches. Native separate declarations have their natural smaller local contexts.",
+    "DSL recipes additionally manage proof jobs, auxiliary declarations, dependency reconstruction and diagnostics.",
+    "Every case uses the same precompiled native audit command and three-axiom whitelist.",
+    "CPU budgets are four Lean threads by default; proofWorkers applies only to SFP. No CPU affinity or frequency lock is imposed.",
+    "Bootstrap intervals are pointwise descriptions of this small run, without multiple-comparison adjustment."
+  ],
+  "measuredAtUtc": "2026-11-02T17:12:04.677Z",
+  "workload": "same decision-tree correctness theorem; eight padded leaves and seven joins",
+  "arithmeticPadding": true,
+  "cpu": "AMD Ryzen 5 PRO 4650U with Radeon Graphics",
+  "availableLogicalCpus": 12,
+  "platform": "linux 7.2.9-2-cachyos",
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "resourceScope": "RUSAGE_CHILDREN waited descendant CPU; peak RSS is the largest child peak, not aggregate concurrent memory",
+  "summaries": [
+    {
+      "id": "sfp-sequential",
+      "source": "benchmarks/proof-controls/SFP.lean",
+      "frontend": "SFP",
+      "imports": "SFP",
+      "solver": "DSL simplify goal",
+      "layout": "local",
+      "parallel": false,
+      "medianWallSeconds": 3.863960388000123,
+      "minWallSeconds": 3.696411295008147,
+      "maxWallSeconds": 4.517683341982774,
+      "medianUserSeconds": 2.700551,
+      "medianSystemSeconds": 1.258305,
+      "medianPeakRssKiB": 1633334
+    },
+    {
+      "id": "sfp-parallel",
+      "source": "benchmarks/proof-controls/SFP.lean",
+      "frontend": "SFP",
+      "imports": "SFP",
+      "solver": "DSL simplify goal",
+      "layout": "local",
+      "parallel": true,
+      "medianWallSeconds": 3.192474315481377,
+      "minWallSeconds": 3.079872615984641,
+      "maxWallSeconds": 3.3844995999825187,
+      "medianUserSeconds": 3.4198775,
+      "medianSystemSeconds": 1.321717,
+      "medianPeakRssKiB": 1660460
+    },
+    {
+      "id": "lean-basic-have-shared",
+      "source": "benchmarks/proof-controls/BasicHaveShared.lean",
+      "frontend": "Lean",
+      "imports": "SFP",
+      "solver": "simp only + direct bound; unfold/split joins",
+      "layout": "local",
+      "medianWallSeconds": 3.657206067495281,
+      "minWallSeconds": 3.5100748560216743,
+      "maxWallSeconds": 3.790800032002153,
+      "medianUserSeconds": 2.533048,
+      "medianSystemSeconds": 1.2783265,
+      "medianPeakRssKiB": 1625634
+    },
+    {
+      "id": "lean-basic-have-minimal",
+      "source": "benchmarks/proof-controls/BasicHaveMinimal.lean",
+      "frontend": "Lean",
+      "imports": "Lean fixture only",
+      "solver": "simp only + direct bound; unfold/split joins",
+      "layout": "local",
+      "medianWallSeconds": 3.600836990503012,
+      "minWallSeconds": 3.48212849299307,
+      "maxWallSeconds": 3.738345386023866,
+      "medianUserSeconds": 2.4866564999999996,
+      "medianSystemSeconds": 1.2682120000000001,
+      "medianPeakRssKiB": 1594764
+    },
+    {
+      "id": "lean-basic-declarations-shared",
+      "source": "benchmarks/proof-controls/BasicDeclarationsShared.lean",
+      "frontend": "Lean",
+      "imports": "SFP",
+      "solver": "simp only + direct bound; unfold/split joins",
+      "layout": "separate declarations",
+      "medianWallSeconds": 3.0018661610083655,
+      "minWallSeconds": 2.9254124309809413,
+      "maxWallSeconds": 3.0793482800072525,
+      "medianUserSeconds": 2.910559,
+      "medianSystemSeconds": 1.274102,
+      "medianPeakRssKiB": 1642066
+    },
+    {
+      "id": "lean-basic-declarations-minimal",
+      "source": "benchmarks/proof-controls/BasicDeclarationsMinimal.lean",
+      "frontend": "Lean",
+      "imports": "Lean fixture only",
+      "solver": "simp only + direct bound; unfold/split joins",
+      "layout": "separate declarations",
+      "medianWallSeconds": 3.0145923384843627,
+      "minWallSeconds": 2.8919278829998802,
+      "maxWallSeconds": 3.252144737984054,
+      "medianUserSeconds": 2.8769405,
+      "medianSystemSeconds": 1.30329,
+      "medianPeakRssKiB": 1606792
+    },
+    {
+      "id": "lean-matched-have-shared",
+      "source": "benchmarks/proof-controls/MatchedHaveShared.lean",
+      "frontend": "Lean",
+      "imports": "SFP",
+      "solver": "same simp rules and named conditionals",
+      "layout": "local",
+      "medianWallSeconds": 3.702994941500947,
+      "minWallSeconds": 3.6019178360002115,
+      "maxWallSeconds": 3.8195670949935447,
+      "medianUserSeconds": 2.581732,
+      "medianSystemSeconds": 1.2599445,
+      "medianPeakRssKiB": 1625676
+    },
+    {
+      "id": "lean-matched-have-minimal",
+      "source": "benchmarks/proof-controls/MatchedHaveMinimal.lean",
+      "frontend": "Lean",
+      "imports": "Lean fixture only",
+      "solver": "same simp rules and named conditionals",
+      "layout": "local",
+      "medianWallSeconds": 3.660113423495204,
+      "minWallSeconds": 3.5296903580019716,
+      "maxWallSeconds": 3.805486318015028,
+      "medianUserSeconds": 2.5278925,
+      "medianSystemSeconds": 1.2728514999999998,
+      "medianPeakRssKiB": 1590828
+    },
+    {
+      "id": "lean-matched-declarations-shared",
+      "source": "benchmarks/proof-controls/MatchedDeclarationsShared.lean",
+      "frontend": "Lean",
+      "imports": "SFP",
+      "solver": "same simp rules and named conditionals",
+      "layout": "separate declarations",
+      "medianWallSeconds": 3.0293525330198463,
+      "minWallSeconds": 2.895152347977273,
+      "maxWallSeconds": 3.181305603007786,
+      "medianUserSeconds": 2.9105995,
+      "medianSystemSeconds": 1.2726015,
+      "medianPeakRssKiB": 1638048
+    },
+    {
+      "id": "lean-matched-declarations-minimal",
+      "source": "benchmarks/proof-controls/MatchedDeclarationsMinimal.lean",
+      "frontend": "Lean",
+      "imports": "Lean fixture only",
+      "solver": "same simp rules and named conditionals",
+      "layout": "separate declarations",
+      "medianWallSeconds": 2.9762429775000783,
+      "minWallSeconds": 2.862664144980954,
+      "maxWallSeconds": 3.207709034002619,
+      "medianUserSeconds": 2.9001764999999997,
+      "medianSystemSeconds": 1.273247,
+      "medianPeakRssKiB": 1606312
+    }
+  ],
+  "comparisons": [
+    {
+      "numerator": "sfp-sequential",
+      "denominator": "sfp-parallel",
+      "ratio": 1.2103340563344505,
+      "confidence95": {
+        "lower": 1.154988591081404,
+        "upper": 1.2451910823812227,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      },
+      "conclusion": "SFP parallel faster"
+    },
+    {
+      "numerator": "lean-basic-have-shared",
+      "denominator": "sfp-parallel",
+      "ratio": 1.1455710230025231,
+      "confidence95": {
+        "lower": 1.0974950046535765,
+        "upper": 1.1863183418519154,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      },
+      "conclusion": "SFP parallel faster"
+    },
+    {
+      "numerator": "lean-basic-have-minimal",
+      "denominator": "sfp-parallel",
+      "ratio": 1.1279141614519335,
+      "confidence95": {
+        "lower": 1.0852514066761751,
+        "upper": 1.1840984574742386,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      },
+      "conclusion": "SFP parallel faster"
+    },
+    {
+      "numerator": "lean-basic-declarations-shared",
+      "denominator": "sfp-parallel",
+      "ratio": 0.9402945378295798,
+      "confidence95": {
+        "lower": 0.9071921332505899,
+        "upper": 0.9663505184402893,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      },
+      "conclusion": "baseline faster"
+    },
+    {
+      "numerator": "lean-basic-declarations-minimal",
+      "denominator": "sfp-parallel",
+      "ratio": 0.9442808431897464,
+      "confidence95": {
+        "lower": 0.924626040891516,
+        "upper": 0.9902987067031273,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      },
+      "conclusion": "baseline faster"
+    },
+    {
+      "numerator": "lean-matched-have-shared",
+      "denominator": "sfp-parallel",
+      "ratio": 1.1599137770800174,
+      "confidence95": {
+        "lower": 1.1087976424980364,
+        "upper": 1.1947142983905552,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      },
+      "conclusion": "SFP parallel faster"
+    },
+    {
+      "numerator": "lean-matched-have-minimal",
+      "denominator": "sfp-parallel",
+      "ratio": 1.1464817134929133,
+      "confidence95": {
+        "lower": 1.0962893861488305,
+        "upper": 1.1853724536189518,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      },
+      "conclusion": "SFP parallel faster"
+    },
+    {
+      "numerator": "lean-matched-declarations-shared",
+      "denominator": "sfp-parallel",
+      "ratio": 0.9489042772652866,
+      "confidence95": {
+        "lower": 0.9163663317173877,
+        "upper": 0.9736525250460107,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      },
+      "conclusion": "baseline faster"
+    },
+    {
+      "numerator": "lean-matched-declarations-minimal",
+      "denominator": "sfp-parallel",
+      "ratio": 0.9322684173423978,
+      "confidence95": {
+        "lower": 0.9095256823476809,
+        "upper": 0.9602389678832657,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      },
+      "conclusion": "baseline faster"
+    }
+  ],
+  "contrasts": [
+    {
+      "effect": "shared SFP import / minimal import",
+      "numerator": "lean-basic-have-shared",
+      "denominator": "lean-basic-have-minimal",
+      "ratio": 1.0156544373269156,
+      "confidence95": {
+        "lower": 0.9896401679217216,
+        "upper": 1.0326151758095035,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "effect": "shared SFP import / minimal import",
+      "numerator": "lean-basic-declarations-shared",
+      "denominator": "lean-basic-declarations-minimal",
+      "ratio": 0.9957784748161354,
+      "confidence95": {
+        "lower": 0.9423794250407673,
+        "upper": 1.0110974177738719,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "effect": "shared SFP import / minimal import",
+      "numerator": "lean-matched-have-shared",
+      "denominator": "lean-matched-have-minimal",
+      "ratio": 1.0117158986741983,
+      "confidence95": {
+        "lower": 0.9864872429632219,
+        "upper": 1.035337000562342,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "effect": "shared SFP import / minimal import",
+      "numerator": "lean-matched-declarations-shared",
+      "denominator": "lean-matched-declarations-minimal",
+      "ratio": 1.017844495869883,
+      "confidence95": {
+        "lower": 0.9808398440363397,
+        "upper": 1.0317503669671237,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "effect": "basic solver / matched solver",
+      "numerator": "lean-basic-have-shared",
+      "denominator": "lean-matched-have-shared",
+      "ratio": 0.9876346377110885,
+      "confidence95": {
+        "lower": 0.9709848705538597,
+        "upper": 1.0144056061546336,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "effect": "basic solver / matched solver",
+      "numerator": "lean-basic-declarations-shared",
+      "denominator": "lean-matched-declarations-shared",
+      "ratio": 0.9909266512524111,
+      "confidence95": {
+        "lower": 0.9807069660943076,
+        "upper": 1.0178460586453462,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "effect": "basic solver / matched solver",
+      "numerator": "lean-basic-have-minimal",
+      "denominator": "lean-matched-have-minimal",
+      "ratio": 0.9838047551718804,
+      "confidence95": {
+        "lower": 0.958945571400502,
+        "upper": 1.0209190021726002,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "effect": "basic solver / matched solver",
+      "numerator": "lean-basic-declarations-minimal",
+      "denominator": "lean-matched-declarations-minimal",
+      "ratio": 1.0128851579908629,
+      "confidence95": {
+        "lower": 0.982281923099055,
+        "upper": 1.0629771749578127,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    }
+  ],
+  "samples": [
+    {
+      "mode": "sfp-sequential",
+      "round": 1,
+      "log": "sfp-sequential-round-1.txt",
+      "wallSeconds": 3.715785723004956,
+      "userSeconds": 2.641112,
+      "systemSeconds": 1.234121,
+      "peakRssKiB": 1633092,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-parallel",
+      "round": 1,
+      "log": "sfp-parallel-round-1.txt",
+      "wallSeconds": 3.1068430059822276,
+      "userSeconds": 3.32299,
+      "systemSeconds": 1.275323,
+      "peakRssKiB": 1666740,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-shared",
+      "round": 1,
+      "log": "lean-basic-have-shared-round-1.txt",
+      "wallSeconds": 3.6729511930025183,
+      "userSeconds": 2.551629,
+      "systemSeconds": 1.2735750000000001,
+      "peakRssKiB": 1625844,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-minimal",
+      "round": 1,
+      "log": "lean-basic-have-minimal-round-1.txt",
+      "wallSeconds": 3.6007929049956147,
+      "userSeconds": 2.491138,
+      "systemSeconds": 1.25844,
+      "peakRssKiB": 1594844,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-shared",
+      "round": 1,
+      "log": "lean-basic-declarations-shared-round-1.txt",
+      "wallSeconds": 2.976722122024512,
+      "userSeconds": 2.88628,
+      "systemSeconds": 1.275461,
+      "peakRssKiB": 1639716,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-minimal",
+      "round": 1,
+      "log": "lean-basic-declarations-minimal-round-1.txt",
+      "wallSeconds": 2.922838157013757,
+      "userSeconds": 2.7631829999999997,
+      "systemSeconds": 1.228514,
+      "peakRssKiB": 1608940,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-shared",
+      "round": 1,
+      "log": "lean-matched-have-shared-round-1.txt",
+      "wallSeconds": 3.6360530559904873,
+      "userSeconds": 2.56486,
+      "systemSeconds": 1.215871,
+      "peakRssKiB": 1625516,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-minimal",
+      "round": 1,
+      "log": "lean-matched-have-minimal-round-1.txt",
+      "wallSeconds": 3.6827661170100328,
+      "userSeconds": 2.510958,
+      "systemSeconds": 1.3198889999999999,
+      "peakRssKiB": 1598308,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-shared",
+      "round": 1,
+      "log": "lean-matched-declarations-shared-round-1.txt",
+      "wallSeconds": 3.035281919001136,
+      "userSeconds": 2.973301,
+      "systemSeconds": 1.251305,
+      "peakRssKiB": 1637748,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-minimal",
+      "round": 1,
+      "log": "lean-matched-declarations-minimal-round-1.txt",
+      "wallSeconds": 2.884338781994302,
+      "userSeconds": 2.904897,
+      "systemSeconds": 1.243118,
+      "peakRssKiB": 1612600,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-sequential",
+      "round": 2,
+      "log": "sfp-sequential-round-2.txt",
+      "wallSeconds": 3.9285279140167404,
+      "userSeconds": 2.776569,
+      "systemSeconds": 1.291598,
+      "peakRssKiB": 1632924,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-parallel",
+      "round": 2,
+      "log": "sfp-parallel-round-2.txt",
+      "wallSeconds": 3.1990184119786136,
+      "userSeconds": 3.374397,
+      "systemSeconds": 1.311003,
+      "peakRssKiB": 1659004,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-shared",
+      "round": 2,
+      "log": "lean-basic-have-shared-round-2.txt",
+      "wallSeconds": 3.6307201469899155,
+      "userSeconds": 2.5294309999999998,
+      "systemSeconds": 1.255941,
+      "peakRssKiB": 1625564,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-minimal",
+      "round": 2,
+      "log": "lean-basic-have-minimal-round-2.txt",
+      "wallSeconds": 3.515028298017569,
+      "userSeconds": 2.399239,
+      "systemSeconds": 1.258975,
+      "peakRssKiB": 1594816,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-shared",
+      "round": 2,
+      "log": "lean-basic-declarations-shared-round-2.txt",
+      "wallSeconds": 2.9872339139983524,
+      "userSeconds": 2.934291,
+      "systemSeconds": 1.280167,
+      "peakRssKiB": 1639900,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-minimal",
+      "round": 2,
+      "log": "lean-basic-declarations-minimal-round-2.txt",
+      "wallSeconds": 2.8919278829998802,
+      "userSeconds": 2.772032,
+      "systemSeconds": 1.265904,
+      "peakRssKiB": 1608776,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-shared",
+      "round": 2,
+      "log": "lean-matched-have-shared-round-2.txt",
+      "wallSeconds": 3.7392139229923487,
+      "userSeconds": 2.6115209999999998,
+      "systemSeconds": 1.2969249999999999,
+      "peakRssKiB": 1625620,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-minimal",
+      "round": 2,
+      "log": "lean-matched-have-minimal-round-2.txt",
+      "wallSeconds": 3.7266168129863217,
+      "userSeconds": 2.591262,
+      "systemSeconds": 1.2705359999999999,
+      "peakRssKiB": 1590492,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-shared",
+      "round": 2,
+      "log": "lean-matched-declarations-shared-round-2.txt",
+      "wallSeconds": 2.9850693340122234,
+      "userSeconds": 2.800409,
+      "systemSeconds": 1.281376,
+      "peakRssKiB": 1638100,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-minimal",
+      "round": 2,
+      "log": "lean-matched-declarations-minimal-round-2.txt",
+      "wallSeconds": 2.9440915230079554,
+      "userSeconds": 2.78301,
+      "systemSeconds": 1.2463009999999999,
+      "peakRssKiB": 1616508,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-sequential",
+      "round": 3,
+      "log": "sfp-sequential-round-3.txt",
+      "wallSeconds": 3.7917983400111552,
+      "userSeconds": 2.666317,
+      "systemSeconds": 1.259068,
+      "peakRssKiB": 1633240,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-parallel",
+      "round": 3,
+      "log": "sfp-parallel-round-3.txt",
+      "wallSeconds": 3.0921201210003346,
+      "userSeconds": 3.435431,
+      "systemSeconds": 1.207927,
+      "peakRssKiB": 1667260,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-shared",
+      "round": 3,
+      "log": "lean-basic-have-shared-round-3.txt",
+      "wallSeconds": 3.676971829001559,
+      "userSeconds": 2.511251,
+      "systemSeconds": 1.323167,
+      "peakRssKiB": 1633388,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-minimal",
+      "round": 3,
+      "log": "lean-basic-have-minimal-round-3.txt",
+      "wallSeconds": 3.678808010998182,
+      "userSeconds": 2.507699,
+      "systemSeconds": 1.312517,
+      "peakRssKiB": 1597144,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-shared",
+      "round": 3,
+      "log": "lean-basic-declarations-shared-round-3.txt",
+      "wallSeconds": 3.015923021011986,
+      "userSeconds": 2.941458,
+      "systemSeconds": 1.26703,
+      "peakRssKiB": 1641900,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-minimal",
+      "round": 3,
+      "log": "lean-basic-declarations-minimal-round-3.txt",
+      "wallSeconds": 2.992953300999943,
+      "userSeconds": 2.929037,
+      "systemSeconds": 1.306533,
+      "peakRssKiB": 1605036,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-shared",
+      "round": 3,
+      "log": "lean-matched-have-shared-round-3.txt",
+      "wallSeconds": 3.7494663240213413,
+      "userSeconds": 2.581532,
+      "systemSeconds": 1.305131,
+      "peakRssKiB": 1625812,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-minimal",
+      "round": 3,
+      "log": "lean-matched-have-minimal-round-3.txt",
+      "wallSeconds": 3.5652196209994145,
+      "userSeconds": 2.498679,
+      "systemSeconds": 1.226356,
+      "peakRssKiB": 1590604,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-shared",
+      "round": 3,
+      "log": "lean-matched-declarations-shared-round-3.txt",
+      "wallSeconds": 2.895152347977273,
+      "userSeconds": 2.799408,
+      "systemSeconds": 1.244802,
+      "peakRssKiB": 1637812,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-minimal",
+      "round": 3,
+      "log": "lean-matched-declarations-minimal-round-3.txt",
+      "wallSeconds": 2.9693522180023137,
+      "userSeconds": 2.89614,
+      "systemSeconds": 1.253085,
+      "peakRssKiB": 1604912,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-sequential",
+      "round": 4,
+      "log": "sfp-sequential-round-4.txt",
+      "wallSeconds": 3.8950481840001885,
+      "userSeconds": 2.674623,
+      "systemSeconds": 1.322892,
+      "peakRssKiB": 1633428,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-parallel",
+      "round": 4,
+      "log": "sfp-parallel-round-4.txt",
+      "wallSeconds": 3.18593021898414,
+      "userSeconds": 3.385568,
+      "systemSeconds": 1.310454,
+      "peakRssKiB": 1660760,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-shared",
+      "round": 4,
+      "log": "lean-basic-have-shared-round-4.txt",
+      "wallSeconds": 3.591711390996352,
+      "userSeconds": 2.509903,
+      "systemSeconds": 1.229592,
+      "peakRssKiB": 1623400,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-minimal",
+      "round": 4,
+      "log": "lean-basic-have-minimal-round-4.txt",
+      "wallSeconds": 3.596098798996536,
+      "userSeconds": 2.482175,
+      "systemSeconds": 1.252345,
+      "peakRssKiB": 1595008,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-shared",
+      "round": 4,
+      "log": "lean-basic-declarations-shared-round-4.txt",
+      "wallSeconds": 3.062800897983834,
+      "userSeconds": 2.899581,
+      "systemSeconds": 1.298815,
+      "peakRssKiB": 1644336,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-minimal",
+      "round": 4,
+      "log": "lean-basic-declarations-minimal-round-4.txt",
+      "wallSeconds": 3.097961318999296,
+      "userSeconds": 2.91436,
+      "systemSeconds": 1.344813,
+      "peakRssKiB": 1608276,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-shared",
+      "round": 4,
+      "log": "lean-matched-have-shared-round-4.txt",
+      "wallSeconds": 3.702137184009189,
+      "userSeconds": 2.579435,
+      "systemSeconds": 1.268229,
+      "peakRssKiB": 1625680,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-minimal",
+      "round": 4,
+      "log": "lean-matched-have-minimal-round-4.txt",
+      "wallSeconds": 3.5296903580019716,
+      "userSeconds": 2.4697459999999998,
+      "systemSeconds": 1.198512,
+      "peakRssKiB": 1590864,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-shared",
+      "round": 4,
+      "log": "lean-matched-declarations-shared-round-4.txt",
+      "wallSeconds": 3.02841577201616,
+      "userSeconds": 2.960644,
+      "systemSeconds": 1.295336,
+      "peakRssKiB": 1642032,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-minimal",
+      "round": 4,
+      "log": "lean-matched-declarations-minimal-round-4.txt",
+      "wallSeconds": 2.9611864969774615,
+      "userSeconds": 2.8477639999999997,
+      "systemSeconds": 1.237058,
+      "peakRssKiB": 1606968,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-sequential",
+      "round": 5,
+      "log": "sfp-sequential-round-5.txt",
+      "wallSeconds": 3.8861679889960214,
+      "userSeconds": 2.77561,
+      "systemSeconds": 1.257542,
+      "peakRssKiB": 1633488,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-parallel",
+      "round": 5,
+      "log": "sfp-parallel-round-5.txt",
+      "wallSeconds": 3.079872615984641,
+      "userSeconds": 3.409864,
+      "systemSeconds": 1.245604,
+      "peakRssKiB": 1656752,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-shared",
+      "round": 5,
+      "log": "lean-basic-have-shared-round-5.txt",
+      "wallSeconds": 3.7215924259799067,
+      "userSeconds": 2.563366,
+      "systemSeconds": 1.300695,
+      "peakRssKiB": 1633540,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-minimal",
+      "round": 5,
+      "log": "lean-basic-have-minimal-round-5.txt",
+      "wallSeconds": 3.680353550997097,
+      "userSeconds": 2.471878,
+      "systemSeconds": 1.34165,
+      "peakRssKiB": 1591564,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-shared",
+      "round": 5,
+      "log": "lean-basic-declarations-shared-round-5.txt",
+      "wallSeconds": 2.987809301004745,
+      "userSeconds": 2.786064,
+      "systemSeconds": 1.272743,
+      "peakRssKiB": 1642464,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-minimal",
+      "round": 5,
+      "log": "lean-basic-declarations-minimal-round-5.txt",
+      "wallSeconds": 3.0071035789733287,
+      "userSeconds": 2.793975,
+      "systemSeconds": 1.300047,
+      "peakRssKiB": 1604792,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-shared",
+      "round": 5,
+      "log": "lean-matched-have-shared-round-5.txt",
+      "wallSeconds": 3.6687419740192126,
+      "userSeconds": 2.581932,
+      "systemSeconds": 1.243419,
+      "peakRssKiB": 1625744,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-minimal",
+      "round": 5,
+      "log": "lean-matched-have-minimal-round-5.txt",
+      "wallSeconds": 3.59863672600477,
+      "userSeconds": 2.523251,
+      "systemSeconds": 1.214003,
+      "peakRssKiB": 1598628,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-shared",
+      "round": 5,
+      "log": "lean-matched-declarations-shared-round-5.txt",
+      "wallSeconds": 2.935423560003983,
+      "userSeconds": 2.892659,
+      "systemSeconds": 1.220977,
+      "peakRssKiB": 1635728,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-minimal",
+      "round": 5,
+      "log": "lean-matched-declarations-minimal-round-5.txt",
+      "wallSeconds": 2.983133736997843,
+      "userSeconds": 2.84823,
+      "systemSeconds": 1.303815,
+      "peakRssKiB": 1605656,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-sequential",
+      "round": 6,
+      "log": "sfp-sequential-round-6.txt",
+      "wallSeconds": 3.781919120985549,
+      "userSeconds": 2.726479,
+      "systemSeconds": 1.206839,
+      "peakRssKiB": 1635436,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-parallel",
+      "round": 6,
+      "log": "sfp-parallel-round-6.txt",
+      "wallSeconds": 3.1209410699957516,
+      "userSeconds": 3.284284,
+      "systemSeconds": 1.332431,
+      "peakRssKiB": 1663060,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-shared",
+      "round": 6,
+      "log": "lean-basic-have-shared-round-6.txt",
+      "wallSeconds": 3.5100748560216743,
+      "userSeconds": 2.438671,
+      "systemSeconds": 1.19542,
+      "peakRssKiB": 1621908,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-minimal",
+      "round": 6,
+      "log": "lean-basic-have-minimal-round-6.txt",
+      "wallSeconds": 3.48212849299307,
+      "userSeconds": 2.393852,
+      "systemSeconds": 1.21705,
+      "peakRssKiB": 1594728,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-shared",
+      "round": 6,
+      "log": "lean-basic-declarations-shared-round-6.txt",
+      "wallSeconds": 2.9254124309809413,
+      "userSeconds": 2.857343,
+      "systemSeconds": 1.212208,
+      "peakRssKiB": 1637920,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-minimal",
+      "round": 6,
+      "log": "lean-basic-declarations-minimal-round-6.txt",
+      "wallSeconds": 2.993228656006977,
+      "userSeconds": 2.811864,
+      "systemSeconds": 1.285518,
+      "peakRssKiB": 1605308,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-shared",
+      "round": 6,
+      "log": "lean-matched-have-shared-round-6.txt",
+      "wallSeconds": 3.6019178360002115,
+      "userSeconds": 2.521439,
+      "systemSeconds": 1.214621,
+      "peakRssKiB": 1625620,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-minimal",
+      "round": 6,
+      "log": "lean-matched-have-minimal-round-6.txt",
+      "wallSeconds": 3.741566459008027,
+      "userSeconds": 2.61152,
+      "systemSeconds": 1.275167,
+      "peakRssKiB": 1590872,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-shared",
+      "round": 6,
+      "log": "lean-matched-declarations-shared-round-6.txt",
+      "wallSeconds": 2.9429871659958735,
+      "userSeconds": 2.856693,
+      "systemSeconds": 1.236412,
+      "peakRssKiB": 1645220,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-minimal",
+      "round": 6,
+      "log": "lean-matched-declarations-minimal-round-6.txt",
+      "wallSeconds": 2.862664144980954,
+      "userSeconds": 2.799132,
+      "systemSeconds": 1.210105,
+      "peakRssKiB": 1604896,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-sequential",
+      "round": 7,
+      "log": "sfp-sequential-round-7.txt",
+      "wallSeconds": 4.517683341982774,
+      "userSeconds": 3.129219,
+      "systemSeconds": 1.420502,
+      "peakRssKiB": 1634440,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-parallel",
+      "round": 7,
+      "log": "sfp-parallel-round-7.txt",
+      "wallSeconds": 3.2107742269872688,
+      "userSeconds": 3.429891,
+      "systemSeconds": 1.338077,
+      "peakRssKiB": 1658720,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-shared",
+      "round": 7,
+      "log": "lean-basic-have-shared-round-7.txt",
+      "wallSeconds": 3.763606651016744,
+      "userSeconds": 2.578701,
+      "systemSeconds": 1.339954,
+      "peakRssKiB": 1623620,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-minimal",
+      "round": 7,
+      "log": "lean-basic-have-minimal-round-7.txt",
+      "wallSeconds": 3.738345386023866,
+      "userSeconds": 2.561975,
+      "systemSeconds": 1.328331,
+      "peakRssKiB": 1594800,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-shared",
+      "round": 7,
+      "log": "lean-basic-declarations-shared-round-7.txt",
+      "wallSeconds": 3.0532967899926007,
+      "userSeconds": 2.809169,
+      "systemSeconds": 1.329307,
+      "peakRssKiB": 1642232,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-minimal",
+      "round": 7,
+      "log": "lean-basic-declarations-minimal-round-7.txt",
+      "wallSeconds": 3.236686821008334,
+      "userSeconds": 3.045861,
+      "systemSeconds": 1.334166,
+      "peakRssKiB": 1600856,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-shared",
+      "round": 7,
+      "log": "lean-matched-have-shared-round-7.txt",
+      "wallSeconds": 3.755461827997351,
+      "userSeconds": 2.628554,
+      "systemSeconds": 1.293684,
+      "peakRssKiB": 1625432,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-minimal",
+      "round": 7,
+      "log": "lean-matched-have-minimal-round-7.txt",
+      "wallSeconds": 3.805486318015028,
+      "userSeconds": 2.542483,
+      "systemSeconds": 1.4244539999999999,
+      "peakRssKiB": 1591056,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-shared",
+      "round": 7,
+      "log": "lean-matched-declarations-shared-round-7.txt",
+      "wallSeconds": 3.0302892940235324,
+      "userSeconds": 2.864678,
+      "systemSeconds": 1.31074,
+      "peakRssKiB": 1639844,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-minimal",
+      "round": 7,
+      "log": "lean-matched-declarations-minimal-round-7.txt",
+      "wallSeconds": 3.082283155003097,
+      "userSeconds": 2.904213,
+      "systemSeconds": 1.357985,
+      "peakRssKiB": 1603072,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-sequential",
+      "round": 8,
+      "log": "sfp-sequential-round-8.txt",
+      "wallSeconds": 3.9006949049944524,
+      "userSeconds": 2.786454,
+      "systemSeconds": 1.249658,
+      "peakRssKiB": 1632400,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-parallel",
+      "round": 8,
+      "log": "sfp-parallel-round-8.txt",
+      "wallSeconds": 3.3772583860263694,
+      "userSeconds": 3.580973,
+      "systemSeconds": 1.381811,
+      "peakRssKiB": 1660160,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-shared",
+      "round": 8,
+      "log": "lean-basic-have-shared-round-8.txt",
+      "wallSeconds": 3.601145930006169,
+      "userSeconds": 2.536665,
+      "systemSeconds": 1.211919,
+      "peakRssKiB": 1621816,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-minimal",
+      "round": 8,
+      "log": "lean-basic-have-minimal-round-8.txt",
+      "wallSeconds": 3.586216349998722,
+      "userSeconds": 2.440857,
+      "systemSeconds": 1.270653,
+      "peakRssKiB": 1592016,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-shared",
+      "round": 8,
+      "log": "lean-basic-declarations-shared-round-8.txt",
+      "wallSeconds": 2.954961342999013,
+      "userSeconds": 2.921537,
+      "systemSeconds": 1.21361,
+      "peakRssKiB": 1637968,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-minimal",
+      "round": 8,
+      "log": "lean-basic-declarations-minimal-round-8.txt",
+      "wallSeconds": 3.252144737984054,
+      "userSeconds": 3.06404,
+      "systemSeconds": 1.373314,
+      "peakRssKiB": 1609428,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-shared",
+      "round": 8,
+      "log": "lean-matched-have-shared-round-8.txt",
+      "wallSeconds": 3.703852698992705,
+      "userSeconds": 2.617848,
+      "systemSeconds": 1.25166,
+      "peakRssKiB": 1625760,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-minimal",
+      "round": 8,
+      "log": "lean-matched-have-minimal-round-8.txt",
+      "wallSeconds": 3.628505913016852,
+      "userSeconds": 2.531322,
+      "systemSeconds": 1.221433,
+      "peakRssKiB": 1590792,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-shared",
+      "round": 8,
+      "log": "lean-matched-declarations-shared-round-8.txt",
+      "wallSeconds": 3.0707645209913608,
+      "userSeconds": 2.962132,
+      "systemSeconds": 1.336752,
+      "peakRssKiB": 1637704,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-minimal",
+      "round": 8,
+      "log": "lean-matched-declarations-minimal-round-8.txt",
+      "wallSeconds": 2.9981589050148614,
+      "userSeconds": 3.057342,
+      "systemSeconds": 1.293409,
+      "peakRssKiB": 1613964,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-sequential",
+      "round": 9,
+      "log": "sfp-sequential-round-9.txt",
+      "wallSeconds": 3.841752787004225,
+      "userSeconds": 2.667559,
+      "systemSeconds": 1.31098,
+      "peakRssKiB": 1635436,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-parallel",
+      "round": 9,
+      "log": "sfp-parallel-round-9.txt",
+      "wallSeconds": 3.3179749580158386,
+      "userSeconds": 3.5231310000000002,
+      "systemSeconds": 1.414502,
+      "peakRssKiB": 1658876,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-shared",
+      "round": 9,
+      "log": "lean-basic-have-shared-round-9.txt",
+      "wallSeconds": 3.6414609419880435,
+      "userSeconds": 2.491998,
+      "systemSeconds": 1.283078,
+      "peakRssKiB": 1625780,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-minimal",
+      "round": 9,
+      "log": "lean-basic-have-minimal-round-9.txt",
+      "wallSeconds": 3.7322979970194865,
+      "userSeconds": 2.566723,
+      "systemSeconds": 1.31453,
+      "peakRssKiB": 1592912,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-shared",
+      "round": 9,
+      "log": "lean-basic-declarations-shared-round-9.txt",
+      "wallSeconds": 3.057939998980146,
+      "userSeconds": 3.041285,
+      "systemSeconds": 1.2604630000000001,
+      "peakRssKiB": 1645700,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-minimal",
+      "round": 9,
+      "log": "lean-basic-declarations-minimal-round-9.txt",
+      "wallSeconds": 3.0220810979953967,
+      "userSeconds": 2.839521,
+      "systemSeconds": 1.2378,
+      "peakRssKiB": 1612676,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-shared",
+      "round": 9,
+      "log": "lean-matched-have-shared-round-9.txt",
+      "wallSeconds": 3.8195670949935447,
+      "userSeconds": 2.582748,
+      "systemSeconds": 1.37929,
+      "peakRssKiB": 1633584,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-minimal",
+      "round": 9,
+      "log": "lean-matched-have-minimal-round-9.txt",
+      "wallSeconds": 3.6889522339915857,
+      "userSeconds": 2.5344670000000002,
+      "systemSeconds": 1.28223,
+      "peakRssKiB": 1590696,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-shared",
+      "round": 9,
+      "log": "lean-matched-declarations-shared-round-9.txt",
+      "wallSeconds": 3.181305603007786,
+      "userSeconds": 2.955994,
+      "systemSeconds": 1.421735,
+      "peakRssKiB": 1637996,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-minimal",
+      "round": 9,
+      "log": "lean-matched-declarations-minimal-round-9.txt",
+      "wallSeconds": 3.2043150599929504,
+      "userSeconds": 3.103649,
+      "systemSeconds": 1.348786,
+      "peakRssKiB": 1609048,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-sequential",
+      "round": 10,
+      "log": "sfp-sequential-round-10.txt",
+      "wallSeconds": 3.696411295008147,
+      "userSeconds": 2.6674439999999997,
+      "systemSeconds": 1.204806,
+      "peakRssKiB": 1633212,
+      "exitCode": 0
+    },
+    {
+      "mode": "sfp-parallel",
+      "round": 10,
+      "log": "sfp-parallel-round-10.txt",
+      "wallSeconds": 3.3844995999825187,
+      "userSeconds": 3.579261,
+      "systemSeconds": 1.407073,
+      "peakRssKiB": 1661204,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-shared",
+      "round": 10,
+      "log": "lean-basic-have-shared-round-10.txt",
+      "wallSeconds": 3.790800032002153,
+      "userSeconds": 2.595143,
+      "systemSeconds": 1.354517,
+      "peakRssKiB": 1625704,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-have-minimal",
+      "round": 10,
+      "log": "lean-basic-have-minimal-round-10.txt",
+      "wallSeconds": 3.6008810760104097,
+      "userSeconds": 2.495012,
+      "systemSeconds": 1.265771,
+      "peakRssKiB": 1591616,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-shared",
+      "round": 10,
+      "log": "lean-basic-declarations-shared-round-10.txt",
+      "wallSeconds": 3.0793482800072525,
+      "userSeconds": 2.941523,
+      "systemSeconds": 1.296031,
+      "peakRssKiB": 1644212,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-basic-declarations-minimal",
+      "round": 10,
+      "log": "lean-basic-declarations-minimal-round-10.txt",
+      "wallSeconds": 3.204935582994949,
+      "userSeconds": 3.023952,
+      "systemSeconds": 1.390125,
+      "peakRssKiB": 1605220,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-shared",
+      "round": 10,
+      "log": "lean-matched-have-shared-round-10.txt",
+      "wallSeconds": 3.605243956000777,
+      "userSeconds": 2.578608,
+      "systemSeconds": 1.165953,
+      "peakRssKiB": 1625672,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-have-minimal",
+      "round": 10,
+      "log": "lean-matched-have-minimal-round-10.txt",
+      "wallSeconds": 3.6374607299803756,
+      "userSeconds": 2.524463,
+      "systemSeconds": 1.277428,
+      "peakRssKiB": 1590620,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-shared",
+      "round": 10,
+      "log": "lean-matched-declarations-shared-round-10.txt",
+      "wallSeconds": 3.0404805410071276,
+      "userSeconds": 2.92854,
+      "systemSeconds": 1.263827,
+      "peakRssKiB": 1639496,
+      "exitCode": 0
+    },
+    {
+      "mode": "lean-matched-declarations-minimal",
+      "round": 10,
+      "log": "lean-matched-declarations-minimal-round-10.txt",
+      "wallSeconds": 3.207709034002619,
+      "userSeconds": 3.173081,
+      "systemSeconds": 1.412872,
+      "peakRssKiB": 1601040,
+      "exitCode": 0
+    }
+  ]
+}

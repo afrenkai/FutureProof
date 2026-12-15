@@ -1,0 +1,332 @@
+{
+  "dataset": "uw-math-ai/APRIL",
+  "revision": "4e3075279b4aedfb28fe435d08a8caf76272586d",
+  "license_declared": "Apache-2.0",
+  "archive_bytes": 285292255,
+  "total_rows": 260103,
+  "valid_records": 260103,
+  "files": {
+    "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/test/lme_test.jsonl": {
+      "rows": 200,
+      "valid_records": 200,
+      "invalid_records": 0,
+      "label_mismatches": 0,
+      "identical_pairs": 2,
+      "split_counts": {
+        "test": 200
+      },
+      "error_type_counts": {
+        "lme": 200
+      },
+      "validation_examples": []
+    },
+    "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/test/mlme_test.jsonl": {
+      "rows": 144,
+      "valid_records": 144,
+      "invalid_records": 0,
+      "label_mismatches": 0,
+      "identical_pairs": 0,
+      "split_counts": {
+        "test": 144
+      },
+      "error_type_counts": {
+        "mlme": 144
+      },
+      "validation_examples": []
+    },
+    "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/test/thme_test.jsonl": {
+      "rows": 1093,
+      "valid_records": 1093,
+      "invalid_records": 0,
+      "label_mismatches": 0,
+      "identical_pairs": 0,
+      "split_counts": {
+        "test": 1093
+      },
+      "error_type_counts": {
+        "thme": 1093
+      },
+      "validation_examples": []
+    },
+    "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/test/tme_test.jsonl": {
+      "rows": 398,
+      "valid_records": 398,
+      "invalid_records": 0,
+      "label_mismatches": 0,
+      "identical_pairs": 0,
+      "split_counts": {
+        "test": 398
+      },
+      "error_type_counts": {
+        "tme": 398
+      },
+      "validation_examples": []
+    },
+    "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/lme_train.jsonl": {
+      "rows": 17098,
+      "valid_records": 17098,
+      "invalid_records": 0,
+      "label_mismatches": 0,
+      "identical_pairs": 90,
+      "split_counts": {
+        "train": 17098
+      },
+      "error_type_counts": {
+        "lme": 17098
+      },
+      "validation_examples": []
+    },
+    "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/mlme_train.jsonl": {
+      "rows": 23879,
+      "valid_records": 23879,
+      "invalid_records": 0,
+      "label_mismatches": 0,
+      "identical_pairs": 0,
+      "split_counts": {
+        "train": 23879
+      },
+      "error_type_counts": {
+        "mlme": 23879
+      },
+      "validation_examples": []
+    },
+    "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/thme_train.jsonl": {
+      "rows": 148361,
+      "valid_records": 148361,
+      "invalid_records": 0,
+      "label_mismatches": 0,
+      "identical_pairs": 0,
+      "split_counts": {
+        "train": 148361
+      },
+      "error_type_counts": {
+        "thme": 148361
+      },
+      "validation_examples": []
+    },
+    "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/tme_train.jsonl": {
+      "rows": 59667,
+      "valid_records": 59667,
+      "invalid_records": 0,
+      "label_mismatches": 0,
+      "identical_pairs": 0,
+      "split_counts": {
+        "train": 59667
+      },
+      "error_type_counts": {
+        "tme": 59667
+      },
+      "validation_examples": []
+    },
+    "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/val/lme_val.jsonl": {
+      "rows": 1021,
+      "valid_records": 1021,
+      "invalid_records": 0,
+      "label_mismatches": 0,
+      "identical_pairs": 9,
+      "split_counts": {
+        "val": 1021
+      },
+      "error_type_counts": {
+        "lme": 1021
+      },
+      "validation_examples": []
+    },
+    "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/val/mlme_val.jsonl": {
+      "rows": 763,
+      "valid_records": 763,
+      "invalid_records": 0,
+      "label_mismatches": 0,
+      "identical_pairs": 0,
+      "split_counts": {
+        "val": 763
+      },
+      "error_type_counts": {
+        "mlme": 763
+      },
+      "validation_examples": []
+    },
+    "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/val/thme_val.jsonl": {
+      "rows": 5415,
+      "valid_records": 5415,
+      "invalid_records": 0,
+      "label_mismatches": 0,
+      "identical_pairs": 0,
+      "split_counts": {
+        "val": 5415
+      },
+      "error_type_counts": {
+        "thme": 5415
+      },
+      "validation_examples": []
+    },
+    "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/val/tme_val.jsonl": {
+      "rows": 2064,
+      "valid_records": 2064,
+      "invalid_records": 0,
+      "label_mismatches": 0,
+      "identical_pairs": 0,
+      "split_counts": {
+        "val": 2064
+      },
+      "error_type_counts": {
+        "tme": 2064
+      },
+      "validation_examples": []
+    }
+  },
+  "split_counts": {
+    "test": 1835,
+    "train": 249005,
+    "val": 9263
+  },
+  "error_type_counts": {
+    "lme": 18319,
+    "mlme": 24786,
+    "thme": 154869,
+    "tme": 62129
+  },
+  "source_counts": {
+    "herald": 87230,
+    "numina_auto": 20618,
+    "numina_human": 108504,
+    "workbook": 43751
+  },
+  "declared_counts": {
+    "total": 258103,
+    "train": 249005,
+    "validation": 9263,
+    "test": 1835
+  },
+  "count_differences": {
+    "total": 2000,
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "missing_source_ids": 0,
+  "missing_paths": 62129,
+  "identical_proof_pairs": 101,
+  "identical_pair_counts": {
+    "test/lme": 2,
+    "train/lme": 90,
+    "val/lme": 9
+  },
+  "identical_pair_examples": [
+    {
+      "archive_file": "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/test/lme_test.jsonl",
+      "line_number": 61,
+      "source_id": "7faca632232d40e0c55425caf7cf23d189ba542b49a411d22b1ffed7a64eb700",
+      "path": "Behrend.box_zero.lean",
+      "split": "test",
+      "error_type": "lme"
+    },
+    {
+      "archive_file": "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/test/lme_test.jsonl",
+      "line_number": 168,
+      "source_id": "066d5acf2c3f66119353b601b450ec9f8769735b4ce170631002c9679bd0e4f8",
+      "path": "lean_workbook_plus_80943.lean",
+      "split": "test",
+      "error_type": "lme"
+    },
+    {
+      "archive_file": "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/lme_train.jsonl",
+      "line_number": 14,
+      "source_id": "0b87f5f2c3c43a5a276519a210da246833fec6ba2e818962a8be8aefcbc57387",
+      "path": "CategoryTheory.ShiftedHom.id_map.lean",
+      "split": "train",
+      "error_type": "lme"
+    },
+    {
+      "archive_file": "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/lme_train.jsonl",
+      "line_number": 439,
+      "source_id": "41208592ecaabcab92e97f9fdcb61e5dc688a9980f1ce4fd9cc6a3ebbed6f284",
+      "path": "CategoryTheory.Functor.hasRightDerivedFunctor_iff.lean",
+      "split": "train",
+      "error_type": "lme"
+    },
+    {
+      "archive_file": "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/lme_train.jsonl",
+      "line_number": 781,
+      "source_id": "ba8b6a779956d3e34d09772473a3f1de17110d6d042af5be25aeacee81a708c2",
+      "path": "PiTensorProduct.mapL_comp.lean",
+      "split": "train",
+      "error_type": "lme"
+    },
+    {
+      "archive_file": "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/lme_train.jsonl",
+      "line_number": 1003,
+      "source_id": "545d4f997c3eb93690ecaaa0f374493534689eed93ca89778a15a0e8e9b2bbe4",
+      "path": "CategoryTheory.conjugateEquiv_id.lean",
+      "split": "train",
+      "error_type": "lme"
+    },
+    {
+      "archive_file": "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/lme_train.jsonl",
+      "line_number": 1058,
+      "source_id": "10d974e105c3828f9bbb2b5ac28b3b12fba6aa27a09da7a5980de124ae60f6ba",
+      "path": "Rat.divInt_add_divInt.lean",
+      "split": "train",
+      "error_type": "lme"
+    },
+    {
+      "archive_file": "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/lme_train.jsonl",
+      "line_number": 1204,
+      "source_id": "6542d249dbdf9f57f6762b16c319a48fa24604f00af408be69a82b8388d100ee",
+      "path": "FirstOrder.Language.Substructure.subset_closure_withConstants.lean",
+      "split": "train",
+      "error_type": "lme"
+    },
+    {
+      "archive_file": "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/lme_train.jsonl",
+      "line_number": 1229,
+      "source_id": "c37f00d43fe0f6385c09ed5c11fb75878e567783778eef52e9aea620da57cde2",
+      "path": "HomotopyCategory.Pretriangulated.rotate_distinguished_triangle'.lean",
+      "split": "train",
+      "error_type": "lme"
+    },
+    {
+      "archive_file": "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/lme_train.jsonl",
+      "line_number": 1246,
+      "source_id": "3baab0c8742a7bd64a78db84fd628ff1925e968375d023f00c79d1965207ef11",
+      "path": "List.sublist_replicate_iff.lean",
+      "split": "train",
+      "error_type": "lme"
+    },
+    {
+      "archive_file": "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/lme_train.jsonl",
+      "line_number": 1268,
+      "source_id": "8917f076e612a26f76fb3ff722f14601be8fc5d018735b50d8574853b2ded966",
+      "path": "CategoryTheory.hom_inr_inl_false.lean",
+      "split": "train",
+      "error_type": "lme"
+    },
+    {
+      "archive_file": "gpfs/projects/mathai/lean_error_correction/final_data/data_by_split/train/lme_train.jsonl",
+      "line_number": 1330,
+      "source_id": "9138bd92adab9e9bccbce0050c2d013eb13872ff7e3dbfe687638403177a2be5",
+      "path": "Nat.sub_mul_div.lean",
+      "split": "train",
+      "error_type": "lme"
+    }
+  ],
+  "source_id_splits": {
+    "distinct_keys": 38186,
+    "keys_in_multiple_splits": 0,
+    "pair_counts": {},
+    "examples": []
+  },
+  "exact_correct_proof_splits": {
+    "distinct_keys": 38395,
+    "keys_in_multiple_splits": 0,
+    "pair_counts": {},
+    "examples": []
+  },
+  "path_splits": {
+    "distinct_keys": 34787,
+    "keys_in_multiple_splits": 0,
+    "pair_counts": {},
+    "examples": []
+  },
+  "interpretation": "Split checks use supplied source IDs, exact correct-proof text and supplied paths, without computing new fingerprints. They do not establish semantic theorem uniqueness or compiler correctness. Every row is counted; invalid records remain in the denominator."
+}

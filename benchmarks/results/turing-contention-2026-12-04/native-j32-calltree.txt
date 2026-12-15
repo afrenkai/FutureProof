@@ -1,0 +1,122 @@
+Experiment: /scratch/afrenk/sfp-cpu-2026-12-04/project/results/contention-2667226/native-j32.er
+No errors
+*** Collector Warning: Collection interval timer period was changed (10007 -> 0); profile data may be unreliable
+No archive command run
+
+Target command (64-bit): 'lean -j32 benchmarks/proof-scaling/WideNativeDeclarations.lean'
+Process pid 158410, ppid 158406, pgrp 158405, sid 147331
+Current working directory: /scratch/afrenk/sfp-cpu-2026-12-04/project
+Collector version: `2.42'; experiment version 12.4 (64-bit)
+Host `compute-3-08.int.turing.wpi.edu', OS `Linux 6.8.0-151-generic', page size 4096, architecture `x86_64'
+  192 CPUs, with clocks ranging from 2399 to 3700 MHz.; max of 3700 MHz. assumed
+  Memory: 396170528 pages @  4096 = 1547541 MB.
+Data collection parameters:
+  Clock-profiling, interval = 10007 microsecs.
+  Periodic sampling, 1 secs.
+  Follow descendant processes from: fork|exec|combo
+
+Experiment started Fri Dec  4 13:50:52 2026
+
+Experiment Ended: 6.894581826
+Data Collection Duration: 6.894581826
+Experiment(s):
+
+Experiment      :/scratch/afrenk/sfp-cpu-2026-12-04/project/results/contention-2667226/native-j32.er
+  Target        : 'lean -j32 benchmarks/proof-scaling/WideNativeDeclarations.lean'
+  Host          : compute-3-08.int.turing.wpi.edu (x86_64, Linux 6.8.0-151-generic)
+  Start Time    : Fri Dec  4 13:50:52 2026
+  Duration      : 6.895 Seconds
+
+Metrics:
+
+  Experiment Duration (Seconds): [6.895]
+  Clock Profiling
+    [X]Total CPU Time - totalcpu (Seconds): [*28.330]
+
+Notes: '*' indicates hot metrics, '[X]' indicates currently enabled metrics.
+       The metrics command can be used to change selections. The metric_list command lists all available metrics.
+Functions Call Tree. Metric: Attributed Total CPU Time
+
+Attr. Total     Name
+CPU
+  sec.      %
+28.330 100.00   +-<Total>
+24.667  87.07     +-<Truncated-stack>
+ 7.185  25.36     |  +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |  +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |    +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |      +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |        +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |          +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |            +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |              +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                  +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                    +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                      +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                        +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                          +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                            +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                              +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                  +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                    +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                      +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                        +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                          +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                            +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                              +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                  +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                    +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                      +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                        +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                          +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                            +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                              +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                  +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                    +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                      +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                        +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                          +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                            +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                              +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                  +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                    +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                      +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                        +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                          +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                            +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                              +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                  +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                    +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                      +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                        +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                          +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                            +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                              +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                  +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                    +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                      +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                        +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                          +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                            +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                              +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                  +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                    +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                      +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                        +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                          +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                            +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                              +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                                +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                                  +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                                    +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                                      +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                                        +-lean::for_each_fn<true>::apply(lean::expr const&)
+ 7.185  25.36     |  |                                                                                                                                                          +-lean::for_each_fn<true>::apply(lean::expr const&)

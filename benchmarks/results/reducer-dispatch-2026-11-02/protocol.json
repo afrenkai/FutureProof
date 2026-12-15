@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "startedAtUtc": "2026-11-03T03:44:39.060Z",
+  "scopes": [
+    "compiled",
+    "evaluator"
+  ],
+  "versions": [
+    "before",
+    "after"
+  ],
+  "modes": [
+    "native",
+    "sequential",
+    "parallel256",
+    "parallel4096"
+  ],
+  "arms": [
+    {
+      "version": "before",
+      "mode": "native"
+    },
+    {
+      "version": "before",
+      "mode": "sequential"
+    },
+    {
+      "version": "before",
+      "mode": "parallel256"
+    },
+    {
+      "version": "before",
+      "mode": "parallel4096"
+    },
+    {
+      "version": "after",
+      "mode": "native"
+    },
+    {
+      "version": "after",
+      "mode": "sequential"
+    },
+    {
+      "version": "after",
+      "mode": "parallel256"
+    },
+    {
+      "version": "after",
+      "mode": "parallel4096"
+    }
+  ],
+  "cases": [
+    {
+      "id": "fold-small",
+      "family": "fold",
+      "size": 128,
+      "iterations": 0,
+      "compiledRepetitions": 131072,
+      "evaluatorRepetitions": 1024
+    },
+    {
+      "id": "fold-medium",
+      "family": "fold",
+      "size": 65536,
+      "iterations": 0,
+      "compiledRepetitions": 128,
+      "evaluatorRepetitions": 16
+    },
+    {
+      "id": "fold-large",
+      "family": "fold",
+      "size": 1048576,
+      "iterations": 0,
+      "compiledRepetitions": 16,
+      "evaluatorRepetitions": 1
+    }
+  ],
+  "rounds": 8,
+  "measuredProcesses": 128,
+  "warmupProcesses": 16,
+  "cpuAffinity": {
+    "allowed": "0-11",
+    "selected": "0,1,2,3"
+  },
+  "collectionWorkers": 4,
+  "evaluatorThreads": 4,
+  "compiledThreads": "default Lean pool, at most four chunks, four-CPU affinity",
+  "baseline": "captured pre-change executable and SFP modules; evaluator prepends frozen lib to LEAN_PATH",
+  "sources": "both evaluators run the same captured fixture file; linked binaries use its before/after builds",
+  "order": "scope order alternates by round; eight version/policy arms rotate through all eight positions; identical seeds paired per round",
+  "timing": "same timeChecked repetition batches and full-result checks as collection-performance; inner reports exclude setup/reference/checks; outer resources include them plus evaluator startup/imports/audits",
+  "correctness": "24 arbitrary-input fixture equalities and nine used rewrite audits; every batch checks its full final result",
+  "uncertainty": "eight independent fresh-process samples per arm/case; paired percentile bootstrap 10000 resamples, seed1729, pointwise without multiplicity adjustment",
+  "limitations": [
+    "synthetic integer addition, not proof repair",
+    "scope repetition counts differ",
+    "fixed operation/case order within each process",
+    "warm caches, no frequency lock",
+    "source archives omit dependency checkouts"
+  ]
+}

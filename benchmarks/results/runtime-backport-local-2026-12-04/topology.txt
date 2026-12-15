@@ -1,0 +1,16 @@
+# The following is the parsable format, which can be fed to other
+# programs. Each different item in every column has an unique ID
+# starting usually from zero.
+# CPU,Node,Socket,Core
+0,0,0,0
+1,0,0,0
+2,0,0,1
+3,0,0,1
+4,0,0,2
+5,0,0,2
+6,0,0,3
+7,0,0,3
+8,0,0,4
+9,0,0,4
+10,0,0,5
+11,0,0,5

@@ -1,0 +1,503 @@
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[preprint]{icml2027}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{tealink}{HTML}{006C67}
+\definecolor{navyink}{HTML}{224C75}
+\usepackage[capitalize,noabbrev]{cleveref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\fp}{FutureProof}
+\icmltitlerunning{FutureProof: Parallel Checking of Declarative Proof Repairs}
+\begin{document}
+
+\twocolumn[
+  \icmltitle{FutureProof: Parallel Checking of Declarative Proof Repairs in Lean}
+
+
+  \icmlsetsymbol{equal}{*}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Artem Frenk}{nyu}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{nyu}{New York University, Center for Data Science, New York, New York}
+
+  \icmlcorrespondingauthor{Artem Frenk}{agf6353@nyu.edu}
+
+
+  \icmlkeywords{Interactive theorem proving, proof repair, parallel prefix scans}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+\begin{abstract}
+Changing a single step can force Lean to recheck much of a proof. We present \fp{}, an embedded language in which authors name the facts they expect to repair. The compiler checks the surrounding argument as a conditional theorem that the editor can reuse. For batches of replacements, two prefix scans collect proof jobs and assign stable offsets for radix ordering. Lean's kernel checks the assembled proof. On 32 random walk identities, eight workers reduced median checking time from 741 to 416\,ms. Separate Lean declarations took 409\,ms. We also reconstructed three edits from a Mathlib migration. With default diagnostics, isolating a failed geometric sum in Stirling's formula reduced median correction latency from 766\,ms for separate declarations to 374\,ms. A hand-written Lean helper for the same sum took 414\,ms. Including the initial failed check favored separate declarations. Neither integer-root edit showed a clear correction advantage over separate declarations.
+\end{abstract}
+
+\section{Introduction}
+During a Lean toolchain upgrade, a tactic in Mathlib's proof of Stirling's formula stopped proving the value of a geometric sum \citep{migration}. The repair supplied an algebraic identity. The comparison between the two series, the argument for convergence, and the final asymptotic formula all stayed the same. How much of that work should a proof assistant repeat while an author tries a fix?
+
+One way to help Lean reuse work is to put each intermediate result in a separate theorem. That choice determines which facts have global names and which assumptions cross a declaration boundary. Local \texttt{have} statements keep the argument together. We ask whether an author can keep that local structure and still give the checker enough information to reuse work between edits and check independent repairs in parallel.
+
+In \fp{}, the author names a fact and states its type. The compiler can then check the rest of the argument under that hypothesis. For the geometric sum, this produces a conditional theorem that stays valid as the author edits the calculation. For several missing facts, a worker can check a later step while another checks the evidence for an earlier hypothesis. Lean checks the final application once every hypothesis has a proof.
+
+These two uses call for different measurements. We replay three Mathlib edits in a running Lean server to measure the delay between submitting a correction and receiving diagnostics. We separately measure the throughput of parallel checking on a table of random walk identities. Two prefix scans pack the ready jobs and assign their positions in a stable radix ordering.
+
+The distinction between these measurements matters for automated repair. A model may propose several edits before a single expensive verification, or it may wait for feedback after each small edit. We hold the proposed evidence fixed to measure the verifier's contribution in each setting. The results bound what faster verification can offer an automated repair loop. Candidate quality and the cost of generating proposals remain separate questions.
+
+\section{A local interface for repairs}
+\label{sec:interface}
+\paragraph{Stating obligations.}
+Suppose a shared assumption $p$ implies both $q$ and $r$. The following complete declaration records the two open statements in the body and supplies their proofs in a separate block. The author can change one replacement without editing the other or the final expression.
+
+\begin{small}
+\begin{verbatim}
+proof_fill
+proof_theorem fork(p : prop, q : prop,
+    r : prop, hp : p, f : p implies q,
+    g : p implies r) : q and r := proof {
+  left : q;
+  right : r;
+  both(left, right)
+} with {
+  left := f(hp);
+  right := g(hp);
+}
+\end{verbatim}
+\end{small}
+
+An inline fact such as \texttt{left : q := f(hp);} gives the same interface. A statement without evidence remains open during inspection. In ordinary checking, an unfilled obligation rejects the declaration. Authors can therefore use the same statement to request a proposal, inspect it, and supply a proof. Explicit types give the elaborator enough information to prepare later contexts before it has a proof term for every fact.
+
+\paragraph{One missing fact.}
+When only one fact is missing, the author can give its type in the header. For example, the following proof uses a single equality twice. The second command supplies the only outstanding input.
+\begin{small}
+\begin{verbatim}
+proof_stage twice (h : 2 + 3 = 5) :
+    (2 + 3 = 5) and (5 = 2 + 3) :=
+  both(h, Eq.symm(h))
+proof_finish twice := by omega
+\end{verbatim}
+\end{small}
+The two commands give the editor a place to reuse the checked proof of the implication after a change to the evidence. The author chooses the boundary.
+
+\paragraph{Locating edits.}
+A draft inspection reports a goal, visible bindings, and the source location of each obligation. A replacement can refer to a unique statement name or to an indexed path for nested expressions. The checker resolves each target against the current draft. It sorts the resulting source intervals, rejects duplicate or overlapping edits, and indexes the remaining edits by start, end, and syntax kind. A traversal applies the replacements and requires each target to match exactly once. This check matters when two nested subexpressions have similar printed forms.
+
+The repaired declaration passes through ordinary elaboration again. A draft path identifies a position within one version of the program. It does not give a proof of validity after a signature change. In particular, replacing the type of a parameter can change every later local context. The current implementation reconstructs the declaration and leaves any reuse of front-end state to Lean.
+
+\paragraph{An example from stochastic transport.}
+For a density $\rho$, drift $b$, and diffusion coefficient $\sigma$, let $D=\sigma^2/2$. Suppressing the time argument, define the flux and velocity by
+\[
+  J=b\rho-\partial_x(D\rho),\qquad v=J/\rho.
+\]
+The forward equation supplies
+$\partial_t\rho=-\partial_x(b\rho)+\partial_x^2(D\rho)$.
+One obligation identifies this expression with $-\partial_x J$ using differentiability of the two terms. A second proves $v\rho=J$ as an equality of functions using positivity at every point. Substituting the second equality under the derivative gives
+$\partial_t\rho=-\partial_x(v\rho)$.
+
+The second obligation illustrates why a repair needs context. Cancelling the denominator at a point requires a proof that its value is nonzero. The available hypothesis says that the density is positive. The expression \texttt{ne\_of\_gt (positive point)} bridges the gap. We damage this expression in the editor experiment. The theorem is a pointwise consequence of stated regularity and positivity assumptions. It does not establish existence of a process or equality of path laws.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.985\textwidth}{!}{%
+\begin{tikzpicture}[x=0.165mm,y=-0.165mm,font=\sffamily\small]
+\node[font=\sffamily\bfseries\small] at (145,17.5) {1. Pack ready jobs};
+\node[font=\sffamily\bfseries\small] at (483,17.5) {2. Scan bucket counts};
+\node[font=\sffamily\bfseries\small] at (825,17.5) {3. Check and assemble};
+\node[] at (52,64) {Ready};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (106,48) rectangle ++(30,32);
+\node[] at (121,64) {1};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (136,48) rectangle ++(30,32);
+\node[] at (151,64) {0};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (166,48) rectangle ++(30,32);
+\node[] at (181,64) {1};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (196,48) rectangle ++(30,32);
+\node[] at (211,64) {1};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (226,48) rectangle ++(30,32);
+\node[] at (241,64) {0};
+\node[] at (52,106) {Offsets};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (106,90) rectangle ++(30,32);
+\node[] at (121,106) {0};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (136,90) rectangle ++(30,32);
+\node[] at (151,106) {1};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (166,90) rectangle ++(30,32);
+\node[] at (181,106) {1};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (196,90) rectangle ++(30,32);
+\node[] at (211,106) {2};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (226,90) rectangle ++(30,32);
+\node[] at (241,106) {3};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (256,90) rectangle ++(30,32);
+\node[] at (271,106) {3};
+\node[] at (52,156) {Jobs};
+\definecolor{cellfill}{HTML}{A9DED6}\draw[draw=black!45,fill=cellfill,thin] (106,140) rectangle ++(50,32);
+\node[] at (131,156) {A};
+\definecolor{cellfill}{HTML}{C0D9F7}\draw[draw=black!45,fill=cellfill,thin] (156,140) rectangle ++(50,32);
+\node[] at (181,156) {B};
+\definecolor{cellfill}{HTML}{FADE96}\draw[draw=black!45,fill=cellfill,thin] (206,140) rectangle ++(50,32);
+\node[] at (231,156) {C};
+\draw[-stealth,thick] (272,156) -- (315,156);
+\node[] at (381.5,64) {Counts};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (450,48) rectangle ++(30,32);
+\node[] at (465,64) {0};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (480,48) rectangle ++(30,32);
+\node[] at (495,64) {1};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (510,48) rectangle ++(30,32);
+\node[] at (525,64) {1};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (540,48) rectangle ++(30,32);
+\node[] at (555,64) {1};
+\node[] at (381.5,106) {Offsets};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (450,90) rectangle ++(30,32);
+\node[] at (465,106) {0};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (480,90) rectangle ++(30,32);
+\node[] at (495,106) {0};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (510,90) rectangle ++(30,32);
+\node[] at (525,106) {1};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (540,90) rectangle ++(30,32);
+\node[] at (555,106) {2};
+\definecolor{cellfill}{HTML}{F0F4F6}\draw[draw=black!45,fill=cellfill,thin] (570,90) rectangle ++(30,32);
+\node[] at (585,106) {3};
+\node[] at (381.5,156) {Queue};
+\definecolor{cellfill}{HTML}{C0D9F7}\draw[draw=black!45,fill=cellfill,thin] (450,140) rectangle ++(50,32);
+\node[] at (475,156) {B};
+\definecolor{cellfill}{HTML}{A9DED6}\draw[draw=black!45,fill=cellfill,thin] (500,140) rectangle ++(50,32);
+\node[] at (525,156) {A};
+\definecolor{cellfill}{HTML}{FADE96}\draw[draw=black!45,fill=cellfill,thin] (550,140) rectangle ++(50,32);
+\node[] at (575,156) {C};
+\draw[-stealth,thick] (604,156) -- (650,156);
+\node[] at (713,64) {Worker 1};
+\definecolor{cellfill}{HTML}{C0D9F7}\draw[draw=black!45,fill=cellfill,thin] (767,48) rectangle ++(89,32);
+\node[] at (811.5,64) {B};
+\definecolor{cellfill}{HTML}{FADE96}\draw[draw=black!45,fill=cellfill,thin] (856,48) rectangle ++(85,32);
+\node[] at (898.5,64) {C};
+\node[] at (713,106) {Worker 2};
+\definecolor{cellfill}{HTML}{A9DED6}\draw[draw=black!45,fill=cellfill,thin] (767,90) rectangle ++(145,32);
+\node[] at (839.5,106) {A};
+\node[] at (702,156) {Source};
+\definecolor{cellfill}{HTML}{A9DED6}\draw[draw=black!45,fill=cellfill,thin] (757,140) rectangle ++(30,32);
+\node[] at (772,156) {A};
+\definecolor{cellfill}{HTML}{C0D9F7}\draw[draw=black!45,fill=cellfill,thin] (787,140) rectangle ++(30,32);
+\node[] at (802,156) {B};
+\definecolor{cellfill}{HTML}{FADE96}\draw[draw=black!45,fill=cellfill,thin] (817,140) rectangle ++(30,32);
+\node[] at (832,156) {C};
+\draw[-stealth,thick] (851,156) -- (877,156);
+\definecolor{cellfill}{HTML}{E8F0F1}\draw[draw=black!45,fill=cellfill,thin] (879,140) rectangle ++(102,32);
+\node[font=\sffamily\bfseries\small] at (930,156) {Kernel};
+\end{tikzpicture}
+}
+\caption{Two prefix scans in a repair with three jobs. A ready mask packs jobs $A,B,C$ from five bindings. Two chunks contain $[A]$ and $[B,C]$, with digit values $[1]$ and $[0,1]$. Reading counts by digit and then chunk gives $(0,1,1,1)$. The second scan puts $B$ first and preserves the order of $A,C$. Both scans show the terminal total. The worker lanes illustrate one possible execution. Assembly restores the original binding order.}
+\label{fig:queue}
+\end{figure*}
+
+\section{Scheduling typed evidence}
+\paragraph{What can run concurrently?}
+Consider a sequence of typed facts $x_i:P_i$. Before dispatch, the elaborator checks $P_i$ in the preceding lexical context and creates a local hypothesis $x_i$. It saves the context available just before introducing $x_i$ for checking the proposed term $e_i$. Each worker must establish
+\[
+  \Gamma_i\vdash e_i:P_i,\qquad
+  \Gamma_{i+1}=\Gamma_i,x_i:P_i.
+\]
+This formulation lets $e_{i+1}$ use the statement $P_i$ without inspecting $e_i$. The assumption is local and has to be discharged when the enclosing proof is assembled. A forward reference to $x_{i+1}$ in $e_i$ remains out of scope.
+
+For a data binding, a later type can require the actual computed value. The elaborator processes these bindings in lexical order, retaining their definitions. It also uses the serial path when unresolved universe constraints require a shared inference state. We confine the new ordering policy to typed jobs in \texttt{proof\_fill}. The semantics of a search that stops at the first successful alternative can depend on order, so it keeps its own scheduling policy.
+
+\paragraph{Packing.}
+Let $r_i$ be one for a prepared proof job and zero for other bindings. Compute
+\[
+  s_0=0,\qquad s_{i+1}=s_i+r_i.
+\]
+Allocate $s_n$ positions and place each ready binding index $i$ at $s_i$. For any two ready indices $i<j$, $s_j\geq s_i+1$, so writes have distinct destinations. Every position below $s_n$ receives one job. The first panel of \cref{fig:queue} shows how two data bindings disappear from the queue while the compiler retains their lexical positions.
+
+\paragraph{Choosing a priority.}
+The backend collects references to earlier bindings from types and evaluated data. It assigns depth $w_i=0$ to a node with no known parents and otherwise takes one plus the maximum parent depth. A pending proof body can introduce more dependencies once elaborated. These preliminary depths guide dispatch and impose no barrier between waves. A graph built from completed terms can have additional edges.
+
+For a cheap estimate $d_i$ of work, the scheduler reads Lean's approximate expression depth for the goal. When the goal itself is a named definition, it reads the depth of that definition's body. If $D_{\max}$ is the largest estimate, the original integer key was
+\[
+ k_i=w_i(D_{\max}+1)+(D_{\max}-d_i).
+\]
+Ascending keys prefer shallower waves and then deeper goals. After introducing incremental replay, we tested the key $w_i(D_{\max}+1)+d_i$ to start checking short proofs sooner. This is now the default. Both keys preserve source order for ties. A deep syntactic expression may be trivial to prove, and a small goal may require extensive search. This is a scheduling heuristic whose value we test against source order.
+
+\paragraph{A stable radix pass.}
+Each pass handles one byte of the key, beginning with the least significant. Divide the current sequence into $c$ contiguous chunks, with $c$ bounded by both the worker limit and the job count. Chunk $j$ counts occurrences of digit $b$ in $H_{b,j}$. The second prefix scan reads these histograms in digit-major order. Its offset for a given pair is
+\[
+ o_{b,j}=\sum_{a<b}\sum_{h=0}^{c-1}H_{a,h}
+          +\sum_{h<j}H_{b,h}.
+\]
+The offset reserves one interval for each chunk within each digit. Visiting elements in chunk order and incrementing the corresponding cursor scatters equal digits in their original order. Stability preserves the order established by earlier bytes. Already sorted keys skip the digit passes.
+
+The implementation computes chunk histograms and both scans with Lean tasks. It performs the final array writes in a single traversal. This avoids mutable shared destinations at the cost of a serial component. For $m$ jobs, one byte pass processes $m$ entries and $256c$ counters. With 32 jobs and eight chunks, the scan visits 2,048 counters, which is a substantial overhead for a short queue. The comparison-sort control uses the same keys and breaks ties by the original packed position.
+
+\paragraph{Execution and assembly.}
+Workers take jobs from the ordered array up to a configurable limit. Each worker starts from a fixed environment. A completion channel returns the result and any auxiliary declarations created by tactics. The initial implementation deferred replaying all of these declarations until the last job completed. The revised scheduler starts replay into a separate accumulated environment on each completion, allowing Lean to check earlier declarations while other jobs run. The parent adopts this environment only after the batch succeeds. Each result carries its original node index. Assembly traverses the bindings in source order and produces nested Lean let-bindings around the final expression. A failed worker aborts the block and outstanding workers receive cancellation requests. Different schedules may expose different errors first.
+
+\paragraph{Staging repeated repairs.}
+The first version of \texttt{proof\_stage} required open facts to precede the fixed part of a theorem. We now locate bare claims and explicit holes in place. If there are none, the draft checker selects failed top-level facts. The compiler turns each selected claim into a parameter of a private theorem. For instance, a gap of type $Q(p)$ following $p:P$ becomes an input of type $\forall p:P,\, Q(p)$. The fixed proof applies this input to $p$ at the original gap. This transformation preserves access to earlier typed facts and excludes later facts. It requires explicit types before each gap and can enlarge the input types.
+
+An optional \texttt{proof\_try} checks named candidates concurrently. A successful candidate yields a checked theorem over the original parameters and preceding facts. We audit its axioms and store a reference in the Lean environment. Failure leaves that name open without discarding successful siblings. The final \texttt{proof\_finish} command supplies any remaining proofs and applies the private theorem. Only this step establishes the original conclusion. Editing the final command lets Lean reuse the preceding snapshots. Editing a retained candidate or the stage invalidates subsequent work.
+
+\section{Correctness boundary}
+\begin{proposition}
+For any natural-number array $a$ and worker limit $p$, the offset array used in both stages equals the left scan of addition with initial value zero, including the final sum.
+\end{proposition}
+\begin{proof}
+The scan partitions an array recursively. Each leaf returns its total and prefixes. At an internal node the left total shifts the prefixes of the right child. Associativity of addition makes this shift equal to continuing the left scan across the split. The identity supplies the initial entry, including for the empty array. The Lean theorem \texttt{FutureProof.prefixOffsets\_eq} specializes the verified array scan to the natural-number sum reducer.
+\end{proof}
+
+The theorem covers offsets. We test the scatter permutation against lexicographic sorting on key and input index, including repeated digits, uneven chunks and keys extending beyond machine words. The complete compiler has no mechanized semantic preservation proof. A queue defect could reject a valid program or alter its diagnostics. Lean still checks the assembled declaration. An additional audit traverses the constants used by the proof and permits only the standard axioms of propositional extensionality, choice and quotient soundness. In particular, an admitted hole cannot count as a successful repair.
+
+\section{Experimental design}
+\paragraph{Matched mathematical workload.}
+For a symmetric step of size $h$ from position $x$, twice the next raw moment of degree $n$ can be expressed without division. We check the following identity for all integer $x,h$ separately for every degree from 1 through 32.
+\begin{align*}
+ (x+h)^n+(x-h)^n
+ &=2\sum_{j=0}^{\lfloor n/2\rfloor}
+   {n\choose 2j}x^{n-2j}h^{2j}.
+\end{align*}
+The generator expands the right side with exact integer coefficients. It compiles the propositions once and shares them across all variants. Each proof unfolds the same definition and invokes Lean's \texttt{grind} tactic. The final theorem conjoins the 32 claims in increasing degree order. The source order places the longer expansions near the end, a feature that may favor cost-based scheduling. The 32 identities belong to one generated family. Statistical uncertainty here concerns repeated executions of that family.
+
+\paragraph{Controls.}
+The serial variant checks the supplied replacements in source order. The FIFO variant uses the same ordering with eight workers. The comparison variant uses parallel packing and sorts by priority with a source-index tie break. The serial-scan variant retains parallel proof workers and parallel chunk histograms but computes both prefix sums sequentially. The full radix variant also parallelizes the two scans. We vary its worker limit to measure scaling.
+
+Two native programs supply exactly the same evidence. One uses a sequence of local facts within a theorem. The other gives Lean a top-level theorem for each identity and then assembles the conjunction. The latter permits native asynchronous declaration processing. Both controls receive completed programs. The \fp{} variants additionally resolve the supplied edits. This comparison answers how long it takes to obtain the same checked result in each representation. It does not estimate how long a person or model would take to find the fixes.
+
+\paragraph{Measurement.}
+We ran Lean 4.37.0-rc2 on an AMD Ryzen 5 PRO 4650U with six physical cores and twelve logical CPUs. The original ablation and the editor study used deferred replay. All nine ablation configurations used eight Lean threads with the same plugin, imports and CPU affinity. A worker limit of one constrains \fp{} proof jobs, leaving Lean's internal thread budget unchanged. Each invocation ran in a fresh process. We discarded one warmup per configuration and rotated the order across nine paired rounds so each configuration occupied each position once.
+
+The checked interval starts after imports and waits for the environment to be checked at both boundaries. It includes the declaration and transitive axiom audit. Process time includes startup and imports. We report median elapsed times and ratios of medians. For each contrast we drew 10,000 bootstrap samples of paired rounds with replacement, using seed 1729. We report the central 95\% percentile interval. These are exploratory, pointwise intervals. They quantify run variation on this host and have no correction for multiple comparisons.
+
+In separate untimed runs we recorded the start, finish and thread identifier of each proof elaboration. Peak overlap counts distinct threads with simultaneously open intervals. Every trace contains each of the 32 evidence identifiers exactly once. A separate test requires two workers to signal each other before either can finish. Overlap indicates concurrent execution, while the timing comparison measures whether that concurrency saves elapsed time.
+
+\paragraph{An edit in a running server.}
+We opened the transport example in a Lean language server. The client replaces the nonzero proof with \texttt{True.intro}, waits for an error for that document version, and then sends the corrected text. It stops the timer when \texttt{waitForDiagnostics} returns for the new version. It requires no error and a diagnostic displaying the checked theorem. Each corrected file includes the axiom audit.
+
+The client sends full document changes to a single open file. Each timed correction changes only the damaged expression. The two \fp{} facts remain in a repair block. Native Lean expresses them as two local proofs over the same imported functions. We rotated four configurations over twelve rounds after one warmup each. The first file load and the time to obtain the error are excluded from the correction interval. This measurement includes protocol and server scheduling costs. We neither subtract an estimated fixed delay nor assume that Lean reuses a particular proof step.
+
+\paragraph{Retrying one of 32 proofs.}
+We also damaged the proof of the sixteenth moment and restored its original tactic in a running server. The staged version makes this claim the sole input and keeps the other 31 facts in the private theorem. Ordinary filling uses the same outline in one command. Native Lean uses separate declarations in degree order or moves the edited declaration to the end. All four versions retain the original conclusion and axiom audit. We ran twelve rotated rounds after one warmup with twelve threads at each of two server settings. The default delays reporting by 200\,ms. The second run requests immediate reporting for every variant. Both measure a correction after the broken version finished processing, excluding stage preparation.
+
+\paragraph{Retaining three of four repairs.}
+We repeated the edit protocol with gaps at degrees 8, 16, 24 and 32 in their original positions. One variant checked the other three candidates in a preceding command. The control supplied all four to the final command. Both changed only the proof at degree 16 between the rejected and corrected versions. We retained both native declaration orders. This isolates repeated verification with known edits. It does not measure model generation or automatic discovery of errors.
+
+\paragraph{Mathlib migration.}
+We reconstructed three proof edits from the Mathlib migration to Lean 4.37.0-rc1 \citep{migration}. In two proofs about integer roots, unfolding a recursive call left an expression that \texttt{split\_ifs} could no longer split. The patch added \texttt{dsimp only}. In the proof of Stirling's formula, \texttt{grind} failed to identify the value of a geometric sum. The patch supplied a field identity. We replayed these edits under rc2, starting from the source before the affected lemma and its prerequisite imports. We adapted binders and proof layout to compare the same concluding statement in each version. The target module was never imported.
+
+We compared one native proof with local facts, separate Lean declarations, a staged proof and a hand-written Lean helper with the same hypothesis. For Stirling we also isolated the geometric sum inside the lemma in both staged and helper forms. Each layout had one warmup. We rotated the order for eight measured rounds per root edit and twelve for Stirling. Each pair had to produce an error before the edit and pass the final theorem and axiom checks afterwards. We timed the correction and the sum of the broken and corrected checks separately. Neither interval includes finding the patch.
+
+\section{Results}
+\begin{table}[t]
+\centering
+\caption{Median times with deferred replay for the 32 supplied proofs. Checked and process times are in milliseconds. CPU is total user and system time in seconds per process.}
+\label{tab:main}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Configuration & Checked & Process & CPU \\
+\midrule
+Serial & 741 & 1338 & 1.35 \\
+FIFO, 8 workers & 464 & 1057 & 2.40 \\
+Comparison sort & 436 & 1028 & 2.40 \\
+Radix, serial scans & 441 & 1017 & 2.38 \\
+Radix, parallel scans & 416 & 998 & 2.26 \\
+\midrule
+Lean, local facts & 587 & 1168 & 1.50 \\
+Lean, declarations & 409 & 997 & 2.01 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Concurrency reduces batch latency.}
+Eight workers brought checked time from 741 to 416\,ms (\cref{tab:main}). The speedup was $1.78\times$ with interval $[1.56,1.84]$. The process-level gain was smaller at $1.34\times$ $[1.25,1.38]$. CPU consumption rose from 1.35 to 2.26 seconds. For a service with many independent requests, this extra work matters even if an individual request finishes sooner.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=4.75cm,
+  xlabel={Proof worker limit},ylabel={Speedup over serial},
+  xtick={1,2,4,8},xmin=.6,xmax=8.5,ymin=.88,ymax=2,
+  ytick={1,1.25,1.5,1.75,2},yticklabel style={font=\footnotesize},
+  tick label style={font=\footnotesize},label style={font=\small},
+  axis lines=left,ymajorgrids,grid style={black!12},
+  legend style={draw=none,font=\footnotesize,at={(.03,.97)},anchor=north west}]
+\addplot+[color=tealink,thick,mark=*,error bars/.cd,y dir=both,y explicit]
+coordinates {(1,1) +- (0,0) (2,1.065) += (0,.107) -= (0,.031)
+ (4,1.417) += (0,.153) -= (0,.080) (8,1.781) += (0,.060) -= (0,.225)};
+\addlegendentry{Checked}
+\addplot+[color=navyink,thick,dashed,mark=square*,error bars/.cd,y dir=both,y explicit]
+coordinates {(1,1) +- (0,0) (2,1.038) += (0,.078) -= (0,.031)
+ (4,1.212) += (0,.078) -= (0,.057) (8,1.341) += (0,.041) -= (0,.088)};
+\addlegendentry{Process}
+\end{axis}
+\end{tikzpicture}
+\caption{Scaling with deferred replay on the moment table. Points use paired rounds with 95\% bootstrap intervals. The one-worker reference bypasses queue reordering. Peak observed overlap reached each configured limit.}
+\label{fig:scale}
+\end{figure}
+
+\paragraph{The worker count matters more than the measured ordering differences.}
+At two and four workers the full policy achieved $1.07\times$ and $1.42\times$ the serial checking speed, respectively (\cref{fig:scale}). FIFO alone achieved $1.60\times$ $[1.53,1.82]$ with eight workers. Relative to FIFO, radix dispatch achieved $1.12\times$ $[0.98,1.14]$. Its ratio against comparison sorting was $1.05\times$ $[0.85,1.13]$. Replacing serial scans with parallel scans gave $1.06\times$ $[0.91,1.07]$. All three ordering contrasts include one. The experiment supports running proof jobs concurrently. It leaves open whether the extra scheduling machinery pays for itself at this size.
+
+\paragraph{The choice of native control changes the conclusion.}
+Compared with local Lean facts, the parallel repair block was $1.41\times$ faster on the checked interval $[1.29,1.43]$. Relative to separate declarations, the ratio was $0.98\times$ $[0.84,1.03]$. The latter comparison also gave essentially identical median process times. The practical reason to use the block here is to express replaceable local claims while retaining much of the concurrency available to a split program.
+
+\paragraph{Overlapping replay with elaboration.}
+Profiling the moment table identified one auxiliary declaration per job. In one instrumented run the proof block returned after 224\,ms and waiting for Lean's checked environment took a further 224\,ms. This observation motivated changing the point at which the DSL submits completed results. Neither the tactics nor Lean's kernel changed.
+
+In a follow-up experiment, we interleaved the two scheduler builds with native declarations in increasing and decreasing degree order for twelve paired rounds. Median checked time fell from 422 to 379\,ms, a $1.12\times$ gain $[1.06,1.15]$. The two native medians were 399 and 404\,ms. The ratio against increasing degree was $1.054\times$ $[1.020,1.092]$. The process-level interval against that control included one. The revised scheduler consumed 2.40 CPU seconds compared with 1.97 for native declarations. These timings measure the latency of obtaining a checked theorem, with more CPU time spent to obtain it.
+
+\paragraph{Replication across worker limits.}
+In a second set of twelve rotated rounds with twelve configurations, the eight-worker advantage over separate declarations did not replicate. Its checked time was 425\,ms against 411\,ms, giving $0.97\times$ $[0.89,1.15]$. The four- and six-worker medians were 389 and 380\,ms. Six proof workers still had eight Lean threads available, as did the native control. Limiting Lean itself to six threads increased the native median to 465\,ms. A limit on proof jobs and a limit on all Lean threads therefore answer different questions.
+
+\paragraph{Four-worker replication.}
+We ran another 24 paired rounds with four configurations, rotating a balanced order after one warmup. All processes used eight Lean threads. With the original limit of four proof workers, overlapping replay reduced the median from 508 to 377\,ms, a $1.35\times$ speedup $[1.31,1.40]$. Process time fell from 1,089 to 953\,ms. Median CPU time rose from 1.91 to 2.06 seconds. Native declarations took 380\,ms to check and 960\,ms overall. The native-to-four-worker checking ratio was $1.006$ $[0.969,1.060]$. Six proof workers took 371\,ms. Neither revised configuration consistently outperformed separate declarations.
+
+\paragraph{Using all twelve hardware threads.}
+We rotated six configurations for 18 paired rounds, giving every process twelve Lean threads. With shallower goals first, four, six and twelve proof workers took 362, 345 and 362\,ms to check, respectively. Traces confirmed that all twelve workers overlapped at the highest limit. Median process CPU time rose from 2.28 seconds at six workers to 2.62 at twelve. At six workers the original deeper-first priority took 373\,ms. The revised order yielded $1.083\times$ $[1.016,1.118]$ against that control. The goal depths were already nondecreasing, so the revised policy skipped the digit passes.
+
+Native declarations took 361\,ms in source order and 364\,ms in reverse. Relative to source order, the six-worker checking ratio was $1.048$ $[0.986,1.093]$. Including startup, the median fell from 942 to 912\,ms, a ratio of $1.033$ $[1.005,1.053]$. Native process CPU time was 2.14 seconds.
+
+\paragraph{Independent comparison with native Lean.}
+We fixed the six-worker policy and alternated the two implementations for 32 new paired rounds after one warmup each. Both used twelve Lean threads. Median checked time was 344\,ms for \fp{} and 357\,ms for separate declarations, giving $1.038\times$ $[1.003,1.079]$. End-to-end time was 913 versus 946\,ms, giving $1.037\times$ $[1.015,1.056]$. This saved about 34\,ms per process at a cost of 81\,ms of additional CPU time (2.260 versus 2.178 seconds). The checking interval narrowly excludes parity and the earlier sweep included it.
+
+\begin{table}[t]
+\centering
+\caption{Warm transport correction across twelve paired rounds. Ratios divide each row's median by the parallel radix median. Brackets show 95\% paired intervals.}
+\label{tab:edit}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Configuration & Median (ms) & Ratio and interval \\
+\midrule
+Serial & 217.5 & 1.015 [0.996, 1.036] \\
+FIFO & 220.6 & 1.029 [1.007, 1.048] \\
+Radix & 214.3 & 1.000 \\
+Native local & 223.6 & 1.043 [1.019, 1.051] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A single edit offers little room for improvement.}
+Every one of the 48 measured broken versions produced an error and every correction passed. The median difference between serial and radix execution was 3.2\,ms (\cref{tab:edit}). Native local proofs took 9.2\,ms longer than the radix configuration. Even the largest contrast was below ten milliseconds. A two-fact declaration offers at most two simultaneous proof jobs. The measurements do not establish whether readers would notice this difference.
+
+\paragraph{Staged retries.}
+With default reporting, staging took 266\,ms versus 319\,ms for native degree order, 442\,ms for ordinary filling and 243\,ms for native edit-last order. The corresponding ratios were $1.20$ $[1.13,1.42]$, $1.67$ $[1.61,1.84]$ and $0.91$ $[0.88,1.02]$.
+
+With immediate reporting, the staged correction took 95\,ms, compared with 323\,ms for separate declarations in degree order and 393\,ms for ordinary filling. The speedups were $3.41\times$ $[3.06,3.80]$ and $4.15\times$ $[3.76,4.49]$, respectively. Moving the edited native declaration last gave 91\,ms, a native-to-staged ratio of $0.96$ $[0.83,1.06]$. The benefit comes from limiting the work invalidated by an edit. An author who anticipates the edit can achieve a similar result manually.
+
+\paragraph{What does retention save?}
+With immediate reporting, supplying only the outstanding candidate took 146\,ms versus 212\,ms for all four, a $1.45\times$ speedup $[1.30,1.54]$. Native degree order took 387\,ms and moving the edit last took 90\,ms. With default reporting we measured 268\,ms for retention and 264\,ms for rechecking, a ratio of $0.99$ $[0.93,1.02]$. The native controls took 324 and 242\,ms. Moving the native edit last was faster than retention at both settings.
+
+The preparation cost matters. From submitting the damaged file through receiving a successful correction, the median with immediate reporting was 681\,ms for retention versus 664\,ms for rechecking. With default reporting these medians were 744 and 698\,ms. Retaining evidence moves work to an earlier command. A single correction did not recover that cost in these runs.
+
+\paragraph{Where should the repair boundary go?}
+The Stirling proof uses a geometric sum to bound the difference between successive logarithms. With default diagnostics, isolating that sum cut median correction latency from 766 to 374\,ms relative to separate declarations, a $2.05\times$ speedup $[1.90,2.19]$. Against the native helper for the same sum, the speedup was $1.11\times$ $[1.04,1.22]$ (\cref{tab:migration}). The smaller input lets the server reuse the base case, the estimate on the ratio and the comparison of series terms.
+
+\begin{table}[t]
+\caption{Median time in milliseconds with default diagnostics. Each cell gives correction time followed by the full broken-to-accepted cycle. The last two rows isolate the geometric sum, which occurs only in the Stirling proof.}
+\label{tab:migration}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Layout & Lower root & Upper root & Stirling \\
+\midrule
+Lean local facts & 298/526 & 239/475 & 1859/3909 \\
+Lean separate & 223/462 & 233/469 & 766/1809 \\
+Lean helper & 232/469 & 223/469 & 812/2562 \\
+Staged lemma & 230/449 & 225/448 & 718/2515 \\
+\midrule
+Lean sum helper & --- & --- & 414/2542 \\
+Staged sum & --- & --- & 374/2473 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With immediate reporting, staging the entire stepwise bound took 712\,ms per correction. Exposing just the sum reduced that median to 357\,ms, a $1.99\times$ gain $[1.92,2.10]$.
+
+Relative to separate declarations, the focused correction was $2.32\times$ faster $[2.18,2.40]$. An author can also isolate the sum in Lean by hand. This reduced native latency to 407\,ms and left a $1.14\times$ ratio $[1.11,1.21]$. The full cycle favored separate declarations, at 1,826\,ms versus 2,375\,ms for the focused repair. The choice of boundary matters most when the fixed portion has already been checked.
+
+For the two root edits, staging reduced correction time relative to local facts by $1.52\times$ $[1.48,1.68]$ and $1.91\times$ $[1.67,2.14]$ with immediate diagnostics. Against separate declarations the corresponding intervals were $[0.97,1.17]$ and $[0.97,1.18]$. These edits do not establish a benefit over separate declarations.
+
+\paragraph{Can the model supply the missing evidence?}
+We gave DiffusionGemma \citep{diffusiongemma} 100 conjunctions with five independent claims each. We varied constants and rotated the order of five templates covering integers, natural numbers, lists and bit vectors. Each claim had an ill-typed proof. The model selected a first tactic and a backup from eight choices. We checked all choices in isolation, including the project's axiom audit. This gave each layout the same retry decisions and let us simulate an author who knew which declarations to put last. The isolated checks are an offline oracle. The replay excludes their cost.
+
+The first choice solved 262 of 500 claims. Backups raised that count to 323. Generating the suggestions in batches of four took 38.0 seconds on an RTX PRO 6000 Blackwell, excluding model loading. Applying \texttt{grind} directly solved all 500 claims. This control exposes a limitation of the templates. A fixed tactic suffices even though individual model predictions often fail.
+
+Only two conjunctions passed with the model's backups in each layout. Four groups repeated every failed tactic, so each layout made 100 initial checks and 96 retries. As a separate control, we kept its first choices and substituted \texttt{grind} for each failed claim. Every conjunction then passed. Median checking time across both attempts was 226\,ms with local facts, 148\,ms with separate declarations, 133\,ms with failures moved last and 371\,ms with retention. The added staging cost outweighed reuse on these small goals. Under a simulated 30-second budget including generation, the four layouts completed 44, 48, 52 and 36 conjunctions, respectively. Direct \texttt{grind} finished all 100 in 9.31 seconds without generation.
+
+\paragraph{Writing replacements directly.}
+In a separate pilot, we supplied the fixed program, typed targets where available, and compiler feedback. DiffusionGemma generated one free-form response per fixture on Turing Xeon nodes. We extracted the delimited replacement without correction. Two of eight proof recipes and 23 of 40 typed replacements passed verification. One response lacked a complete delimiter pair, six failed parsing and sixteen failed verification. The typed fixtures include program bodies. For instance, a constant can inhabit a numeric return type without implementing the intended function. The 25 accepted responses therefore measure acceptance under the supplied specifications.
+
+\section{Related work}
+Lean supports extensible elaboration and compiles metaprograms in the same language used to state theorems \citep{lean}. Its language server processes snapshots and reports diagnostics as work completes \citep{server}. This architecture makes an already-open document a different experimental setting from a fresh compiler process. Our interface concerns local claims within a repaired declaration, and our native controls retain Lean's own scheduling capabilities.
+
+Learning-based proof repair uses compiler feedback to produce corrections. For example, APRIL pairs failed Lean proofs with diagnostics and repair targets \citep{april}. Our tactic replay fixes both suggestions before the first check. It does not measure how well a model responds to fresh diagnostics.
+
+Prefix sums have long been used for compaction and radix sorting \citep{scan}. Here the two scans serve different purposes. The first maps a sparse set of proof positions into a dense queue. The second assigns stable digit intervals across chunks. Their common specification makes it possible to change the scan implementation while preserving the layout expected by the checker.
+
+\section{Discussion and limitations}
+\paragraph{Which part of repair is faster?}
+Let $f$ be the fraction of sequential repair time spent checking proposed changes. If generation and checking are sequential and the latter speeds up by $s$, the whole loop speeds up by $1/(1-f+f/s)$. For example, a hypothetical loop spending a quarter of its time in checking would gain only about $1.12\times$ from the observed $1.78\times$ checked speedup. Measuring candidate generation and retry behavior is necessary before extending the result to an automated prover.
+
+\paragraph{Scope of the evaluation.}
+The checking experiments used one machine. Pairing reduces sensitivity to slow drift but cannot remove thermal effects or correlated timings. The three historical edits come from a single migration. We chose their boundaries after inspecting the failures. The intervals describe variation across runs on those edits. They do not quantify uncertainty across projects. The model pilot uses constructed tasks and provides no estimate of automatic repair success on Mathlib migrations.
+
+\paragraph{Expressiveness and cost.}
+Local names make the repair boundary explicit, but they require the author to state intermediate types. Some proofs are shorter as a single tactic invocation. In the generated table, replacing the longer explicit hole syntax with bare typed facts reduced the repair file from 4,573 to 4,061 bytes. The completed Lean file with local facts took 3,657 bytes. These counts include imports and timing commands. Only the repair files encode a separate set of replacements. We have no user study of comprehension, edit accuracy or time spent writing annotations. A useful next experiment would assign the same repairs to readers with and without the typed outline and measure how often they choose the correct target.
+
+\section{Conclusion}
+Typed claims let authors keep repairs local while checking several proofs at once. Parallel checking reduced batch latency, although separate Lean declarations already exposed much of the available parallelism. The Stirling repair illustrates a second opportunity. Naming the geometric sum let the editor reuse the rest of the proof. This saved 392\,ms per correction compared with separate declarations and 40\,ms compared with a hand-written helper under default reporting. A user who checks the broken and corrected versions only once pays for preparing that reusable proof. Whether the investment pays off depends on how often the same fact changes.
+
+\section*{AI Use Statement}
+OpenAI Codex assisted with implementation, experimental execution, manuscript drafting, and figure preparation. The evidence review used the scientific critical thinking procedure from Scientific Agent Skills \citep{skills}. An image model supplied a composition sketch. The final diagrams use editable vector elements and the measured data.
+
+\section*{Impact Statement}
+Lower latency can cost more CPU time on shared systems. A successful check establishes the formal claim under its stated hypotheses. Users must still assess whether the statement captures their intended mathematics.
+
+\bibliography{fp}
+\bibliographystyle{icml2027}
+
+\clearpage
+\appendix
+\section{Reproducing the experiments}
+Use the repository's pinned Lean toolchain with Lake, Node.js 22 or later, and uv with Python 3.12. Run the following commands separately from the repository root on an otherwise idle Linux host.
+\begin{small}
+\begin{verbatim}
+bash tools/check.sh
+bash tools/check-repairs.sh
+bash benchmarks/moments/ablate.sh
+bash benchmarks/moments/ablate.sh \
+  .lake/benchmarks/native12 native
+bash benchmarks/moments/ablate.sh \
+  .lake/benchmarks/paired12 paired
+bash benchmarks/run-warm.sh
+bash benchmarks/run-warm.sh \
+  .lake/history/default history
+bash benchmarks/run-warm.sh \
+  .lake/history/fast history immediate
+bash benchmarks/run-warm.sh \
+  .lake/benchmarks/stage-default moments
+bash benchmarks/run-warm.sh \
+  .lake/benchmarks/stage-immediate \
+  moments immediate
+bash benchmarks/run-warm.sh \
+  .lake/benchmarks/retry-default retry
+bash benchmarks/run-warm.sh \
+  .lake/benchmarks/retry-immediate \
+  retry immediate
+\end{verbatim}
+\end{small}
+The ablation writes logs to \texttt{.lake/benchmarks/dispatch}. Its generator shares the same expanded propositions across variants. The evidence trace adds a timer around each proof and is excluded from the timing samples. The warm experiment writes both failure and correction times under \texttt{.lake/benchmarks/warm}. The initial reports are under \texttt{scan-repair-2026-12-15}. The follow-up reports are under \texttt{pipeline-2026-12-15}. The paired archive contains both scheduler sources and the original ablation scripts. The default archive contains the 24-round driver and raw logs. To compare builds, save the original shared plugin under \texttt{.lake/pipeline/old/} before rebuilding. Extract the default archive to \texttt{.lake/pipeline/default/} and run its script from the project root after running the current ablation with output directory \texttt{.lake/benchmarks/pipelined}. The current ablation uses the new ordering. The twelve-thread runs are archived as \texttt{native12} and \texttt{paired12} in the follow-up directory. The staged runs use \texttt{stage-default} and \texttt{stage-immediate} in the same directory. The four-input reports are \texttt{retry-default} and \texttt{retry-immediate}. The original staged archive contains the earlier compiler and the single-input driver.
+
+\paragraph{Model replay.}
+From the repository root, run \path{benchmarks/repair/run-replay.sh} with an output directory and \texttt{prepare}. Unpack \texttt{replay.tar.gz} from \path{benchmarks/results/diffusiongemma-2026-12-15} into that directory to reuse the saved responses. For fresh generation, the archive includes the two prompt files. The accompanying JSON records job boundaries and model revision. Run the same shell script with \texttt{replay}, \texttt{fallback} and \texttt{project} in turn. We used seed 1729, bfloat16 weights and a limit of 256 new tokens. We rotated the four layouts across groups in a warm Lean server with twelve threads and immediate diagnostics. Budget counts accumulate checking times in input order and charge each generation batch once at its first group. These are simulated serial budgets.
+
+\paragraph{Controls for the two scans.}
+The option \texttt{futureproof.repairOrder} selects \texttt{fifo}, \texttt{comparison}, \texttt{serialScan}, or \texttt{radix}. The last two share chunk boundaries and stable scatter. The comparison mode packs the same jobs before sorting. A limit of one selects source order without scanning. The \texttt{longFirst} control retains the original descending depth priority. The default worker limit is six. We explicitly set the limit to eight in the full parallel comparison.
+
+\paragraph{Worked offset example.}
+The counts in \cref{fig:queue} correspond to $H_{0,0}=0$, $H_{0,1}=1$, $H_{1,0}=1$, and $H_{1,1}=1$. Digit zero begins at offset zero in both chunks because the first chunk has no such entries. The two digit-one intervals start at one and two. Writing the items gives $[B,A,C]$. Jobs $A$ and $C$ share a digit but retain their relative order. The execution is free to finish $C$ before $A$ because each result points back to its own source binding.
+\end{document}

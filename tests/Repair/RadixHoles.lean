@@ -1,0 +1,11 @@
+import BenchmarkFixtures.RadixRepair
+import BenchmarkFixtures.HoleReplay
+
+#check_proof_axioms passPermutation
+#check_proof_axioms passLength
+#check_proof_axioms lowerStable
+#check_proof_axioms upperStable
+#check_proof_axioms passMap
+#check_proof_axioms passChunks
+#check_proof_axioms passIdempotent
+#check_proof_axioms passOrdered

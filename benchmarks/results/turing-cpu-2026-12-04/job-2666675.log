@@ -1,0 +1,1932 @@
+compute-3-01.int.turing.wpi.edu
+JobId=2666675 JobName=sfp-cpu-scaling
+   UserId=afrenk(901022316) GroupId=afrenk(901022316) MCS_label=N/A
+   Priority=53563 Nice=0 Account=nth QOS=short
+   JobState=RUNNING Reason=Prolog Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:01 TimeLimit=02:00:00 TimeMin=N/A
+   SubmitTime=2026-12-04T18:10:18 EligibleTime=2026-12-04T18:10:18
+   AccrueTime=2026-12-04T18:10:18
+   StartTime=2026-12-04T18:10:40 EndTime=2026-12-04T20:10:40 Deadline=N/A
+   PreemptEligibleTime=2026-12-04T18:10:40 PreemptTime=None
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-04T18:10:40 Scheduler=Backfill
+   Partition=short AllocNode:Sid=login-03:2717647
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=compute-3-01
+   BatchHost=compute-3-01
+   NumNodes=1 NumCPUs=64 NumTasks=1 CPUs/Task=64 ReqB:S:C:T=0:0:*:1
+   ReqTRES=cpu=64,mem=64G,node=1,billing=64
+   AllocTRES=cpu=64,mem=64G,node=1,billing=64
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=64 MinMemoryNode=64G MinTmpDiskNode=0
+   Features=EPYC-9654 DelayBoot=00:00:00
+   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/scratch/afrenk/sfp-cpu-2026-12-04/project/benchmarks/turing-cpu.sbatch
+   WorkDir=/scratch/afrenk/sfp-cpu-2026-12-04/project
+   StdErr=/scratch/afrenk/sfp-cpu-2026-12-04/job-2666675.log
+   StdIn=/dev/null
+   StdOut=/scratch/afrenk/sfp-cpu-2026-12-04/job-2666675.log
+   TresPerTask=cpu=64
+   
+
+{"leaves":64,"padding":2400,"totalNodes":127}
+⚠ [3/48] Replayed SFP.Diagnostics
+warning: SFP/Diagnostics.lean:404:4: Variable name `other` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _other
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [24/48] Built SFP.Equality (8.2s)
+✔ [25/48] Built SFP.Planning.Model (8.2s)
+✔ [26/48] Built SFP.Search (8.3s)
+✔ [27/48] Built SFP.Plan.Model (980ms)
+✔ [28/48] Built SFP.Plan.Policy (1.1s)
+✔ [29/48] Built SFP.Plan.Syntax (1.2s)
+✔ [30/48] Built SFP.Plan.Backend (1.8s)
+✔ [31/48] Built SFP.Plan (1.3s)
+✔ [32/48] Built SFP.Planning.Nested (1.9s)
+✔ [33/48] Built SFP.Functions (2.1s)
+⚠ [34/48] Built SFP.Effects (1.5s)
+warning: SFP/Effects.lean:17:6: Variable name `step` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _step
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:18:7: Variable name `store` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _store
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:18:13: Variable name `value` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _value
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:22:6: Variable name `project` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _project
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:23:7: Variable name `environment` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _environment
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:23:19: Variable name `value` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _value
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:27:6: Variable name `action` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _action
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:27:36: Variable name `initial` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _initial
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:28:7: Variable name `store` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _store
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:28:13: Variable name `value` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _value
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:32:6: Variable name `action` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _action
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:32:43: Variable name `context` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _context
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:33:7: Variable name `environment` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _environment
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:33:19: Variable name `value` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _value
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:38:6: Variable name `acquire` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _acquire
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:38:30: Variable name `release` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _release
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:39:6: Variable name `consume` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _consume
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:40:7: Variable name `resource` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _resource
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SFP/Effects.lean:40:16: Variable name `value` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _value
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [35/48] Built SFP.Planning.EvidenceCapture (1.7s)
+✔ [36/48] Built SFP.DataTypes (2.6s)
+✔ [37/48] Built SFP.Planning.Evidence (1.7s)
+✔ [38/48] Built SFP.Interfaces (1.5s)
+✔ [39/48] Built SFP.Printing (2.2s)
+✔ [40/48] Built SFP.Planning (1.8s)
+✔ [41/48] Built SFP.Printing.Values (1.9s)
+✔ [42/48] Built SFP.Planning.Filling (1.4s)
+✔ [43/48] Built SFP.Printing.Bodies (1.8s)
+✔ [44/48] Built SFP.Planning.Groups (1.3s)
+✔ [45/48] Built SFP (1.4s)
+✔ [47/48] Built BenchmarkFixtures.WideDecisionTree (52s)
+Build completed successfully (48 jobs).
+2026-12-04T18:11:49.985Z original-8-threads-1 sfp-sequential round=1 wall=14.569
+2026-12-04T18:11:52.517Z original-8-threads-1 sfp-parallel round=1 wall=2.412
+2026-12-04T18:11:54.647Z original-8-threads-1 lean-declarations round=1 wall=2.053
+2026-12-04T18:11:56.918Z original-8-threads-8 sfp-sequential round=1 wall=2.191
+2026-12-04T18:11:58.578Z original-8-threads-8 sfp-parallel round=1 wall=1.586
+2026-12-04T18:12:00.129Z original-8-threads-8 lean-declarations round=1 wall=1.474
+2026-12-04T18:12:02.391Z original-8-threads-64 sfp-sequential round=1 wall=2.188
+2026-12-04T18:12:04.151Z original-8-threads-64 sfp-parallel round=1 wall=1.684
+2026-12-04T18:12:05.748Z original-8-threads-64 lean-declarations round=1 wall=1.522
+2026-12-04T18:12:16.004Z wide-64-threads-1 sfp-sequential round=1 wall=10.179
+2026-12-04T18:12:28.095Z wide-64-threads-1 sfp-parallel round=1 wall=12.015
+2026-12-04T18:12:36.371Z wide-64-threads-1 lean-declarations round=1 wall=8.202
+2026-12-04T18:12:46.297Z wide-64-threads-8 sfp-sequential round=1 wall=9.848
+2026-12-04T18:12:49.613Z wide-64-threads-8 sfp-parallel round=1 wall=3.239
+2026-12-04T18:12:53.156Z wide-64-threads-8 lean-declarations round=1 wall=3.464
+2026-12-04T18:13:03.428Z wide-64-threads-32 sfp-sequential round=1 wall=10.194
+2026-12-04T18:13:07.150Z wide-64-threads-32 sfp-parallel round=1 wall=3.643
+2026-12-04T18:13:11.210Z wide-64-threads-32 lean-declarations round=1 wall=3.983
+2026-12-04T18:13:22.016Z wide-64-threads-64 sfp-sequential round=1 wall=10.728
+2026-12-04T18:13:26.642Z wide-64-threads-64 sfp-parallel round=1 wall=4.549
+2026-12-04T18:13:30.947Z wide-64-threads-64 lean-declarations round=1 wall=4.228
+{
+  "output": "results/pilot-2666675",
+  "summaries": [
+    {
+      "group": "original-8-threads-1",
+      "leaves": 8,
+      "threads": 1,
+      "mode": "sfp-sequential",
+      "wallSeconds": 14.569396556005813,
+      "checkedConstructionSeconds": 0.984522,
+      "userSeconds": 1.488701,
+      "systemSeconds": 1.929838,
+      "peakRssKiB": 902660
+    },
+    {
+      "group": "original-8-threads-1",
+      "leaves": 8,
+      "threads": 1,
+      "mode": "sfp-parallel",
+      "wallSeconds": 2.4122245010221377,
+      "checkedConstructionSeconds": 1.184927,
+      "userSeconds": 1.6155599999999999,
+      "systemSeconds": 0.793515,
+      "peakRssKiB": 901808
+    },
+    {
+      "group": "original-8-threads-1",
+      "leaves": 8,
+      "threads": 1,
+      "mode": "lean-declarations",
+      "wallSeconds": 2.0533157530007884,
+      "checkedConstructionSeconds": 0.867215,
+      "userSeconds": 1.2733240000000001,
+      "systemSeconds": 0.763378,
+      "peakRssKiB": 869112
+    },
+    {
+      "group": "original-8-threads-8",
+      "leaves": 8,
+      "threads": 8,
+      "mode": "sfp-sequential",
+      "wallSeconds": 2.191205362905748,
+      "checkedConstructionSeconds": 0.932561,
+      "userSeconds": 1.4451100000000001,
+      "systemSeconds": 0.773667,
+      "peakRssKiB": 915400
+    },
+    {
+      "group": "original-8-threads-8",
+      "leaves": 8,
+      "threads": 8,
+      "mode": "sfp-parallel",
+      "wallSeconds": 1.58566265006084,
+      "checkedConstructionSeconds": 0.334721,
+      "userSeconds": 1.644006,
+      "systemSeconds": 0.9025559999999999,
+      "peakRssKiB": 973444
+    },
+    {
+      "group": "original-8-threads-8",
+      "leaves": 8,
+      "threads": 8,
+      "mode": "lean-declarations",
+      "wallSeconds": 1.474019146990031,
+      "checkedConstructionSeconds": 0.280037,
+      "userSeconds": 1.298757,
+      "systemSeconds": 0.787165,
+      "peakRssKiB": 913904
+    },
+    {
+      "group": "original-8-threads-64",
+      "leaves": 8,
+      "threads": 64,
+      "mode": "sfp-sequential",
+      "wallSeconds": 2.188158691045828,
+      "checkedConstructionSeconds": 0.952364,
+      "userSeconds": 1.445181,
+      "systemSeconds": 0.801095,
+      "peakRssKiB": 915948
+    },
+    {
+      "group": "original-8-threads-64",
+      "leaves": 8,
+      "threads": 64,
+      "mode": "sfp-parallel",
+      "wallSeconds": 1.6836257500108331,
+      "checkedConstructionSeconds": 0.418222,
+      "userSeconds": 2.145686,
+      "systemSeconds": 1.30603,
+      "peakRssKiB": 979668
+    },
+    {
+      "group": "original-8-threads-64",
+      "leaves": 8,
+      "threads": 64,
+      "mode": "lean-declarations",
+      "wallSeconds": 1.5220695730531588,
+      "checkedConstructionSeconds": 0.343258,
+      "userSeconds": 1.633907,
+      "systemSeconds": 0.9679369999999999,
+      "peakRssKiB": 941340
+    },
+    {
+      "group": "wide-64-threads-1",
+      "leaves": 64,
+      "threads": 1,
+      "mode": "sfp-sequential",
+      "wallSeconds": 10.17927856510505,
+      "checkedConstructionSeconds": 8.922166,
+      "userSeconds": 9.261436,
+      "systemSeconds": 0.913802,
+      "peakRssKiB": 947512
+    },
+    {
+      "group": "wide-64-threads-1",
+      "leaves": 64,
+      "threads": 1,
+      "mode": "sfp-parallel",
+      "wallSeconds": 12.015141463954933,
+      "checkedConstructionSeconds": 10.646673,
+      "userSeconds": 10.938061,
+      "systemSeconds": 0.995008,
+      "peakRssKiB": 961244
+    },
+    {
+      "group": "wide-64-threads-1",
+      "leaves": 64,
+      "threads": 1,
+      "mode": "lean-declarations",
+      "wallSeconds": 8.202233614982106,
+      "checkedConstructionSeconds": 6.995912,
+      "userSeconds": 7.313811,
+      "systemSeconds": 0.86169,
+      "peakRssKiB": 912668
+    },
+    {
+      "group": "wide-64-threads-8",
+      "leaves": 64,
+      "threads": 8,
+      "mode": "sfp-sequential",
+      "wallSeconds": 9.84838803706225,
+      "checkedConstructionSeconds": 8.483253,
+      "userSeconds": 9.19846,
+      "systemSeconds": 0.928979,
+      "peakRssKiB": 960144
+    },
+    {
+      "group": "wide-64-threads-8",
+      "leaves": 64,
+      "threads": 8,
+      "mode": "sfp-parallel",
+      "wallSeconds": 3.2392842679983005,
+      "checkedConstructionSeconds": 1.943687,
+      "userSeconds": 11.221466,
+      "systemSeconds": 1.08816,
+      "peakRssKiB": 1013804
+    },
+    {
+      "group": "wide-64-threads-8",
+      "leaves": 64,
+      "threads": 8,
+      "mode": "lean-declarations",
+      "wallSeconds": 3.463699155021459,
+      "checkedConstructionSeconds": 2.241276,
+      "userSeconds": 7.472116,
+      "systemSeconds": 0.9249539999999999,
+      "peakRssKiB": 960532
+    },
+    {
+      "group": "wide-64-threads-32",
+      "leaves": 64,
+      "threads": 32,
+      "mode": "sfp-sequential",
+      "wallSeconds": 10.194410786964,
+      "checkedConstructionSeconds": 8.753042,
+      "userSeconds": 9.587935,
+      "systemSeconds": 1.023245,
+      "peakRssKiB": 971888
+    },
+    {
+      "group": "wide-64-threads-32",
+      "leaves": 64,
+      "threads": 32,
+      "mode": "sfp-parallel",
+      "wallSeconds": 3.6427203350467607,
+      "checkedConstructionSeconds": 2.301235,
+      "userSeconds": 15.490416,
+      "systemSeconds": 12.335101,
+      "peakRssKiB": 1195012
+    },
+    {
+      "group": "wide-64-threads-32",
+      "leaves": 64,
+      "threads": 32,
+      "mode": "lean-declarations",
+      "wallSeconds": 3.982617984060198,
+      "checkedConstructionSeconds": 2.766527,
+      "userSeconds": 11.77245,
+      "systemSeconds": 23.937229,
+      "peakRssKiB": 1086356
+    },
+    {
+      "group": "wide-64-threads-64",
+      "leaves": 64,
+      "threads": 64,
+      "mode": "sfp-sequential",
+      "wallSeconds": 10.728107714094222,
+      "checkedConstructionSeconds": 9.142915,
+      "userSeconds": 10.278562,
+      "systemSeconds": 1.014798,
+      "peakRssKiB": 954536
+    },
+    {
+      "group": "wide-64-threads-64",
+      "leaves": 64,
+      "threads": 64,
+      "mode": "sfp-parallel",
+      "wallSeconds": 4.549318635952659,
+      "checkedConstructionSeconds": 3.195344,
+      "userSeconds": 24.427772,
+      "systemSeconds": 64.545466,
+      "peakRssKiB": 1381264
+    },
+    {
+      "group": "wide-64-threads-64",
+      "leaves": 64,
+      "threads": 64,
+      "mode": "lean-declarations",
+      "wallSeconds": 4.228353844024241,
+      "checkedConstructionSeconds": 2.845652,
+      "userSeconds": 15.054661,
+      "systemSeconds": 57.104358,
+      "peakRssKiB": 1284472
+    }
+  ],
+  "comparisons": [
+    {
+      "group": "original-8-threads-1",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 6.039817831977201,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-1",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8308714376497455,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-1",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.8512125434969805,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-1",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.7318720900106082,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-8",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.381886218245523,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-8",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.786084530101189,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-8",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.9295918945517665,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-8",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8366281171483115,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-64",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.2996704826068077,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-64",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.277173367254712,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-64",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.9040427025087762,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-64",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8207554839295876,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-1",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 0.8472042210774283,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-1",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8380238596601963,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-1",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.682658097666895,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-1",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.6570984193841588,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-8",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 3.040297554110005,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-8",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 4.364515994602011,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-8",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.0692791581276793,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-8",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.1531054125484197,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-32",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 2.798570806790507,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-32",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.8036280518938743,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-32",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.0933087412018068,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-32",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.2021923010905013,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-64",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 2.358179009338105,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-64",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.861324164158851,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-64",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.9294477222606753,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-64",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8905620177358056,
+      "confidence95": null
+    }
+  ],
+  "scaling": [
+    {
+      "group": "original-8-threads-8",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 6.649032903372142,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0557186071474145,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 1.5212721955263206,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.540043797670299,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.3930048040377832,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.096787210261501,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 6.65829065123352,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0337665010437187,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 1.432755765945381,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.8332488486975818,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.3490288416198932,
+      "confidence95": null
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.526423273456117,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.0335984454306193,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0517387610625313,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 3.709196374845987,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 5.477565575115746,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 2.3680560140712594,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.1213969185410453,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 0.9985156354619044,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0193217398020025,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 3.2983979989780625,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 4.6265040293581485,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 2.059508003983876,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.5287705487783056,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 0.9488419427157562,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.9758557309129529,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 2.6410859351554037,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.33193327541573,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.9398172238054263,
+      "confidence95": null
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.4584566208376852,
+      "confidence95": null
+    }
+  ]
+}
+2026-12-04T18:13:33.833Z original-8-threads-1 sfp-sequential round=warmup wall=2.221
+2026-12-04T18:13:36.323Z original-8-threads-1 sfp-parallel round=warmup wall=2.416
+2026-12-04T18:13:38.463Z original-8-threads-1 lean-declarations round=warmup wall=2.064
+2026-12-04T18:13:40.740Z original-8-threads-8 sfp-sequential round=warmup wall=2.202
+2026-12-04T18:13:42.387Z original-8-threads-8 sfp-parallel round=warmup wall=1.572
+2026-12-04T18:13:44.064Z original-8-threads-8 lean-declarations round=warmup wall=1.602
+2026-12-04T18:13:46.343Z original-8-threads-64 sfp-sequential round=warmup wall=2.201
+2026-12-04T18:13:48.328Z original-8-threads-64 sfp-parallel round=warmup wall=1.912
+2026-12-04T18:13:49.976Z original-8-threads-64 lean-declarations round=warmup wall=1.572
+2026-12-04T18:14:00.295Z wide-64-threads-1 sfp-sequential round=warmup wall=10.242
+2026-12-04T18:14:12.453Z wide-64-threads-1 sfp-parallel round=warmup wall=12.082
+2026-12-04T18:14:20.679Z wide-64-threads-1 lean-declarations round=warmup wall=8.150
+2026-12-04T18:14:30.790Z wide-64-threads-8 sfp-sequential round=warmup wall=10.038
+2026-12-04T18:14:34.064Z wide-64-threads-8 sfp-parallel round=warmup wall=3.200
+2026-12-04T18:14:37.574Z wide-64-threads-8 lean-declarations round=warmup wall=3.437
+2026-12-04T18:14:47.806Z wide-64-threads-32 sfp-sequential round=warmup wall=10.160
+2026-12-04T18:14:51.605Z wide-64-threads-32 sfp-parallel round=warmup wall=3.722
+2026-12-04T18:14:55.515Z wide-64-threads-32 lean-declarations round=warmup wall=3.834
+2026-12-04T18:15:06.393Z wide-64-threads-64 sfp-sequential round=warmup wall=10.801
+2026-12-04T18:15:10.978Z wide-64-threads-64 sfp-parallel round=warmup wall=4.509
+2026-12-04T18:15:15.400Z wide-64-threads-64 lean-declarations round=warmup wall=4.346
+2026-12-04T18:15:17.696Z original-8-threads-1 sfp-sequential round=1 wall=2.222
+2026-12-04T18:15:20.179Z original-8-threads-1 sfp-parallel round=1 wall=2.407
+2026-12-04T18:15:22.283Z original-8-threads-1 lean-declarations round=1 wall=2.028
+2026-12-04T18:15:24.540Z original-8-threads-8 sfp-sequential round=1 wall=2.180
+2026-12-04T18:15:26.195Z original-8-threads-8 sfp-parallel round=1 wall=1.577
+2026-12-04T18:15:27.917Z original-8-threads-8 lean-declarations round=1 wall=1.644
+2026-12-04T18:15:30.194Z original-8-threads-64 sfp-sequential round=1 wall=2.202
+2026-12-04T18:15:31.928Z original-8-threads-64 sfp-parallel round=1 wall=1.658
+2026-12-04T18:15:33.547Z original-8-threads-64 lean-declarations round=1 wall=1.539
+2026-12-04T18:15:43.830Z wide-64-threads-1 sfp-sequential round=1 wall=10.200
+2026-12-04T18:15:56.001Z wide-64-threads-1 sfp-parallel round=1 wall=12.095
+2026-12-04T18:16:04.612Z wide-64-threads-1 lean-declarations round=1 wall=8.535
+2026-12-04T18:16:14.449Z wide-64-threads-8 sfp-sequential round=1 wall=9.759
+2026-12-04T18:16:17.717Z wide-64-threads-8 sfp-parallel round=1 wall=3.192
+2026-12-04T18:16:21.271Z wide-64-threads-8 lean-declarations round=1 wall=3.475
+2026-12-04T18:16:31.461Z wide-64-threads-32 sfp-sequential round=1 wall=10.110
+2026-12-04T18:16:35.062Z wide-64-threads-32 sfp-parallel round=1 wall=3.524
+2026-12-04T18:16:39.107Z wide-64-threads-32 lean-declarations round=1 wall=3.968
+2026-12-04T18:16:49.860Z wide-64-threads-64 sfp-sequential round=1 wall=10.677
+2026-12-04T18:16:54.567Z wide-64-threads-64 sfp-parallel round=1 wall=4.632
+2026-12-04T18:16:58.900Z wide-64-threads-64 lean-declarations round=1 wall=4.256
+2026-12-04T18:17:00.581Z original-8-threads-8 sfp-parallel round=2 wall=1.603
+2026-12-04T18:17:02.125Z original-8-threads-8 lean-declarations round=2 wall=1.468
+2026-12-04T18:17:04.343Z original-8-threads-8 sfp-sequential round=2 wall=2.143
+2026-12-04T18:17:06.044Z original-8-threads-64 sfp-parallel round=2 wall=1.623
+2026-12-04T18:17:07.637Z original-8-threads-64 lean-declarations round=2 wall=1.517
+2026-12-04T18:17:09.985Z original-8-threads-64 sfp-sequential round=2 wall=2.270
+2026-12-04T18:17:22.276Z wide-64-threads-1 sfp-parallel round=2 wall=12.214
+2026-12-04T18:17:30.501Z wide-64-threads-1 lean-declarations round=2 wall=8.146
+2026-12-04T18:17:41.054Z wide-64-threads-1 sfp-sequential round=2 wall=10.471
+2026-12-04T18:17:44.298Z wide-64-threads-8 sfp-parallel round=2 wall=3.164
+2026-12-04T18:17:47.817Z wide-64-threads-8 lean-declarations round=2 wall=3.444
+2026-12-04T18:17:57.796Z wide-64-threads-8 sfp-sequential round=2 wall=9.900
+2026-12-04T18:18:01.446Z wide-64-threads-32 sfp-parallel round=2 wall=3.573
+2026-12-04T18:18:05.269Z wide-64-threads-32 lean-declarations round=2 wall=3.748
+2026-12-04T18:18:15.423Z wide-64-threads-32 sfp-sequential round=2 wall=10.076
+2026-12-04T18:18:20.206Z wide-64-threads-64 sfp-parallel round=2 wall=4.707
+2026-12-04T18:18:24.395Z wide-64-threads-64 lean-declarations round=2 wall=4.115
+2026-12-04T18:18:35.450Z wide-64-threads-64 sfp-sequential round=2 wall=10.976
+2026-12-04T18:18:37.944Z original-8-threads-1 sfp-parallel round=2 wall=2.417
+2026-12-04T18:18:40.061Z original-8-threads-1 lean-declarations round=2 wall=2.041
+2026-12-04T18:18:42.518Z original-8-threads-1 sfp-sequential round=2 wall=2.371
+2026-12-04T18:18:44.337Z original-8-threads-64 lean-declarations round=3 wall=1.743
+2026-12-04T18:18:46.624Z original-8-threads-64 sfp-sequential round=3 wall=2.209
+2026-12-04T18:18:48.586Z original-8-threads-64 sfp-parallel round=3 wall=1.885
+2026-12-04T18:18:57.071Z wide-64-threads-1 lean-declarations round=3 wall=8.408
+2026-12-04T18:19:07.534Z wide-64-threads-1 sfp-sequential round=3 wall=10.385
+2026-12-04T18:19:19.663Z wide-64-threads-1 sfp-parallel round=3 wall=12.052
+2026-12-04T18:19:23.373Z wide-64-threads-8 lean-declarations round=3 wall=3.632
+2026-12-04T18:19:33.255Z wide-64-threads-8 sfp-sequential round=3 wall=9.804
+2026-12-04T18:19:36.469Z wide-64-threads-8 sfp-parallel round=3 wall=3.136
+2026-12-04T18:19:40.682Z wide-64-threads-32 lean-declarations round=3 wall=4.135
+2026-12-04T18:19:50.775Z wide-64-threads-32 sfp-sequential round=3 wall=10.017
+2026-12-04T18:19:54.420Z wide-64-threads-32 sfp-parallel round=3 wall=3.569
+2026-12-04T18:19:58.946Z wide-64-threads-64 lean-declarations round=3 wall=4.449
+2026-12-04T18:20:09.445Z wide-64-threads-64 sfp-sequential round=3 wall=10.418
+2026-12-04T18:20:14.201Z wide-64-threads-64 sfp-parallel round=3 wall=4.674
+2026-12-04T18:20:16.306Z original-8-threads-1 lean-declarations round=3 wall=2.031
+2026-12-04T18:20:18.587Z original-8-threads-1 sfp-sequential round=3 wall=2.203
+2026-12-04T18:20:21.060Z original-8-threads-1 sfp-parallel round=3 wall=2.397
+2026-12-04T18:20:22.605Z original-8-threads-8 lean-declarations round=3 wall=1.466
+2026-12-04T18:20:24.833Z original-8-threads-8 sfp-sequential round=3 wall=2.150
+2026-12-04T18:20:26.637Z original-8-threads-8 sfp-parallel round=3 wall=1.725
+2026-12-04T18:20:37.036Z wide-64-threads-1 sfp-sequential round=4 wall=10.321
+2026-12-04T18:20:49.062Z wide-64-threads-1 sfp-parallel round=4 wall=11.946
+2026-12-04T18:20:57.479Z wide-64-threads-1 lean-declarations round=4 wall=8.338
+2026-12-04T18:21:07.403Z wide-64-threads-8 sfp-sequential round=4 wall=9.845
+2026-12-04T18:21:10.795Z wide-64-threads-8 sfp-parallel round=4 wall=3.314
+2026-12-04T18:21:14.281Z wide-64-threads-8 lean-declarations round=4 wall=3.411
+2026-12-04T18:21:24.297Z wide-64-threads-32 sfp-sequential round=4 wall=9.939
+2026-12-04T18:21:28.136Z wide-64-threads-32 sfp-parallel round=4 wall=3.760
+2026-12-04T18:21:32.207Z wide-64-threads-32 lean-declarations round=4 wall=3.994
+2026-12-04T18:21:42.916Z wide-64-threads-64 sfp-sequential round=4 wall=10.633
+2026-12-04T18:21:47.659Z wide-64-threads-64 sfp-parallel round=4 wall=4.665
+2026-12-04T18:21:51.887Z wide-64-threads-64 lean-declarations round=4 wall=4.151
+2026-12-04T18:21:54.210Z original-8-threads-1 sfp-sequential round=4 wall=2.245
+2026-12-04T18:21:56.716Z original-8-threads-1 sfp-parallel round=4 wall=2.429
+2026-12-04T18:21:58.859Z original-8-threads-1 lean-declarations round=4 wall=2.066
+2026-12-04T18:22:01.265Z original-8-threads-8 sfp-sequential round=4 wall=2.320
+2026-12-04T18:22:02.912Z original-8-threads-8 sfp-parallel round=4 wall=1.572
+2026-12-04T18:22:04.455Z original-8-threads-8 lean-declarations round=4 wall=1.467
+2026-12-04T18:22:06.899Z original-8-threads-64 sfp-sequential round=4 wall=2.369
+2026-12-04T18:22:08.637Z original-8-threads-64 sfp-parallel round=4 wall=1.663
+2026-12-04T18:22:10.247Z original-8-threads-64 lean-declarations round=4 wall=1.533
+2026-12-04T18:22:13.486Z wide-64-threads-8 sfp-parallel round=5 wall=3.161
+2026-12-04T18:22:16.996Z wide-64-threads-8 lean-declarations round=5 wall=3.435
+2026-12-04T18:22:27.058Z wide-64-threads-8 sfp-sequential round=5 wall=9.983
+2026-12-04T18:22:30.859Z wide-64-threads-32 sfp-parallel round=5 wall=3.723
+2026-12-04T18:22:34.704Z wide-64-threads-32 lean-declarations round=5 wall=3.768
+2026-12-04T18:22:44.959Z wide-64-threads-32 sfp-sequential round=5 wall=10.172
+2026-12-04T18:22:49.715Z wide-64-threads-64 sfp-parallel round=5 wall=4.680
+2026-12-04T18:22:54.123Z wide-64-threads-64 lean-declarations round=5 wall=4.331
+2026-12-04T18:23:04.546Z wide-64-threads-64 sfp-sequential round=5 wall=10.343
+2026-12-04T18:23:07.118Z original-8-threads-1 sfp-parallel round=5 wall=2.494
+2026-12-04T18:23:09.478Z original-8-threads-1 lean-declarations round=5 wall=2.281
+2026-12-04T18:23:11.823Z original-8-threads-1 sfp-sequential round=5 wall=2.269
+2026-12-04T18:23:13.545Z original-8-threads-8 sfp-parallel round=5 wall=1.644
+2026-12-04T18:23:15.128Z original-8-threads-8 lean-declarations round=5 wall=1.506
+2026-12-04T18:23:17.459Z original-8-threads-8 sfp-sequential round=5 wall=2.253
+2026-12-04T18:23:19.381Z original-8-threads-64 sfp-parallel round=5 wall=1.844
+2026-12-04T18:23:21.178Z original-8-threads-64 lean-declarations round=5 wall=1.719
+2026-12-04T18:23:23.661Z original-8-threads-64 sfp-sequential round=5 wall=2.406
+2026-12-04T18:23:36.466Z wide-64-threads-1 sfp-parallel round=5 wall=12.728
+2026-12-04T18:23:44.925Z wide-64-threads-1 lean-declarations round=5 wall=8.381
+2026-12-04T18:23:55.481Z wide-64-threads-1 sfp-sequential round=5 wall=10.477
+2026-12-04T18:23:59.638Z wide-64-threads-32 lean-declarations round=6 wall=4.080
+2026-12-04T18:24:09.761Z wide-64-threads-32 sfp-sequential round=6 wall=10.047
+2026-12-04T18:24:13.699Z wide-64-threads-32 sfp-parallel round=6 wall=3.861
+2026-12-04T18:24:18.061Z wide-64-threads-64 lean-declarations round=6 wall=4.284
+2026-12-04T18:24:28.859Z wide-64-threads-64 sfp-sequential round=6 wall=10.721
+2026-12-04T18:24:33.905Z wide-64-threads-64 sfp-parallel round=6 wall=4.969
+2026-12-04T18:24:36.070Z original-8-threads-1 lean-declarations round=6 wall=2.087
+2026-12-04T18:24:38.417Z original-8-threads-1 sfp-sequential round=6 wall=2.268
+2026-12-04T18:24:40.991Z original-8-threads-1 sfp-parallel round=6 wall=2.497
+2026-12-04T18:24:42.605Z original-8-threads-8 lean-declarations round=6 wall=1.538
+2026-12-04T18:24:44.947Z original-8-threads-8 sfp-sequential round=6 wall=2.232
+2026-12-04T18:24:46.818Z original-8-threads-8 sfp-parallel round=6 wall=1.791
+2026-12-04T18:24:48.670Z original-8-threads-64 lean-declarations round=6 wall=1.775
+2026-12-04T18:24:51.139Z original-8-threads-64 sfp-sequential round=6 wall=2.393
+2026-12-04T18:24:53.050Z original-8-threads-64 sfp-parallel round=6 wall=1.834
+2026-12-04T18:25:01.736Z wide-64-threads-1 lean-declarations round=6 wall=8.610
+2026-12-04T18:25:12.595Z wide-64-threads-1 sfp-sequential round=6 wall=10.783
+2026-12-04T18:25:25.081Z wide-64-threads-1 sfp-parallel round=6 wall=12.410
+2026-12-04T18:25:28.869Z wide-64-threads-8 lean-declarations round=6 wall=3.709
+2026-12-04T18:25:38.906Z wide-64-threads-8 sfp-sequential round=6 wall=9.961
+2026-12-04T18:25:42.239Z wide-64-threads-8 sfp-parallel round=6 wall=3.254
+2026-12-04T18:25:53.171Z wide-64-threads-64 sfp-sequential round=7 wall=10.854
+2026-12-04T18:25:58.261Z wide-64-threads-64 sfp-parallel round=7 wall=5.010
+2026-12-04T18:26:02.825Z wide-64-threads-64 lean-declarations round=7 wall=4.486
+2026-12-04T18:26:05.155Z original-8-threads-1 sfp-sequential round=7 wall=2.253
+2026-12-04T18:26:07.678Z original-8-threads-1 sfp-parallel round=7 wall=2.442
+2026-12-04T18:26:09.808Z original-8-threads-1 lean-declarations round=7 wall=2.053
+2026-12-04T18:26:12.062Z original-8-threads-8 sfp-sequential round=7 wall=2.175
+2026-12-04T18:26:13.731Z original-8-threads-8 sfp-parallel round=7 wall=1.592
+2026-12-04T18:26:15.455Z original-8-threads-8 lean-declarations round=7 wall=1.649
+2026-12-04T18:26:17.885Z original-8-threads-64 sfp-sequential round=7 wall=2.351
+2026-12-04T18:26:19.638Z original-8-threads-64 sfp-parallel round=7 wall=1.678
+2026-12-04T18:26:21.226Z original-8-threads-64 lean-declarations round=7 wall=1.512
+2026-12-04T18:26:31.517Z wide-64-threads-1 sfp-sequential round=7 wall=10.215
+2026-12-04T18:26:43.810Z wide-64-threads-1 sfp-parallel round=7 wall=12.214
+2026-12-04T18:26:52.146Z wide-64-threads-1 lean-declarations round=7 wall=8.257
+2026-12-04T18:27:02.005Z wide-64-threads-8 sfp-sequential round=7 wall=9.781
+2026-12-04T18:27:05.250Z wide-64-threads-8 sfp-parallel round=7 wall=3.165
+2026-12-04T18:27:08.773Z wide-64-threads-8 lean-declarations round=7 wall=3.447
+2026-12-04T18:27:18.974Z wide-64-threads-32 sfp-sequential round=7 wall=10.122
+2026-12-04T18:27:22.676Z wide-64-threads-32 sfp-parallel round=7 wall=3.625
+2026-12-04T18:27:26.538Z wide-64-threads-32 lean-declarations round=7 wall=3.786
+2026-12-04T18:27:29.198Z original-8-threads-1 sfp-parallel round=8 wall=2.582
+2026-12-04T18:27:31.328Z original-8-threads-1 lean-declarations round=8 wall=2.051
+2026-12-04T18:27:33.620Z original-8-threads-1 sfp-sequential round=8 wall=2.216
+2026-12-04T18:27:35.293Z original-8-threads-8 sfp-parallel round=8 wall=1.589
+2026-12-04T18:27:36.845Z original-8-threads-8 lean-declarations round=8 wall=1.475
+2026-12-04T18:27:39.113Z original-8-threads-8 sfp-sequential round=8 wall=2.187
+2026-12-04T18:27:40.994Z original-8-threads-64 sfp-parallel round=8 wall=1.804
+2026-12-04T18:27:42.664Z original-8-threads-64 lean-declarations round=8 wall=1.591
+2026-12-04T18:27:45.373Z original-8-threads-64 sfp-sequential round=8 wall=2.631
+2026-12-04T18:27:57.425Z wide-64-threads-1 sfp-parallel round=8 wall=11.972
+2026-12-04T18:28:05.689Z wide-64-threads-1 lean-declarations round=8 wall=8.188
+2026-12-04T18:28:16.034Z wide-64-threads-1 sfp-sequential round=8 wall=10.267
+2026-12-04T18:28:19.298Z wide-64-threads-8 sfp-parallel round=8 wall=3.186
+2026-12-04T18:28:22.815Z wide-64-threads-8 lean-declarations round=8 wall=3.440
+2026-12-04T18:28:32.891Z wide-64-threads-8 sfp-sequential round=8 wall=9.999
+2026-12-04T18:28:36.652Z wide-64-threads-32 sfp-parallel round=8 wall=3.683
+2026-12-04T18:28:40.721Z wide-64-threads-32 lean-declarations round=8 wall=3.991
+2026-12-04T18:28:50.967Z wide-64-threads-32 sfp-sequential round=8 wall=10.168
+2026-12-04T18:28:55.795Z wide-64-threads-64 sfp-parallel round=8 wall=4.751
+2026-12-04T18:29:00.296Z wide-64-threads-64 lean-declarations round=8 wall=4.423
+2026-12-04T18:29:10.632Z wide-64-threads-64 sfp-sequential round=8 wall=10.256
+2026-12-04T18:29:12.179Z original-8-threads-8 lean-declarations round=9 wall=1.469
+2026-12-04T18:29:14.577Z original-8-threads-8 sfp-sequential round=9 wall=2.321
+2026-12-04T18:29:16.247Z original-8-threads-8 sfp-parallel round=9 wall=1.592
+2026-12-04T18:29:17.853Z original-8-threads-64 lean-declarations round=9 wall=1.527
+2026-12-04T18:29:20.323Z original-8-threads-64 sfp-sequential round=9 wall=2.394
+2026-12-04T18:29:22.235Z original-8-threads-64 sfp-parallel round=9 wall=1.834
+2026-12-04T18:29:30.537Z wide-64-threads-1 lean-declarations round=9 wall=8.226
+2026-12-04T18:29:41.014Z wide-64-threads-1 sfp-sequential round=9 wall=10.400
+2026-12-04T18:29:53.093Z wide-64-threads-1 sfp-parallel round=9 wall=12.001
+2026-12-04T18:29:56.753Z wide-64-threads-8 lean-declarations round=9 wall=3.584
+2026-12-04T18:30:06.659Z wide-64-threads-8 sfp-sequential round=9 wall=9.831
+2026-12-04T18:30:09.890Z wide-64-threads-8 sfp-parallel round=9 wall=3.155
+2026-12-04T18:30:14.073Z wide-64-threads-32 lean-declarations round=9 wall=4.104
+2026-12-04T18:30:23.992Z wide-64-threads-32 sfp-sequential round=9 wall=9.842
+2026-12-04T18:30:27.784Z wide-64-threads-32 sfp-parallel round=9 wall=3.717
+2026-12-04T18:30:32.157Z wide-64-threads-64 lean-declarations round=9 wall=4.296
+2026-12-04T18:30:42.622Z wide-64-threads-64 sfp-sequential round=9 wall=10.387
+2026-12-04T18:30:47.407Z wide-64-threads-64 sfp-parallel round=9 wall=4.707
+2026-12-04T18:30:49.710Z original-8-threads-1 lean-declarations round=9 wall=2.226
+2026-12-04T18:30:52.019Z original-8-threads-1 sfp-sequential round=9 wall=2.229
+2026-12-04T18:30:54.518Z original-8-threads-1 sfp-parallel round=9 wall=2.422
+{
+  "output": "results/scaling-2666675",
+  "summaries": [
+    {
+      "group": "original-8-threads-1",
+      "leaves": 8,
+      "threads": 1,
+      "mode": "sfp-sequential",
+      "wallSeconds": 2.244609580026008,
+      "checkedConstructionSeconds": 0.984405,
+      "userSeconds": 1.453117,
+      "systemSeconds": 0.779436,
+      "peakRssKiB": 897908
+    },
+    {
+      "group": "original-8-threads-1",
+      "leaves": 8,
+      "threads": 1,
+      "mode": "sfp-parallel",
+      "wallSeconds": 2.429356073960662,
+      "checkedConstructionSeconds": 1.189302,
+      "userSeconds": 1.6539570000000001,
+      "systemSeconds": 0.788318,
+      "peakRssKiB": 902904
+    },
+    {
+      "group": "original-8-threads-1",
+      "leaves": 8,
+      "threads": 1,
+      "mode": "lean-declarations",
+      "wallSeconds": 2.052736782003194,
+      "checkedConstructionSeconds": 0.863322,
+      "userSeconds": 1.296564,
+      "systemSeconds": 0.755263,
+      "peakRssKiB": 869112
+    },
+    {
+      "group": "original-8-threads-8",
+      "leaves": 8,
+      "threads": 8,
+      "mode": "sfp-sequential",
+      "wallSeconds": 2.186962931067683,
+      "checkedConstructionSeconds": 0.927866,
+      "userSeconds": 1.450516,
+      "systemSeconds": 0.776431,
+      "peakRssKiB": 911944
+    },
+    {
+      "group": "original-8-threads-8",
+      "leaves": 8,
+      "threads": 8,
+      "mode": "sfp-parallel",
+      "wallSeconds": 1.5924751890124753,
+      "checkedConstructionSeconds": 0.343326,
+      "userSeconds": 1.7247819999999998,
+      "systemSeconds": 0.87032,
+      "peakRssKiB": 974988
+    },
+    {
+      "group": "original-8-threads-8",
+      "leaves": 8,
+      "threads": 8,
+      "mode": "lean-declarations",
+      "wallSeconds": 1.4746041480684653,
+      "checkedConstructionSeconds": 0.28028,
+      "userSeconds": 1.3410980000000001,
+      "systemSeconds": 0.781584,
+      "peakRssKiB": 911312
+    },
+    {
+      "group": "original-8-threads-64",
+      "leaves": 8,
+      "threads": 64,
+      "mode": "sfp-sequential",
+      "wallSeconds": 2.3694006889127195,
+      "checkedConstructionSeconds": 0.97583,
+      "userSeconds": 1.6089419999999999,
+      "systemSeconds": 0.8334469999999999,
+      "peakRssKiB": 915116
+    },
+    {
+      "group": "original-8-threads-64",
+      "leaves": 8,
+      "threads": 64,
+      "mode": "sfp-parallel",
+      "wallSeconds": 1.8036000250140205,
+      "checkedConstructionSeconds": 0.416511,
+      "userSeconds": 2.287255,
+      "systemSeconds": 1.304335,
+      "peakRssKiB": 990088
+    },
+    {
+      "group": "original-8-threads-64",
+      "leaves": 8,
+      "threads": 64,
+      "mode": "lean-declarations",
+      "wallSeconds": 1.5394769150298089,
+      "checkedConstructionSeconds": 0.338124,
+      "userSeconds": 1.664013,
+      "systemSeconds": 0.993888,
+      "peakRssKiB": 939180
+    },
+    {
+      "group": "wide-64-threads-1",
+      "leaves": 64,
+      "threads": 1,
+      "mode": "sfp-sequential",
+      "wallSeconds": 10.384671923005953,
+      "checkedConstructionSeconds": 8.985042,
+      "userSeconds": 9.315013,
+      "systemSeconds": 0.9805619999999999,
+      "peakRssKiB": 947356
+    },
+    {
+      "group": "wide-64-threads-1",
+      "leaves": 64,
+      "threads": 1,
+      "mode": "sfp-parallel",
+      "wallSeconds": 12.09495044092182,
+      "checkedConstructionSeconds": 10.759655,
+      "userSeconds": 11.03541,
+      "systemSeconds": 1.02834,
+      "peakRssKiB": 959808
+    },
+    {
+      "group": "wide-64-threads-1",
+      "leaves": 64,
+      "threads": 1,
+      "mode": "lean-declarations",
+      "wallSeconds": 8.338165276916698,
+      "checkedConstructionSeconds": 7.068726,
+      "userSeconds": 7.392342,
+      "systemSeconds": 0.9055019999999999,
+      "peakRssKiB": 910536
+    },
+    {
+      "group": "wide-64-threads-8",
+      "leaves": 64,
+      "threads": 8,
+      "mode": "sfp-sequential",
+      "wallSeconds": 9.845119579927996,
+      "checkedConstructionSeconds": 8.543827,
+      "userSeconds": 9.298705,
+      "systemSeconds": 0.937325,
+      "peakRssKiB": 958380
+    },
+    {
+      "group": "wide-64-threads-8",
+      "leaves": 64,
+      "threads": 8,
+      "mode": "sfp-parallel",
+      "wallSeconds": 3.165222591953352,
+      "checkedConstructionSeconds": 1.912891,
+      "userSeconds": 11.195969999999999,
+      "systemSeconds": 1.040444,
+      "peakRssKiB": 1030044
+    },
+    {
+      "group": "wide-64-threads-8",
+      "leaves": 64,
+      "threads": 8,
+      "mode": "lean-declarations",
+      "wallSeconds": 3.446782071958296,
+      "checkedConstructionSeconds": 2.2486,
+      "userSeconds": 7.546127,
+      "systemSeconds": 0.8882209999999999,
+      "peakRssKiB": 960588
+    },
+    {
+      "group": "wide-64-threads-32",
+      "leaves": 64,
+      "threads": 32,
+      "mode": "sfp-sequential",
+      "wallSeconds": 10.076450478984043,
+      "checkedConstructionSeconds": 8.671685,
+      "userSeconds": 9.548957,
+      "systemSeconds": 0.9582029999999999,
+      "peakRssKiB": 964744
+    },
+    {
+      "group": "wide-64-threads-32",
+      "leaves": 64,
+      "threads": 32,
+      "mode": "sfp-parallel",
+      "wallSeconds": 3.683154748985544,
+      "checkedConstructionSeconds": 2.327113,
+      "userSeconds": 15.319189,
+      "systemSeconds": 13.772968,
+      "peakRssKiB": 1198052
+    },
+    {
+      "group": "wide-64-threads-32",
+      "leaves": 64,
+      "threads": 32,
+      "mode": "lean-declarations",
+      "wallSeconds": 3.9906237019458786,
+      "checkedConstructionSeconds": 2.749215,
+      "userSeconds": 11.149949,
+      "systemSeconds": 24.470685,
+      "peakRssKiB": 1091584
+    },
+    {
+      "group": "wide-64-threads-64",
+      "leaves": 64,
+      "threads": 64,
+      "mode": "sfp-sequential",
+      "wallSeconds": 10.63309257500805,
+      "checkedConstructionSeconds": 9.079207,
+      "userSeconds": 10.189274,
+      "systemSeconds": 0.9982599999999999,
+      "peakRssKiB": 961676
+    },
+    {
+      "group": "wide-64-threads-64",
+      "leaves": 64,
+      "threads": 64,
+      "mode": "sfp-parallel",
+      "wallSeconds": 4.7066684970632195,
+      "checkedConstructionSeconds": 3.198745,
+      "userSeconds": 26.410489,
+      "systemSeconds": 68.746345,
+      "peakRssKiB": 1343368
+    },
+    {
+      "group": "wide-64-threads-64",
+      "leaves": 64,
+      "threads": 64,
+      "mode": "lean-declarations",
+      "wallSeconds": 4.296408392954618,
+      "checkedConstructionSeconds": 2.891069,
+      "userSeconds": 14.009623,
+      "systemSeconds": 55.440876,
+      "peakRssKiB": 1271548
+    }
+  ],
+  "comparisons": [
+    {
+      "group": "original-8-threads-1",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 0.9239524843991045,
+      "confidence95": {
+        "lower": 0.8937190509188597,
+        "upper": 0.9362784032167576,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-1",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8277165934304322,
+      "confidence95": {
+        "lower": 0.8170928848121006,
+        "upper": 0.8394689182164238,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-1",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.8449715560455275,
+      "confidence95": {
+        "lower": 0.8223748895167751,
+        "upper": 0.8925816997445076,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-1",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.7259064560557369,
+      "confidence95": {
+        "lower": 0.7146227381079155,
+        "upper": 0.7322513541556307,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.3733105207270833,
+      "confidence95": {
+        "lower": 1.293802612647124,
+        "upper": 1.457462804553868,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.702580055107973,
+      "confidence95": {
+        "lower": 2.6648266750911858,
+        "upper": 2.7425955874716244,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.9259824945736805,
+      "confidence95": {
+        "lower": 0.8917105802511985,
+        "upper": 1.0320722711132975,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8163669515271199,
+      "confidence95": {
+        "lower": 0.800528802392614,
+        "upper": 0.8298575914700942,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.3137062852359966,
+      "confidence95": {
+        "lower": 1.2377442554560218,
+        "upper": 1.4244282741884153,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.3428672952214944,
+      "confidence95": {
+        "lower": 2.281871234939759,
+        "upper": 2.4550202810170187,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.8535578252821556,
+      "confidence95": {
+        "lower": 0.832238674338295,
+        "upper": 0.9503747129632977,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8118008888120601,
+      "confidence95": {
+        "lower": 0.7891624303293996,
+        "upper": 0.8476247491825445,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-1",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 0.8585956572315216,
+      "confidence95": {
+        "lower": 0.8405838763741287,
+        "upper": 0.8665567475107032,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-1",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8350678530120157,
+      "confidence95": {
+        "lower": 0.8164714393348943,
+        "upper": 0.8434421287308305,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-1",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.6893922647839474,
+      "confidence95": {
+        "lower": 0.6734733562243556,
+        "upper": 0.6987852816154894,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-1",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.6569658599648408,
+      "confidence95": {
+        "lower": 0.6483136785753113,
+        "upper": 0.6820249073442383,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 3.110403547907284,
+      "confidence95": {
+        "lower": 3.06083771626485,
+        "upper": 3.1506409943565585,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 4.466447382522057,
+      "confidence95": {
+        "lower": 4.368980987325754,
+        "upper": 4.509101243616727,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.0889540851631496,
+      "confidence95": {
+        "lower": 1.0777374544144724,
+        "upper": 1.1377247292764208,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.1754982380072887,
+      "confidence95": {
+        "lower": 1.167090800660829,
+        "upper": 1.1892721802270363,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 2.735820557569408,
+      "confidence95": {
+        "lower": 2.671811702839054,
+        "upper": 2.829755710812086,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.726370399718449,
+      "confidence95": {
+        "lower": 3.592116224778438,
+        "upper": 3.8014262037816233,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.0834797813056922,
+      "confidence95": {
+        "lower": 1.0184665420306038,
+        "upper": 1.125939192194561,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.181384402046656,
+      "confidence95": {
+        "lower": 1.0831393923639263,
+        "upper": 1.2031492755019015,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 2.2591547676754145,
+      "confidence95": {
+        "lower": 2.1576263008891785,
+        "upper": 2.2886983641847296,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.8383653589141993,
+      "confidence95": {
+        "lower": 2.781027455950789,
+        "upper": 2.889821839865494,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.9128342893992665,
+      "confidence95": {
+        "lower": 0.8820371132127888,
+        "upper": 0.9463180107076112,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.9038135268675683,
+      "confidence95": {
+        "lower": 0.8697412343036971,
+        "upper": 0.9129572265862282,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    }
+  ],
+  "scaling": [
+    {
+      "group": "original-8-threads-8",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.0263592254534384,
+      "confidence95": {
+        "lower": 0.9675236065791873,
+        "upper": 1.0427997036730183,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0609344452755032,
+      "confidence95": {
+        "lower": 1.035514170902747,
+        "upper": 1.068969010611446,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 1.5255220870770065,
+      "confidence95": {
+        "lower": 1.4457085706733779,
+        "upper": 1.5689943453535813,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.4640603974065467,
+      "confidence95": {
+        "lower": 3.4153795341623825,
+        "upper": 3.5155249314662522,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.3920595467549752,
+      "confidence95": {
+        "lower": 1.2489656081049527,
+        "upper": 1.4785813895973658,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.080212644498359,
+      "confidence95": {
+        "lower": 2.990170407315046,
+        "upper": 3.1405715982158373,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 0.9473322053670982,
+      "confidence95": {
+        "lower": 0.9279032488844862,
+        "upper": 1.0056857718740673,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.008787391246426,
+      "confidence95": {
+        "lower": 0.993173667371244,
+        "upper": 1.0259994056341781,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 1.3469483478975761,
+      "confidence95": {
+        "lower": 1.317557832872555,
+        "upper": 1.4604720493302772,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.8553915742921556,
+      "confidence95": {
+        "lower": 2.798621046686747,
+        "upper": 3.0106846333562483,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.3333988720210508,
+      "confidence95": {
+        "lower": 1.1852314392448537,
+        "upper": 1.3668745056908145,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.553270397842212,
+      "confidence95": {
+        "lower": 2.4940618400640187,
+        "upper": 2.6062733620036926,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.0548040416063593,
+      "confidence95": {
+        "lower": 1.036191068246004,
+        "upper": 1.059263097198378,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0516413780382023,
+      "confidence95": {
+        "lower": 1.0453242803582974,
+        "upper": 1.0689552042475845,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 3.8212005916012592,
+      "confidence95": {
+        "lower": 3.753442660859058,
+        "upper": 3.8635665832360138,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 5.624813436834613,
+      "confidence95": {
+        "lower": 5.539521796923294,
+        "upper": 5.736837452542247,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 2.419115889209483,
+      "confidence95": {
+        "lower": 2.3034509653768995,
+        "upper": 2.4400398114495814,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.1436120252601616,
+      "confidence95": {
+        "lower": 3.0864084757088635,
+        "upper": 3.2442075461050943,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.0305882954185854,
+      "confidence95": {
+        "lower": 1.0104292470076546,
+        "upper": 1.0427583272361203,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0361356529901629,
+      "confidence95": {
+        "lower": 1.0257409982194123,
+        "upper": 1.0448298110459502,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 3.2838561682082865,
+      "confidence95": {
+        "lower": 3.220662806711917,
+        "upper": 3.4186830884784287,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 4.623606588936592,
+      "confidence95": {
+        "lower": 4.443248423092587,
+        "upper": 4.700729484977681,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 2.0894391202184517,
+      "confidence95": {
+        "lower": 2.0238350261144076,
+        "upper": 2.2137495586630167,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.5711797731352406,
+      "confidence95": {
+        "lower": 2.5356600932472926,
+        "upper": 2.7935670155639625,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 0.9766370272571516,
+      "confidence95": {
+        "lower": 0.9567236749525864,
+        "upper": 1.0054387402034648,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.9896284994934028,
+      "confidence95": {
+        "lower": 0.973570574854455,
+        "upper": 0.99900848276965,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 2.5697476778890644,
+      "confidence95": {
+        "lower": 2.4580688623199625,
+        "upper": 2.6118181052973446,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.3637113930619664,
+      "confidence95": {
+        "lower": 3.2724585804433817,
+        "upper": 3.426478870630083,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.9407292124719515,
+      "confidence95": {
+        "lower": 1.859889993788263,
+        "upper": 2.0052768730776993,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.445021547393023,
+      "confidence95": {
+        "lower": 2.4193371551105463,
+        "upper": 2.590425228581748,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    }
+  ]
+}

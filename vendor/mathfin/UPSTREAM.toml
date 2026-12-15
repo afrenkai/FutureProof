@@ -1,0 +1,6 @@
+repository = "https://github.com/formal-applied-math/formal-mathfin"
+revision = "61d945b970561fcce6996fac0a5f18a424eb851f"
+license = "Apache-2.0"
+lean = "4.37.0-rc2"
+roots = ["MathFin.Foundations.GirsanovAdaptedTheta", "MathFin.Foundations.ItoFormulaAdaptedProcess"]
+changes = "Selected dependency closure, ported from Lean 4.33.0-rc1 through Lean 4.35.0 to Lean/Mathlib 4.37.0-rc2. BrownianMotion is maintained locally in ../brownian."

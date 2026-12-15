@@ -1,0 +1,21 @@
+import took 991ms
+type checking took 1.82s
+SFP_PHASES {"checkedConstructionSeconds":1.822722,"kernelTailSeconds":1.82075,"submissionSeconds":0.001971}
+cumulative profiling times:
+	attribute application 0.0203ms
+	blocked (unaccounted) 1.82s
+	elaboration 2.03ms
+	fix level params 0.0133ms
+	import 991ms
+	initialization 64.2ms
+	instantiate metavars 0.0194ms
+	interpretation 7.53ms
+	let-to-have transformation 0.0138ms
+	linting 1.02ms
+	module linting 0.00237ms
+	parsing 0.386ms
+	process pre-definitions 0.154ms
+	share common exprs 0.0212ms
+	tactic execution 0.474ms
+	type checking 1.82s
+	typeclass inference 0.672ms

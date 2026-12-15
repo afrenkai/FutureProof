@@ -1,0 +1,21 @@
+import took 996ms
+type checking took 1.74s
+interpretation of _aux_SFP___elabRules_proofBlock_1._boxed took 1.7s
+SFP_PHASES {"checkedConstructionSeconds":3.447743,"kernelTailSeconds":3.44317,"submissionSeconds":0.004572}
+cumulative profiling times:
+	attribute application 0.0201ms
+	blocked (unaccounted) 3.44s
+	elaboration 0.821ms
+	fix level params 0.0112ms
+	import 996ms
+	initialization 49.5ms
+	instantiate metavars 0.0143ms
+	interpretation 1.74s
+	let-to-have transformation 0.0119ms
+	linting 1.28ms
+	module linting 0.00237ms
+	parsing 0.168ms
+	process pre-definitions 0.0953ms
+	share common exprs 0.0196ms
+	type checking 1.74s
+	typeclass inference 0.513ms

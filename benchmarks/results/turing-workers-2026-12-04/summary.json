@@ -1,0 +1,504 @@
+{
+  "startedAtUtc": "2026-12-04T19:25:11.626Z",
+  "hostname": "compute-3-01.int.turing.wpi.edu",
+  "cpu": "AMD EPYC 9654 96-Core Processor",
+  "jobId": "2668116",
+  "affinity": "pid 902187's current affinity list: 8-15,24-31,37,38,48-55,76-81",
+  "groups": [
+    {
+      "id": "original-j1-w1",
+      "prefix": "Stress",
+      "threads": 1,
+      "workers": 1,
+      "parallel": true
+    },
+    {
+      "id": "wide-j8-w4",
+      "prefix": "Wide",
+      "threads": 8,
+      "workers": 4,
+      "parallel": true
+    },
+    {
+      "id": "wide-j8-w8",
+      "prefix": "Wide",
+      "threads": 8,
+      "workers": 8,
+      "parallel": true
+    },
+    {
+      "id": "wide-j32-w32",
+      "prefix": "Wide",
+      "threads": 32,
+      "workers": 32,
+      "parallel": true
+    },
+    {
+      "id": "wide-j8-sequential",
+      "prefix": "Wide",
+      "threads": 8,
+      "workers": 8,
+      "parallel": false
+    }
+  ],
+  "variants": [
+    "baseline",
+    "candidate"
+  ],
+  "rounds": 10,
+  "sourceScope": "Baseline is the current compiler before the worker/step/assembly changes; candidate includes the complete compiler cleanup and one-time completion notifications. Both retain stock Lean 4.35.0 and identical proof fixtures.",
+  "order": "One warmup per case, then ten measured rounds. Variant order alternates, and group order rotates through two full five-group cycles.",
+  "placement": "Every case uses the entire identical 32-core inherited CPU mask and an explicit interleave=all memory policy. Thread limit varies, CPU affinity does not.",
+  "timingScope": "Fresh lake env lean through exit including imports, proof construction, completed kernel checks and the existing axiom audit. uv/Python wrapper startup is excluded.",
+  "limitations": [
+    "Synthetic arithmetic-padded trees, not representative application speed.",
+    "Shared-node traffic and CPU frequency are uncontrolled.",
+    "This compares the complete SFP changes, not an isolated Lean-runtime fix.",
+    "Pointwise intervals are not adjusted for multiple comparisons."
+  ],
+  "completedAtUtc": "2026-12-04T19:34:21.139Z",
+  "summaries": [
+    {
+      "id": "original-j1-w1",
+      "prefix": "Stress",
+      "threads": 1,
+      "workers": 1,
+      "parallel": true,
+      "variant": "baseline",
+      "wallSeconds": 2.5419377580401488,
+      "checkedConstructionSeconds": 1.2202795,
+      "cpuSeconds": 2.5480894999999997,
+      "userSeconds": 1.7186845000000002,
+      "systemSeconds": 0.8344015,
+      "peakRssKiB": 902164
+    },
+    {
+      "id": "original-j1-w1",
+      "prefix": "Stress",
+      "threads": 1,
+      "workers": 1,
+      "parallel": true,
+      "variant": "candidate",
+      "wallSeconds": 2.529867152974475,
+      "checkedConstructionSeconds": 1.223482,
+      "cpuSeconds": 2.53764,
+      "userSeconds": 1.7158835,
+      "systemSeconds": 0.8302514999999999,
+      "peakRssKiB": 900856
+    },
+    {
+      "id": "wide-j8-w4",
+      "prefix": "Wide",
+      "threads": 8,
+      "workers": 4,
+      "parallel": true,
+      "variant": "baseline",
+      "wallSeconds": 4.3773141510318965,
+      "checkedConstructionSeconds": 3.0202925,
+      "cpuSeconds": 13.389888000000001,
+      "userSeconds": 12.424175,
+      "systemSeconds": 0.9566089999999999,
+      "peakRssKiB": 989302
+    },
+    {
+      "id": "wide-j8-w4",
+      "prefix": "Wide",
+      "threads": 8,
+      "workers": 4,
+      "parallel": true,
+      "variant": "candidate",
+      "wallSeconds": 4.366425013053231,
+      "checkedConstructionSeconds": 3.003525,
+      "cpuSeconds": 13.308103,
+      "userSeconds": 12.354500000000002,
+      "systemSeconds": 0.9580905,
+      "peakRssKiB": 988072
+    },
+    {
+      "id": "wide-j8-w8",
+      "prefix": "Wide",
+      "threads": 8,
+      "workers": 8,
+      "parallel": true,
+      "variant": "baseline",
+      "wallSeconds": 3.339782730967272,
+      "checkedConstructionSeconds": 1.9749725,
+      "cpuSeconds": 13.900670999999999,
+      "userSeconds": 12.738263499999999,
+      "systemSeconds": 1.1723045,
+      "peakRssKiB": 1040694
+    },
+    {
+      "id": "wide-j8-w8",
+      "prefix": "Wide",
+      "threads": 8,
+      "workers": 8,
+      "parallel": true,
+      "variant": "candidate",
+      "wallSeconds": 3.334289380523842,
+      "checkedConstructionSeconds": 1.966736,
+      "cpuSeconds": 14.0159305,
+      "userSeconds": 12.828303,
+      "systemSeconds": 1.172647,
+      "peakRssKiB": 1042564
+    },
+    {
+      "id": "wide-j32-w32",
+      "prefix": "Wide",
+      "threads": 32,
+      "workers": 32,
+      "parallel": true,
+      "variant": "baseline",
+      "wallSeconds": 3.6800136204692535,
+      "checkedConstructionSeconds": 2.2879069999999997,
+      "cpuSeconds": 27.2831585,
+      "userSeconds": 16.4114185,
+      "systemSeconds": 10.7549525,
+      "peakRssKiB": 1187098
+    },
+    {
+      "id": "wide-j32-w32",
+      "prefix": "Wide",
+      "threads": 32,
+      "workers": 32,
+      "parallel": true,
+      "variant": "candidate",
+      "wallSeconds": 3.62614173151087,
+      "checkedConstructionSeconds": 2.2295055,
+      "cpuSeconds": 25.8915485,
+      "userSeconds": 16.709809999999997,
+      "systemSeconds": 8.8138595,
+      "peakRssKiB": 1190384
+    },
+    {
+      "id": "wide-j8-sequential",
+      "prefix": "Wide",
+      "threads": 8,
+      "workers": 8,
+      "parallel": false,
+      "variant": "baseline",
+      "wallSeconds": 10.268137148523238,
+      "checkedConstructionSeconds": 8.915627,
+      "cpuSeconds": 10.8739795,
+      "userSeconds": 9.933059,
+      "systemSeconds": 0.9352844999999999,
+      "peakRssKiB": 954478
+    },
+    {
+      "id": "wide-j8-sequential",
+      "prefix": "Wide",
+      "threads": 8,
+      "workers": 8,
+      "parallel": false,
+      "variant": "candidate",
+      "wallSeconds": 10.355403287045192,
+      "checkedConstructionSeconds": 8.925589500000001,
+      "cpuSeconds": 10.915974499999999,
+      "userSeconds": 9.942898,
+      "systemSeconds": 0.9331719999999999,
+      "peakRssKiB": 958606
+    }
+  ],
+  "comparisons": [
+    {
+      "group": "original-j1-w1",
+      "metric": "wallSeconds",
+      "speedup": 1.0047712406762077,
+      "confidence95": {
+        "lower": 0.936853090969612,
+        "upper": 1.0650182156054795,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-j1-w1",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.9973824706861237,
+      "confidence95": {
+        "lower": 0.9902662360774995,
+        "upper": 1.0039732362152485,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-j1-w1",
+      "metric": "cpuSeconds",
+      "speedup": 1.0041178023675539,
+      "confidence95": {
+        "lower": 0.974730968084399,
+        "upper": 1.0223363045979728,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-j1-w1",
+      "metric": "userSeconds",
+      "speedup": 1.001632395206318,
+      "confidence95": {
+        "lower": 0.9884663138706496,
+        "upper": 1.0081347468697017,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-j1-w1",
+      "metric": "systemSeconds",
+      "speedup": 1.0049984853987015,
+      "confidence95": {
+        "lower": 0.9498006814753913,
+        "upper": 1.0557716547335356,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-j1-w1",
+      "metric": "peakRssKiB",
+      "speedup": 1.0014519523653058,
+      "confidence95": {
+        "lower": 1.0005835431943997,
+        "upper": 1.0057323256991129,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-w4",
+      "metric": "wallSeconds",
+      "speedup": 1.002493833730366,
+      "confidence95": {
+        "lower": 0.9860916707413924,
+        "upper": 1.0162517076346966,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-w4",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0055826071033203,
+      "confidence95": {
+        "lower": 0.9972624727151741,
+        "upper": 1.0125672335006368,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-w4",
+      "metric": "cpuSeconds",
+      "speedup": 1.0061455039835505,
+      "confidence95": {
+        "lower": 0.9978859453510617,
+        "upper": 1.0145276895910642,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-w4",
+      "metric": "userSeconds",
+      "speedup": 1.0056396454733092,
+      "confidence95": {
+        "lower": 0.9991878309259696,
+        "upper": 1.015188066599023,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-w4",
+      "metric": "systemSeconds",
+      "speedup": 0.9984536951363154,
+      "confidence95": {
+        "lower": 0.9592696318827361,
+        "upper": 1.0476526978109382,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-w4",
+      "metric": "peakRssKiB",
+      "speedup": 1.0012448485535468,
+      "confidence95": {
+        "lower": 0.9865924431592583,
+        "upper": 1.0116661826909994,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-w8",
+      "metric": "wallSeconds",
+      "speedup": 1.0016475325973557,
+      "confidence95": {
+        "lower": 0.9601899941019033,
+        "upper": 1.0440694783324331,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-w8",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0041879032061243,
+      "confidence95": {
+        "lower": 0.9956909281995394,
+        "upper": 1.0099826532445149,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-w8",
+      "metric": "cpuSeconds",
+      "speedup": 0.9917765359923838,
+      "confidence95": {
+        "lower": 0.9861625110554604,
+        "upper": 0.9957693823833719,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-w8",
+      "metric": "userSeconds",
+      "speedup": 0.9929811838713194,
+      "confidence95": {
+        "lower": 0.9865603383868722,
+        "upper": 0.9992243450227931,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-w8",
+      "metric": "systemSeconds",
+      "speedup": 0.9997079257440645,
+      "confidence95": {
+        "lower": 0.9552024042543605,
+        "upper": 1.0667869073315261,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-w8",
+      "metric": "peakRssKiB",
+      "speedup": 0.9982063451260547,
+      "confidence95": {
+        "lower": 0.9888932297870313,
+        "upper": 1.0067754189425473,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j32-w32",
+      "metric": "wallSeconds",
+      "speedup": 1.0148565315277782,
+      "confidence95": {
+        "lower": 0.9684216416027522,
+        "upper": 1.0410601676497653,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j32-w32",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0261948221253545,
+      "confidence95": {
+        "lower": 1.0003749500745824,
+        "upper": 1.0520526986559076,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j32-w32",
+      "metric": "cpuSeconds",
+      "speedup": 1.0537476543745539,
+      "confidence95": {
+        "lower": 1.006668983719961,
+        "upper": 1.0957669435323325,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j32-w32",
+      "metric": "userSeconds",
+      "speedup": 0.9821427353153628,
+      "confidence95": {
+        "lower": 0.9102215850247152,
+        "upper": 1.0065506672471298,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j32-w32",
+      "metric": "systemSeconds",
+      "speedup": 1.220231897274968,
+      "confidence95": {
+        "lower": 1.0727375954471812,
+        "upper": 1.3417594532037398,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j32-w32",
+      "metric": "peakRssKiB",
+      "speedup": 0.9972395462304601,
+      "confidence95": {
+        "lower": 0.9846029363086501,
+        "upper": 1.0132285667606094,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-sequential",
+      "metric": "wallSeconds",
+      "speedup": 0.9915728884618983,
+      "confidence95": {
+        "lower": 0.9832250381030521,
+        "upper": 1.001456507822051,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.9988838272250813,
+      "confidence95": {
+        "lower": 0.9907221567471356,
+        "upper": 1.0034481223416742,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-sequential",
+      "metric": "cpuSeconds",
+      "speedup": 0.9961528858463348,
+      "confidence95": {
+        "lower": 0.986227082268704,
+        "upper": 1.002955537581111,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-sequential",
+      "metric": "userSeconds",
+      "speedup": 0.9990104494685554,
+      "confidence95": {
+        "lower": 0.9882555161601781,
+        "upper": 1.005085596239876,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-sequential",
+      "metric": "systemSeconds",
+      "speedup": 1.0022637841684061,
+      "confidence95": {
+        "lower": 0.9652046744144257,
+        "upper": 1.0583975211242844,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-j8-sequential",
+      "metric": "peakRssKiB",
+      "speedup": 0.9956937469617341,
+      "confidence95": {
+        "lower": 0.9923715643917458,
+        "upper": 1.0045341833443633,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    }
+  ]
+}

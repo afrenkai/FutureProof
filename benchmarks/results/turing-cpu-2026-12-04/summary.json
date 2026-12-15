@@ -1,0 +1,1016 @@
+{
+  "startedAtUtc": "2026-12-04T18:13:31.287Z",
+  "hostname": "compute-3-01.int.turing.wpi.edu",
+  "cpu": "AMD EPYC 9654 96-Core Processor",
+  "slurmJobId": "2666675",
+  "availableParallelism": 64,
+  "affinity": "pid 847720's current affinity list: 8-15,24-31,37,38,48-55,76-81,99-103,112-115,120-122,133-135,152-159,168-175,190",
+  "allocatedCpus": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    37,
+    38,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    99,
+    100,
+    101,
+    102,
+    103,
+    112,
+    113,
+    114,
+    115,
+    120,
+    121,
+    122,
+    133,
+    134,
+    135,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    190
+  ],
+  "rounds": 9,
+  "groups": [
+    {
+      "id": "original-8-threads-1",
+      "prefix": "Stress",
+      "leaves": 8,
+      "padding": 2400,
+      "threads": 1
+    },
+    {
+      "id": "original-8-threads-8",
+      "prefix": "Stress",
+      "leaves": 8,
+      "padding": 2400,
+      "threads": 8
+    },
+    {
+      "id": "original-8-threads-64",
+      "prefix": "Stress",
+      "leaves": 8,
+      "padding": 2400,
+      "threads": 64
+    },
+    {
+      "id": "wide-64-threads-1",
+      "prefix": "Wide",
+      "leaves": 64,
+      "padding": 2400,
+      "threads": 1
+    },
+    {
+      "id": "wide-64-threads-8",
+      "prefix": "Wide",
+      "leaves": 64,
+      "padding": 2400,
+      "threads": 8
+    },
+    {
+      "id": "wide-64-threads-32",
+      "prefix": "Wide",
+      "leaves": 64,
+      "padding": 2400,
+      "threads": 32
+    },
+    {
+      "id": "wide-64-threads-64",
+      "prefix": "Wide",
+      "leaves": 64,
+      "padding": 2400,
+      "threads": 64
+    }
+  ],
+  "modes": [
+    "sfp-sequential",
+    "sfp-parallel",
+    "lean-declarations"
+  ],
+  "warmupsPerCase": 1,
+  "order": "Groups and modes rotate each round. Nine rounds complete three three-mode position rotations.",
+  "timingScope": "Fresh taskset-pinned lake env lean through process exit, including imports, kernel checking and the existing axiom audit. Checked-construction timing excludes imports and the subsequent audit.",
+  "sourceScope": "Unmodified SFP compiler snapshot; dependency-free benchmark Lake configuration builds only the core language and native fixtures. No Mathlib modules are used by these workloads.",
+  "limitations": [
+    "Synthetic decision trees with arithmetic padding; this measures scaling capacity, not representative application speed.",
+    "Allocated physical cores are pinned; other jobs may use other cores on the same node.",
+    "Pointwise paired bootstrap intervals are descriptive and not adjusted for multiple comparisons."
+  ],
+  "completedAtUtc": "2026-12-04T18:30:55.158Z",
+  "summaries": [
+    {
+      "group": "original-8-threads-1",
+      "leaves": 8,
+      "threads": 1,
+      "mode": "sfp-sequential",
+      "wallSeconds": 2.244609580026008,
+      "checkedConstructionSeconds": 0.984405,
+      "userSeconds": 1.453117,
+      "systemSeconds": 0.779436,
+      "peakRssKiB": 897908
+    },
+    {
+      "group": "original-8-threads-1",
+      "leaves": 8,
+      "threads": 1,
+      "mode": "sfp-parallel",
+      "wallSeconds": 2.429356073960662,
+      "checkedConstructionSeconds": 1.189302,
+      "userSeconds": 1.6539570000000001,
+      "systemSeconds": 0.788318,
+      "peakRssKiB": 902904
+    },
+    {
+      "group": "original-8-threads-1",
+      "leaves": 8,
+      "threads": 1,
+      "mode": "lean-declarations",
+      "wallSeconds": 2.052736782003194,
+      "checkedConstructionSeconds": 0.863322,
+      "userSeconds": 1.296564,
+      "systemSeconds": 0.755263,
+      "peakRssKiB": 869112
+    },
+    {
+      "group": "original-8-threads-8",
+      "leaves": 8,
+      "threads": 8,
+      "mode": "sfp-sequential",
+      "wallSeconds": 2.186962931067683,
+      "checkedConstructionSeconds": 0.927866,
+      "userSeconds": 1.450516,
+      "systemSeconds": 0.776431,
+      "peakRssKiB": 911944
+    },
+    {
+      "group": "original-8-threads-8",
+      "leaves": 8,
+      "threads": 8,
+      "mode": "sfp-parallel",
+      "wallSeconds": 1.5924751890124753,
+      "checkedConstructionSeconds": 0.343326,
+      "userSeconds": 1.7247819999999998,
+      "systemSeconds": 0.87032,
+      "peakRssKiB": 974988
+    },
+    {
+      "group": "original-8-threads-8",
+      "leaves": 8,
+      "threads": 8,
+      "mode": "lean-declarations",
+      "wallSeconds": 1.4746041480684653,
+      "checkedConstructionSeconds": 0.28028,
+      "userSeconds": 1.3410980000000001,
+      "systemSeconds": 0.781584,
+      "peakRssKiB": 911312
+    },
+    {
+      "group": "original-8-threads-64",
+      "leaves": 8,
+      "threads": 64,
+      "mode": "sfp-sequential",
+      "wallSeconds": 2.3694006889127195,
+      "checkedConstructionSeconds": 0.97583,
+      "userSeconds": 1.6089419999999999,
+      "systemSeconds": 0.8334469999999999,
+      "peakRssKiB": 915116
+    },
+    {
+      "group": "original-8-threads-64",
+      "leaves": 8,
+      "threads": 64,
+      "mode": "sfp-parallel",
+      "wallSeconds": 1.8036000250140205,
+      "checkedConstructionSeconds": 0.416511,
+      "userSeconds": 2.287255,
+      "systemSeconds": 1.304335,
+      "peakRssKiB": 990088
+    },
+    {
+      "group": "original-8-threads-64",
+      "leaves": 8,
+      "threads": 64,
+      "mode": "lean-declarations",
+      "wallSeconds": 1.5394769150298089,
+      "checkedConstructionSeconds": 0.338124,
+      "userSeconds": 1.664013,
+      "systemSeconds": 0.993888,
+      "peakRssKiB": 939180
+    },
+    {
+      "group": "wide-64-threads-1",
+      "leaves": 64,
+      "threads": 1,
+      "mode": "sfp-sequential",
+      "wallSeconds": 10.384671923005953,
+      "checkedConstructionSeconds": 8.985042,
+      "userSeconds": 9.315013,
+      "systemSeconds": 0.9805619999999999,
+      "peakRssKiB": 947356
+    },
+    {
+      "group": "wide-64-threads-1",
+      "leaves": 64,
+      "threads": 1,
+      "mode": "sfp-parallel",
+      "wallSeconds": 12.09495044092182,
+      "checkedConstructionSeconds": 10.759655,
+      "userSeconds": 11.03541,
+      "systemSeconds": 1.02834,
+      "peakRssKiB": 959808
+    },
+    {
+      "group": "wide-64-threads-1",
+      "leaves": 64,
+      "threads": 1,
+      "mode": "lean-declarations",
+      "wallSeconds": 8.338165276916698,
+      "checkedConstructionSeconds": 7.068726,
+      "userSeconds": 7.392342,
+      "systemSeconds": 0.9055019999999999,
+      "peakRssKiB": 910536
+    },
+    {
+      "group": "wide-64-threads-8",
+      "leaves": 64,
+      "threads": 8,
+      "mode": "sfp-sequential",
+      "wallSeconds": 9.845119579927996,
+      "checkedConstructionSeconds": 8.543827,
+      "userSeconds": 9.298705,
+      "systemSeconds": 0.937325,
+      "peakRssKiB": 958380
+    },
+    {
+      "group": "wide-64-threads-8",
+      "leaves": 64,
+      "threads": 8,
+      "mode": "sfp-parallel",
+      "wallSeconds": 3.165222591953352,
+      "checkedConstructionSeconds": 1.912891,
+      "userSeconds": 11.195969999999999,
+      "systemSeconds": 1.040444,
+      "peakRssKiB": 1030044
+    },
+    {
+      "group": "wide-64-threads-8",
+      "leaves": 64,
+      "threads": 8,
+      "mode": "lean-declarations",
+      "wallSeconds": 3.446782071958296,
+      "checkedConstructionSeconds": 2.2486,
+      "userSeconds": 7.546127,
+      "systemSeconds": 0.8882209999999999,
+      "peakRssKiB": 960588
+    },
+    {
+      "group": "wide-64-threads-32",
+      "leaves": 64,
+      "threads": 32,
+      "mode": "sfp-sequential",
+      "wallSeconds": 10.076450478984043,
+      "checkedConstructionSeconds": 8.671685,
+      "userSeconds": 9.548957,
+      "systemSeconds": 0.9582029999999999,
+      "peakRssKiB": 964744
+    },
+    {
+      "group": "wide-64-threads-32",
+      "leaves": 64,
+      "threads": 32,
+      "mode": "sfp-parallel",
+      "wallSeconds": 3.683154748985544,
+      "checkedConstructionSeconds": 2.327113,
+      "userSeconds": 15.319189,
+      "systemSeconds": 13.772968,
+      "peakRssKiB": 1198052
+    },
+    {
+      "group": "wide-64-threads-32",
+      "leaves": 64,
+      "threads": 32,
+      "mode": "lean-declarations",
+      "wallSeconds": 3.9906237019458786,
+      "checkedConstructionSeconds": 2.749215,
+      "userSeconds": 11.149949,
+      "systemSeconds": 24.470685,
+      "peakRssKiB": 1091584
+    },
+    {
+      "group": "wide-64-threads-64",
+      "leaves": 64,
+      "threads": 64,
+      "mode": "sfp-sequential",
+      "wallSeconds": 10.63309257500805,
+      "checkedConstructionSeconds": 9.079207,
+      "userSeconds": 10.189274,
+      "systemSeconds": 0.9982599999999999,
+      "peakRssKiB": 961676
+    },
+    {
+      "group": "wide-64-threads-64",
+      "leaves": 64,
+      "threads": 64,
+      "mode": "sfp-parallel",
+      "wallSeconds": 4.7066684970632195,
+      "checkedConstructionSeconds": 3.198745,
+      "userSeconds": 26.410489,
+      "systemSeconds": 68.746345,
+      "peakRssKiB": 1343368
+    },
+    {
+      "group": "wide-64-threads-64",
+      "leaves": 64,
+      "threads": 64,
+      "mode": "lean-declarations",
+      "wallSeconds": 4.296408392954618,
+      "checkedConstructionSeconds": 2.891069,
+      "userSeconds": 14.009623,
+      "systemSeconds": 55.440876,
+      "peakRssKiB": 1271548
+    }
+  ],
+  "comparisons": [
+    {
+      "group": "original-8-threads-1",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 0.9239524843991045,
+      "confidence95": {
+        "lower": 0.8937190509188597,
+        "upper": 0.9362784032167576,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-1",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8277165934304322,
+      "confidence95": {
+        "lower": 0.8170928848121006,
+        "upper": 0.8394689182164238,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-1",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.8449715560455275,
+      "confidence95": {
+        "lower": 0.8223748895167751,
+        "upper": 0.8925816997445076,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-1",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.7259064560557369,
+      "confidence95": {
+        "lower": 0.7146227381079155,
+        "upper": 0.7322513541556307,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.3733105207270833,
+      "confidence95": {
+        "lower": 1.293802612647124,
+        "upper": 1.457462804553868,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.702580055107973,
+      "confidence95": {
+        "lower": 2.6648266750911858,
+        "upper": 2.7425955874716244,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.9259824945736805,
+      "confidence95": {
+        "lower": 0.8917105802511985,
+        "upper": 1.0320722711132975,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8163669515271199,
+      "confidence95": {
+        "lower": 0.800528802392614,
+        "upper": 0.8298575914700942,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.3137062852359966,
+      "confidence95": {
+        "lower": 1.2377442554560218,
+        "upper": 1.4244282741884153,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.3428672952214944,
+      "confidence95": {
+        "lower": 2.281871234939759,
+        "upper": 2.4550202810170187,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.8535578252821556,
+      "confidence95": {
+        "lower": 0.832238674338295,
+        "upper": 0.9503747129632977,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8118008888120601,
+      "confidence95": {
+        "lower": 0.7891624303293996,
+        "upper": 0.8476247491825445,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-1",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 0.8585956572315216,
+      "confidence95": {
+        "lower": 0.8405838763741287,
+        "upper": 0.8665567475107032,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-1",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.8350678530120157,
+      "confidence95": {
+        "lower": 0.8164714393348943,
+        "upper": 0.8434421287308305,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-1",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.6893922647839474,
+      "confidence95": {
+        "lower": 0.6734733562243556,
+        "upper": 0.6987852816154894,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-1",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.6569658599648408,
+      "confidence95": {
+        "lower": 0.6483136785753113,
+        "upper": 0.6820249073442383,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 3.110403547907284,
+      "confidence95": {
+        "lower": 3.06083771626485,
+        "upper": 3.1506409943565585,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 4.466447382522057,
+      "confidence95": {
+        "lower": 4.368980987325754,
+        "upper": 4.509101243616727,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.0889540851631496,
+      "confidence95": {
+        "lower": 1.0777374544144724,
+        "upper": 1.1377247292764208,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.1754982380072887,
+      "confidence95": {
+        "lower": 1.167090800660829,
+        "upper": 1.1892721802270363,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 2.735820557569408,
+      "confidence95": {
+        "lower": 2.671811702839054,
+        "upper": 2.829755710812086,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.726370399718449,
+      "confidence95": {
+        "lower": 3.592116224778438,
+        "upper": 3.8014262037816233,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.0834797813056922,
+      "confidence95": {
+        "lower": 1.0184665420306038,
+        "upper": 1.125939192194561,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.181384402046656,
+      "confidence95": {
+        "lower": 1.0831393923639263,
+        "upper": 1.2031492755019015,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "baseline": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 2.2591547676754145,
+      "confidence95": {
+        "lower": 2.1576263008891785,
+        "upper": 2.2886983641847296,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "baseline": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.8383653589141993,
+      "confidence95": {
+        "lower": 2.781027455950789,
+        "upper": 2.889821839865494,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "baseline": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 0.9128342893992665,
+      "confidence95": {
+        "lower": 0.8820371132127888,
+        "upper": 0.9463180107076112,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "baseline": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.9038135268675683,
+      "confidence95": {
+        "lower": 0.8697412343036971,
+        "upper": 0.9129572265862282,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    }
+  ],
+  "scaling": [
+    {
+      "group": "original-8-threads-8",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.0263592254534384,
+      "confidence95": {
+        "lower": 0.9675236065791873,
+        "upper": 1.0427997036730183,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0609344452755032,
+      "confidence95": {
+        "lower": 1.035514170902747,
+        "upper": 1.068969010611446,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 1.5255220870770065,
+      "confidence95": {
+        "lower": 1.4457085706733779,
+        "upper": 1.5689943453535813,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.4640603974065467,
+      "confidence95": {
+        "lower": 3.4153795341623825,
+        "upper": 3.5155249314662522,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.3920595467549752,
+      "confidence95": {
+        "lower": 1.2489656081049527,
+        "upper": 1.4785813895973658,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-8",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.080212644498359,
+      "confidence95": {
+        "lower": 2.990170407315046,
+        "upper": 3.1405715982158373,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 0.9473322053670982,
+      "confidence95": {
+        "lower": 0.9279032488844862,
+        "upper": 1.0056857718740673,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.008787391246426,
+      "confidence95": {
+        "lower": 0.993173667371244,
+        "upper": 1.0259994056341781,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 1.3469483478975761,
+      "confidence95": {
+        "lower": 1.317557832872555,
+        "upper": 1.4604720493302772,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.8553915742921556,
+      "confidence95": {
+        "lower": 2.798621046686747,
+        "upper": 3.0106846333562483,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.3333988720210508,
+      "confidence95": {
+        "lower": 1.1852314392448537,
+        "upper": 1.3668745056908145,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "original-8-threads-64",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.553270397842212,
+      "confidence95": {
+        "lower": 2.4940618400640187,
+        "upper": 2.6062733620036926,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.0548040416063593,
+      "confidence95": {
+        "lower": 1.036191068246004,
+        "upper": 1.059263097198378,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0516413780382023,
+      "confidence95": {
+        "lower": 1.0453242803582974,
+        "upper": 1.0689552042475845,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 3.8212005916012592,
+      "confidence95": {
+        "lower": 3.753442660859058,
+        "upper": 3.8635665832360138,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 5.624813436834613,
+      "confidence95": {
+        "lower": 5.539521796923294,
+        "upper": 5.736837452542247,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 2.419115889209483,
+      "confidence95": {
+        "lower": 2.3034509653768995,
+        "upper": 2.4400398114495814,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-8",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.1436120252601616,
+      "confidence95": {
+        "lower": 3.0864084757088635,
+        "upper": 3.2442075461050943,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 1.0305882954185854,
+      "confidence95": {
+        "lower": 1.0104292470076546,
+        "upper": 1.0427583272361203,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0361356529901629,
+      "confidence95": {
+        "lower": 1.0257409982194123,
+        "upper": 1.0448298110459502,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 3.2838561682082865,
+      "confidence95": {
+        "lower": 3.220662806711917,
+        "upper": 3.4186830884784287,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 4.623606588936592,
+      "confidence95": {
+        "lower": 4.443248423092587,
+        "upper": 4.700729484977681,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 2.0894391202184517,
+      "confidence95": {
+        "lower": 2.0238350261144076,
+        "upper": 2.2137495586630167,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-32",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.5711797731352406,
+      "confidence95": {
+        "lower": 2.5356600932472926,
+        "upper": 2.7935670155639625,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "sfp-sequential",
+      "metric": "wallSeconds",
+      "speedup": 0.9766370272571516,
+      "confidence95": {
+        "lower": 0.9567236749525864,
+        "upper": 1.0054387402034648,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "sfp-sequential",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 0.9896284994934028,
+      "confidence95": {
+        "lower": 0.973570574854455,
+        "upper": 0.99900848276965,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "sfp-parallel",
+      "metric": "wallSeconds",
+      "speedup": 2.5697476778890644,
+      "confidence95": {
+        "lower": 2.4580688623199625,
+        "upper": 2.6118181052973446,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "sfp-parallel",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 3.3637113930619664,
+      "confidence95": {
+        "lower": 3.2724585804433817,
+        "upper": 3.426478870630083,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "lean-declarations",
+      "metric": "wallSeconds",
+      "speedup": 1.9407292124719515,
+      "confidence95": {
+        "lower": 1.859889993788263,
+        "upper": 2.0052768730776993,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "wide-64-threads-64",
+      "mode": "lean-declarations",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 2.445021547393023,
+      "confidence95": {
+        "lower": 2.4193371551105463,
+        "upper": 2.590425228581748,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    }
+  ]
+}

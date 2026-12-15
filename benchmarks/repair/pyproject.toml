@@ -1,0 +1,37 @@
+[project]
+name = "futureproof-repair"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch==2.9.1",
+  "accelerate>=1.10",
+  "flash-attn==2.8.3+cu.12.9.torch.2.9",
+  "einops>=0.8",
+  "pydantic>=2.11",
+  "jaxtyping>=0.3",
+  "beartype>=0.22",
+]
+
+[dependency-groups]
+dev = ["ruff", "black", "pytest"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu129" }
+flash-attn = { index = "astral-cu129" }
+
+[[tool.uv.index]]
+name = "pytorch-cu129"
+url = "https://download.pytorch.org/whl/cu129"
+explicit = true
+
+[[tool.uv.index]]
+name = "astral-cu129"
+url = "https://wheels.astral.sh/simple/cu129/"
+explicit = true
+
+[project.optional-dependencies]
+illada = ["transformers==4.57.6"]
+llada21 = ["transformers==5.2.0"]
+
+[tool.uv]
+conflicts = [[{ extra = "illada" }, { extra = "llada21" }]]

@@ -1,0 +1,46 @@
+import took 956ms
+simp took 161ms
+tactic execution of Lean.Parser.Tactic.simp took 41ms
+type checking took 32.2ms
+simp took 160ms
+tactic execution of Lean.Parser.Tactic.simp took 27.5ms
+type checking took 32ms
+simp took 148ms
+tactic execution of Lean.Parser.Tactic.simp took 27.6ms
+type checking took 29.3ms
+simp took 146ms
+tactic execution of Lean.Parser.Tactic.simp took 23.4ms
+type checking took 29.6ms
+simp took 145ms
+tactic execution of Lean.Parser.Tactic.simp took 22ms
+type checking took 31.1ms
+simp took 150ms
+tactic execution of Lean.Parser.Tactic.simp took 22.6ms
+type checking took 33.5ms
+simp took 155ms
+tactic execution of Lean.Parser.Tactic.simp took 21.6ms
+type checking took 30.7ms
+simp took 157ms
+tactic execution of Lean.Parser.Tactic.simp took 19.3ms
+type checking took 61.4ms
+SFP_PHASES {"checkedConstructionSeconds":0.749701,"kernelTailSeconds":0.732864,"submissionSeconds":0.016837}
+cumulative profiling times:
+	attribute application 0.26ms
+	blocked (unaccounted) 733ms
+	congr simp thm 31.6ms
+	elaboration 23.8ms
+	fix level params 0.19ms
+	import 956ms
+	initialization 45.4ms
+	instantiate metavars 0.476ms
+	interpretation 8.79ms
+	let-to-have transformation 0.164ms
+	linting 6.49ms
+	module linting 0.00286ms
+	parsing 4.4ms
+	process pre-definitions 2.32ms
+	share common exprs 0.847ms
+	simp 1.24s
+	tactic execution 219ms
+	type checking 291ms
+	typeclass inference 8.42ms

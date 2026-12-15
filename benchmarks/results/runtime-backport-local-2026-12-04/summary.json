@@ -1,0 +1,395 @@
+{
+  "startedAtUtc": "2026-12-04T19:48:43.049Z",
+  "hostname": "afrenk-tp",
+  "cpu": "AMD Ryzen 5 PRO 4650U with Radeon Graphics",
+  "affinity": "pid 367358's current affinity list: 0-11",
+  "groups": [
+    {
+      "id": "sfp-j4-w4",
+      "threads": 4,
+      "workers": 4,
+      "source": "WideSFP.lean"
+    },
+    {
+      "id": "sfp-j8-w8",
+      "threads": 8,
+      "workers": 8,
+      "source": "WideSFP.lean"
+    },
+    {
+      "id": "sfp-j12-w12",
+      "threads": 12,
+      "workers": 12,
+      "source": "WideSFP.lean"
+    },
+    {
+      "id": "native-j12",
+      "threads": 12,
+      "source": "WideNativeDeclarations.lean"
+    }
+  ],
+  "toolchains": {
+    "stock": "/home/afrenk/Documents/Codex/2026-12-04/referenced-chatgpt-conversation-this-is-an/work/lean-runtime-baseline",
+    "patched": "/home/afrenk/Documents/Codex/2026-12-04/referenced-chatgpt-conversation-this-is-an/work/lean4-4.35.0/build/release/stage1"
+  },
+  "project": "/home/afrenk/Documents/Codex/2026-12-04/referenced-chatgpt-conversation-this-is-an/work/worker-comparison/candidate",
+  "rounds": 8,
+  "measuredProcesses": 64,
+  "memoryPolicy": "inherited default",
+  "sourceScope": "Same cleaned-up SFP compiler and unchanged 64-leaf fixtures for both variants. Both toolchains are compiled from Lean 4.35.0 with the same release configuration; the candidate backports upstream PR 13254 in runtime/object.cpp only.",
+  "order": "One excluded warmup per case; eight measured rounds alternate variant order and rotate group order through two full cycles.",
+  "timingScope": "Fresh taskset-pinned lake env lean through exit, including imports, completed kernel checks and the existing axiom audit. The measurement wrapper startup is excluded.",
+  "limitations": [
+    "Thread limits are not physical-core counts; consult the recorded CPU topology and affinity.",
+    "CPU frequency and unrelated machine activity are uncontrolled.",
+    "Both source builds disable optional LLVM support; this is not a comparison against the differently configured official release binary.",
+    "Synthetic arithmetic-padded workload; pointwise intervals without a multiple-comparison adjustment."
+  ],
+  "completedAtUtc": "2026-12-04T19:56:06.804Z",
+  "summaries": [
+    {
+      "id": "sfp-j4-w4",
+      "threads": 4,
+      "workers": 4,
+      "source": "WideSFP.lean",
+      "variant": "stock",
+      "wallSeconds": 7.341058983500261,
+      "checkedConstructionSeconds": 6.33089,
+      "cpuSeconds": 25.134942000000002,
+      "userSeconds": 24.507081499999998,
+      "systemSeconds": 0.6437109999999999,
+      "peakRssKiB": 1772406
+    },
+    {
+      "id": "sfp-j4-w4",
+      "threads": 4,
+      "workers": 4,
+      "source": "WideSFP.lean",
+      "variant": "patched",
+      "wallSeconds": 7.189197372999843,
+      "checkedConstructionSeconds": 6.1780825,
+      "cpuSeconds": 24.515144499999998,
+      "userSeconds": 23.9058785,
+      "systemSeconds": 0.593903,
+      "peakRssKiB": 1806378
+    },
+    {
+      "id": "sfp-j8-w8",
+      "threads": 8,
+      "workers": 8,
+      "source": "WideSFP.lean",
+      "variant": "stock",
+      "wallSeconds": 5.803485179998461,
+      "checkedConstructionSeconds": 4.815397,
+      "cpuSeconds": 34.228251,
+      "userSeconds": 33.3672445,
+      "systemSeconds": 0.804473,
+      "peakRssKiB": 1804240
+    },
+    {
+      "id": "sfp-j8-w8",
+      "threads": 8,
+      "workers": 8,
+      "source": "WideSFP.lean",
+      "variant": "patched",
+      "wallSeconds": 5.799314523001158,
+      "checkedConstructionSeconds": 4.7704765,
+      "cpuSeconds": 32.548573,
+      "userSeconds": 31.869676499999997,
+      "systemSeconds": 0.6807589999999999,
+      "peakRssKiB": 1836340
+    },
+    {
+      "id": "sfp-j12-w12",
+      "threads": 12,
+      "workers": 12,
+      "source": "WideSFP.lean",
+      "variant": "stock",
+      "wallSeconds": 5.804555352500756,
+      "checkedConstructionSeconds": 4.8149655,
+      "cpuSeconds": 36.489742,
+      "userSeconds": 35.505514000000005,
+      "systemSeconds": 1.0124995,
+      "peakRssKiB": 1854760
+    },
+    {
+      "id": "sfp-j12-w12",
+      "threads": 12,
+      "workers": 12,
+      "source": "WideSFP.lean",
+      "variant": "patched",
+      "wallSeconds": 5.698398059999818,
+      "checkedConstructionSeconds": 4.6730979999999995,
+      "cpuSeconds": 35.002148000000005,
+      "userSeconds": 34.202875000000006,
+      "systemSeconds": 0.8284624999999999,
+      "peakRssKiB": 1897012
+    },
+    {
+      "id": "native-j12",
+      "threads": 12,
+      "source": "WideNativeDeclarations.lean",
+      "variant": "stock",
+      "wallSeconds": 5.840245582001444,
+      "checkedConstructionSeconds": 4.888463,
+      "cpuSeconds": 29.6446865,
+      "userSeconds": 28.7137015,
+      "systemSeconds": 0.9676255,
+      "peakRssKiB": 1728252
+    },
+    {
+      "id": "native-j12",
+      "threads": 12,
+      "source": "WideNativeDeclarations.lean",
+      "variant": "patched",
+      "wallSeconds": 5.68917079449966,
+      "checkedConstructionSeconds": 4.729584,
+      "cpuSeconds": 28.432578999999997,
+      "userSeconds": 27.84792,
+      "systemSeconds": 0.5891359999999999,
+      "peakRssKiB": 1764002
+    }
+  ],
+  "comparisons": [
+    {
+      "group": "sfp-j4-w4",
+      "metric": "wallSeconds",
+      "speedup": 1.0211235834295993,
+      "confidence95": {
+        "lower": 0.9994257262231608,
+        "upper": 1.0417859622071468,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j4-w4",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.024733806970043,
+      "confidence95": {
+        "lower": 0.9913124122964175,
+        "upper": 1.046216917382772,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j4-w4",
+      "metric": "cpuSeconds",
+      "speedup": 1.0252822291135182,
+      "confidence95": {
+        "lower": 1.0012031381453885,
+        "upper": 1.044537570096148,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j4-w4",
+      "metric": "userSeconds",
+      "speedup": 1.025148751592626,
+      "confidence95": {
+        "lower": 0.9996695072892233,
+        "upper": 1.04490612811307,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j4-w4",
+      "metric": "systemSeconds",
+      "speedup": 1.0838655470674503,
+      "confidence95": {
+        "lower": 1.042817134078905,
+        "upper": 1.1082975063040983,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j4-w4",
+      "metric": "peakRssKiB",
+      "speedup": 0.9811933050557524,
+      "confidence95": {
+        "lower": 0.977969141337621,
+        "upper": 0.9824862827689409,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j8-w8",
+      "metric": "wallSeconds",
+      "speedup": 1.0007191637875066,
+      "confidence95": {
+        "lower": 0.9889411419993023,
+        "upper": 1.0236524573284893,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j8-w8",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0094163549490287,
+      "confidence95": {
+        "lower": 0.9804854637277922,
+        "upper": 1.0294947937123866,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j8-w8",
+      "metric": "cpuSeconds",
+      "speedup": 1.051605273140546,
+      "confidence95": {
+        "lower": 1.039039426033625,
+        "upper": 1.068711080487813,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j8-w8",
+      "metric": "userSeconds",
+      "speedup": 1.0469903734353878,
+      "confidence95": {
+        "lower": 1.036635112836102,
+        "upper": 1.0640362908221117,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j8-w8",
+      "metric": "systemSeconds",
+      "speedup": 1.1817295107372803,
+      "confidence95": {
+        "lower": 1.0837846547336853,
+        "upper": 1.2639147209027453,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j8-w8",
+      "metric": "peakRssKiB",
+      "speedup": 0.9825195769846543,
+      "confidence95": {
+        "lower": 0.9790779545540843,
+        "upper": 0.985070461230515,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j12-w12",
+      "metric": "wallSeconds",
+      "speedup": 1.0186293220275562,
+      "confidence95": {
+        "lower": 0.9906819854676193,
+        "upper": 1.0383574948545047,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j12-w12",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0303583404413945,
+      "confidence95": {
+        "lower": 0.9903671842614985,
+        "upper": 1.0473448818924889,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j12-w12",
+      "metric": "cpuSeconds",
+      "speedup": 1.0425000774238196,
+      "confidence95": {
+        "lower": 1.0239466377521194,
+        "upper": 1.0542646325939455,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j12-w12",
+      "metric": "userSeconds",
+      "speedup": 1.0380856580038957,
+      "confidence95": {
+        "lower": 1.019486661615179,
+        "upper": 1.0456765237373944,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j12-w12",
+      "metric": "systemSeconds",
+      "speedup": 1.2221428248110207,
+      "confidence95": {
+        "lower": 1.1761156339760541,
+        "upper": 1.3267994320979393,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "sfp-j12-w12",
+      "metric": "peakRssKiB",
+      "speedup": 0.9777270781629215,
+      "confidence95": {
+        "lower": 0.9709551866189252,
+        "upper": 0.9873364803797676,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "native-j12",
+      "metric": "wallSeconds",
+      "speedup": 1.0265547991014516,
+      "confidence95": {
+        "lower": 1.0126614338766282,
+        "upper": 1.05650760551581,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "native-j12",
+      "metric": "checkedConstructionSeconds",
+      "speedup": 1.0335925950358424,
+      "confidence95": {
+        "lower": 1.0163563892949965,
+        "upper": 1.0734295024678704,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "native-j12",
+      "metric": "cpuSeconds",
+      "speedup": 1.04263093755934,
+      "confidence95": {
+        "lower": 1.0275905885740644,
+        "upper": 1.0489334473203082,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "native-j12",
+      "metric": "userSeconds",
+      "speedup": 1.0310896289561302,
+      "confidence95": {
+        "lower": 1.015522031211601,
+        "upper": 1.032896685643639,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "native-j12",
+      "metric": "systemSeconds",
+      "speedup": 1.6424484329594529,
+      "confidence95": {
+        "lower": 1.5243220421041794,
+        "upper": 1.7555622428987643,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    },
+    {
+      "group": "native-j12",
+      "metric": "peakRssKiB",
+      "speedup": 0.9797335830684999,
+      "confidence95": {
+        "lower": 0.9788393072703965,
+        "upper": 0.9830732998033417,
+        "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+      }
+    }
+  ]
+}

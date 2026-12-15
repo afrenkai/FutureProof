@@ -1,0 +1,51 @@
+{
+  "status": "Pinned archive schema/count/split audit complete; compiler replay, FutureProof adaptation and model evaluation remain open",
+  "inspectedAt": "2026-11-05",
+  "dataset": "uw-math-ai/APRIL",
+  "revision": "4e3075279b4aedfb28fe435d08a8caf76272586d",
+  "revisionUrl": "https://huggingface.co/datasets/uw-math-ai/APRIL/commit/4e3075279b4aedfb28fe435d08a8caf76272586d",
+  "cardUrl": "https://huggingface.co/datasets/uw-math-ai/APRIL/blob/4e3075279b4aedfb28fe435d08a8caf76272586d/README.md",
+  "paperUrl": "https://arxiv.org/html/2602.02990v1",
+  "paperLeanVersion": "4.22.0-rc4",
+  "projectLeanVersion": "4.35.0",
+  "licenseDeclaredByDatasetCard": "Apache-2.0",
+  "splitPolicyDeclaredByPaper": "Theorem-level partition: all mutants of one original theorem share a split; source and proof-length stratification.",
+  "countsDeclaredByCard": {
+    "total": 258103,
+    "train": 249005,
+    "validation": 9263,
+    "test": 1835
+  },
+  "countAudit": {
+    "report": "benchmarks/results/published-audit-2026-11-05/audit.json",
+    "total": 260103,
+    "train": 249005,
+    "validation": 9263,
+    "test": 1835,
+    "cardTotalDifference": 2000,
+    "mlmeActual": 24786,
+    "invalidRecords": 0,
+    "labelMismatches": 0,
+    "sourceIdsAcrossSplits": 0,
+    "exactCorrectProofsAcrossSplits": 0,
+    "identicalProofPairs": 101,
+    "identicalProofPairsBySplit": {
+      "test/lme": 2,
+      "train/lme": 90,
+      "val/lme": 9
+    },
+    "interpretation": "Split checks use supplied source IDs, exact correct-proof text and supplied paths, without computing new fingerprints. They do not establish semantic theorem uniqueness or compiler correctness. Every row is counted; invalid records remain in the denominator."
+  },
+  "existingLocalFixtures": {
+    "radixCases": 8,
+    "typedToolingCases": 40,
+    "publishedBenchmark": false
+  },
+  "remainingGates": [
+    "Recheck references and mutants in the stated Lean environment, retaining all denominators; the audit found 101 identical proof pairs (including 2 test rows).",
+    "Audit theorem-disjoint splits and recheck ground truth and failing mutants in their stated environment.",
+    "Separate upstream reproduction from a Lean 4.35.0 adaptation; report every unsupported or migrated case.",
+    "Preserve statements, definitions and hole/repair obligations when translating to FutureProof; do not use raw native tactics as normal generated DSL repairs.",
+    "Evaluate actual non-oracle repair candidates in FutureProof and native Lean with matched budgets and complete outcome metrics."
+  ]
+}

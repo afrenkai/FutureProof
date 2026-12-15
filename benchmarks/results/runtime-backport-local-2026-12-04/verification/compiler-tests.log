@@ -1,0 +1,73 @@
+
+=== Tests/Workers.lean ===
+
+=== Tests/WorkerProgress.lean ===
+
+=== Tests/Search.lean ===
+[dsl.incomplete_proof] race alternative: The proof contains an unproved claim.
+Expected: True
+Hint: Replace every unfinished claim with a checked proof or a proof recipe.
+[dsl.proposition_required] race: This proof operation requires an explicit proposition.
+Expected: prop
+Hint: Annotate the proof with its goal; use const for data values.
+[dsl.unresolved_hole] race: A value or proof hole is unresolved.
+Hint: Supply the missing value or proof and annotate ambiguous types.
+
+=== Tests/Plan.lean ===
+[dsl.proof_failed] using: The supplied expression or recipe did not establish the goal.
+Expected: True
+Hint: Check the available assumptions and lemma types, or try a different proof recipe.
+[dsl.incomplete_proof] using: The proof contains an unproved claim.
+Expected: True
+Hint: Replace every unfinished claim with a checked proof or a proof recipe.
+[dsl.unresolved_hole] using: A value or proof hole is unresolved.
+Expected: True
+Hint: Supply the missing value or proof and annotate ambiguous types.
+[dsl.invalid_decomposition] decompose: all requires a conjunction or equivalence.
+Expected: True
+Hint: Use all for independent parts of an and or iff goal; otherwise supply a recipe for the whole goal.
+[dsl.not_reflexive] reflexive: The goal cannot be closed by reflexivity.
+Expected: False
+Hint: Use reflexive when both sides reduce to the same value; otherwise supply a lemma or another recipe.
+[dsl.proposition_required] derive: This proof operation requires an explicit proposition.
+Expected: prop
+Hint: Annotate the proof with its goal; use const for data values.
+[dsl.resource_limit] derive: The proof attempt reached its resource limit.
+Expected: (1 equals 1)
+Hint: Split the obligation into smaller independent claims or increase the DSL search budget.
+[dsl.computation_failed] compute: Computation did not verify the goal.
+Expected: ((40 + 2) equals 43)
+Hint: Check that the claim is true and its inputs are fully specified, or use a symbolic proof.
+
+=== Tests/PlanProofs.lean ===
+
+=== Tests/EvidenceCapture.lean ===
+
+=== Tests/UniverseInference.lean ===
+
+=== Tests/StochasticGraphs.lean ===
+
+=== Tests/Printing.lean ===
+
+=== Tests/InterfaceDiagnostics.lean ===
+
+=== Tests/Modules/Consumer.lean ===
+DHT.stochasticDoobHTransform.{u_1} :
+  forall (model : DHT.Diffusion),
+    forall (mu : fn(real) returns(real)),
+      forall (sigma : fn(real) returns(real)),
+        forall (h : DHT.Surface),
+          forall (horizon : nonnegativeReal),
+            DHT.smoothSurface(h) implies
+              (forall (time : real), forall (position : real), 0 < h(time, position)) implies
+                model.Follows(mu, sigma, horizon) implies
+                  continuous(sigma) implies
+                    (forall (time : real),
+                        forall (position : real), DHT.generator(mu, sigma, h, time, position) equals 0) implies
+                      forall (bound : real),
+                        (forall (time : nonnegativeReal),
+                            forall (sample : model.outcomes),
+                              |model.logSlope(h, horizon, time, sample)| ≤ bound) implies
+                          model.DoobTransform(mu, sigma, h, horizon)
+
+=== Tests/Modules/Legacy.lean ===

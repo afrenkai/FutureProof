@@ -1,0 +1,3 @@
+module
+public import MathFin.Foundations.GirsanovAdaptedTheta
+public import MathFin.Foundations.ItoFormulaAdaptedProcess

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "startedAtUtc": "2026-11-03T02:55:01.884Z",
+  "rounds": 8,
+  "scopes": [
+    "compiled",
+    "evaluator"
+  ],
+  "modes": [
+    "native",
+    "sequential",
+    "parallel256",
+    "parallel4096"
+  ],
+  "cases": [
+    {
+      "id": "array-small",
+      "family": "array",
+      "size": 128,
+      "iterations": 0,
+      "compiledRepetitions": 32768,
+      "evaluatorRepetitions": 256
+    },
+    {
+      "id": "array-mix",
+      "family": "array",
+      "size": 1024,
+      "iterations": 1000,
+      "compiledRepetitions": 128,
+      "evaluatorRepetitions": 1
+    },
+    {
+      "id": "array-mix-wide",
+      "family": "array",
+      "size": 16384,
+      "iterations": 64,
+      "compiledRepetitions": 128,
+      "evaluatorRepetitions": 1
+    },
+    {
+      "id": "array-large",
+      "family": "array",
+      "size": 65536,
+      "iterations": 0,
+      "compiledRepetitions": 64,
+      "evaluatorRepetitions": 2
+    },
+    {
+      "id": "list-small",
+      "family": "list",
+      "size": 128,
+      "iterations": 0,
+      "compiledRepetitions": 32768,
+      "evaluatorRepetitions": 256
+    },
+    {
+      "id": "list-mix",
+      "family": "list",
+      "size": 1024,
+      "iterations": 1000,
+      "compiledRepetitions": 128,
+      "evaluatorRepetitions": 1
+    },
+    {
+      "id": "list-mix-wide",
+      "family": "list",
+      "size": 16384,
+      "iterations": 64,
+      "compiledRepetitions": 128,
+      "evaluatorRepetitions": 1
+    },
+    {
+      "id": "list-large",
+      "family": "list",
+      "size": 65536,
+      "iterations": 0,
+      "compiledRepetitions": 64,
+      "evaluatorRepetitions": 2
+    },
+    {
+      "id": "fold-small",
+      "family": "fold",
+      "size": 128,
+      "iterations": 0,
+      "compiledRepetitions": 131072,
+      "evaluatorRepetitions": 1024
+    },
+    {
+      "id": "fold-medium",
+      "family": "fold",
+      "size": 65536,
+      "iterations": 0,
+      "compiledRepetitions": 128,
+      "evaluatorRepetitions": 16
+    },
+    {
+      "id": "fold-large",
+      "family": "fold",
+      "size": 1048576,
+      "iterations": 0,
+      "compiledRepetitions": 16,
+      "evaluatorRepetitions": 1
+    }
+  ],
+  "operationsPerProcess": 30,
+  "measuredProcesses": 64,
+  "warmupProcesses": 8,
+  "cpuAffinity": {
+    "allowed": "0-11",
+    "selected": "0,1,2,3",
+    "logicalCpuBudget": 4
+  },
+  "collectionWorkers": 4,
+  "evaluatorThreads": 4,
+  "compiledThreads": "Lean runtime default pool; four-CPU affinity and at most four collection chunks",
+  "grains": [
+    256,
+    4096
+  ],
+  "warmups": "one complete untabulated process per mode and scope; seed zero",
+  "order": "scope order alternates per round; modes rotate cyclically through all four positions twice per eight rounds. Every mode sees the same case/operation order and round seed.",
+  "seed": "warmup zero; measured seeds 1..rounds; values are Array.range(size) shifted by that seed before timing",
+  "cachePolicy": "warm OS caches, fresh process per scope/mode/round; no cache eviction or frequency lock",
+  "innerTiming": "monotonic nanoseconds around a complete repetition batch; each repetition reads input through IO.Ref and writes the strict result to another IO.Ref. Selection, input construction, native reference computation, final full-result equality check and JSON printing are outside the interval.",
+  "outerTiming": "time_process.py measures the taskset command through process exit, including all case setup/reference/validation. Evaluator additionally includes Lake/Lean startup, imports, elaboration and proof audits. Compiled binary construction and uv/Python startup are excluded.",
+  "correctness": "24 general native-versus-SFP equality proofs plus audits of all nine used collection csimp theorems; each executed batch checks its complete final result, with no checksum or preview-only acceptance",
+  "nativeControls": "direct Array/List map, filter and flatMap; Array.foldl Nat.add 0; List.scanl Nat.add 0 converted to Array. Both scopes share the same callback and imported source. No handwritten optimized scan or native parallel implementation is claimed.",
+  "sourceArchive": "measured SFP/compiler and fixture/scripts/pins; dependencies remain those of the existing project checkout",
+  "limitations": [
+    "synthetic UInt64 mixing callbacks and integer addition, not proof repair or model generation",
+    "compiled and evaluator use different repetition counts; per-operation reports normalize by that count",
+    "case/operation order is fixed inside a process; mode/seed pairing and order rotation control the comparisons",
+    "confidence intervals are pointwise paired percentile bootstrap, not corrected for multiple comparisons",
+    "outer process RSS is the resource wrapper maximum child-process RSS, not summed machine memory",
+    "small and cheap operations can be overhead-sensitive; publish their losses and uncertainty"
+  ]
+}

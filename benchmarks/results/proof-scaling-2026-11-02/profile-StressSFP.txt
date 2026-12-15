@@ -1,0 +1,58 @@
+import took 984ms
+interpretation of SFP.dslSyntax._lam_1._boxed took 6.99ms
+simp took 164ms
+tactic execution of Lean.Parser.Tactic.simp took 19.9ms
+simp took 172ms
+tactic execution of Lean.Parser.Tactic.simp took 34.3ms
+simp took 221ms
+tactic execution of Lean.Parser.Tactic.simp took 22.6ms
+simp took 227ms
+tactic execution of Lean.Parser.Tactic.simp took 18.3ms
+type checking took 41.2ms
+sfp.elaborate of branch7 took 5.1ms
+type checking took 47.7ms
+sfp.elaborate of branch8 took 5.49ms
+type checking took 41.8ms
+type checking took 41.7ms
+simp took 176ms
+tactic execution of Lean.Parser.Tactic.simp took 18.7ms
+type checking took 40.3ms
+simp took 219ms
+tactic execution of Lean.Parser.Tactic.simp took 32.9ms
+sfp.elaborate of branch6 took 7.37ms
+type checking took 39.3ms
+simp took 215ms
+tactic execution of Lean.Parser.Tactic.simp took 31.2ms
+sfp.elaborate of branch5 took 8.03ms
+simp took 202ms
+tactic execution of Lean.Parser.Tactic.simp took 24ms
+type checking took 39.3ms
+sfp.elaborate of branch4 took 11ms
+sfp.elaborate of branch3 took 11.1ms
+type checking took 39.3ms
+sfp.elaborate of branch2 took 8.1ms
+sfp.elaborate of branch1 took 9.16ms
+sfp.elaborate of branch0 took 9.86ms
+interpretation of _aux_SFP___elabRules_proofBlock_1._boxed took 27ms
+SFP_PHASES {"checkedConstructionSeconds":0.870334,"kernelTailSeconds":0.857935,"submissionSeconds":0.012399}
+cumulative profiling times:
+	attribute application 0.0228ms
+	blocked (unaccounted) 2.37s
+	congr simp thm 33.5ms
+	elaboration 2.09ms
+	fix level params 0.0333ms
+	import 984ms
+	initialization 45.9ms
+	instantiate metavars 0.0138ms
+	interpretation 85.5ms
+	let-to-have transformation 0.0115ms
+	linting 3.06ms
+	module linting 0.00293ms
+	parsing 0.378ms
+	process pre-definitions 0.34ms
+	sfp.elaborate 96.1ms
+	share common exprs 0.378ms
+	simp 1.62s
+	tactic execution 229ms
+	type checking 354ms
+	typeclass inference 12.2ms

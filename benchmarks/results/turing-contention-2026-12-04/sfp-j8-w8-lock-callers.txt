@@ -1,0 +1,104 @@
+Callers and callees sorted by metric: Attributed Total CPU Time
+
+Attr. Total    Name
+CPU
+ sec.      %
+============== Callers
+0.230 100.00   std::__1::mutex::lock()
+
+============== Stack Fragment
+0.130  56.52   pthread_mutex_lock
+
+============== Callees
+0.100  43.48   <static>@0x98ff1 (<libc.so.6>)
+
+Callers and callees sorted by metric: Attributed Total CPU Time
+
+Attr. Total    Name
+CPU
+ sec.      %
+============== Callers
+0.020  50.00   lean::task_manager::deactivate_task(lean_task*)
+0.010  25.00   lean::task_manager::run_task(std::__1::unique_lock<std::__1::mutex>&, lean_task*)
+0.010  25.00   std::__1::__shared_mutex_base::lock_shared()
+
+============== Stack Fragment
+0.010  25.00   pthread_mutex_unlock
+
+============== Callees
+0.030  75.00   <static>@0x99079 (<libc.so.6>)
+
+Callers and callees sorted by metric: Attributed Total CPU Time
+
+Attr. Total    Name
+CPU
+ sec.      %
+============== Callers
+0.390  22.29   l___private_Lean_Meta_Basic_0__Lean_Meta_withNewMCtxDepthImp___redArg___lam__0
+0.220  12.57   l_Lean_AsyncConstantInfo_toConstantInfo
+0.090   5.14   lean::type_checker::lazy_delta_reduction_step(lean::expr&, lean::expr&)
+0.060   3.43   l_Lean_Meta_getUnfoldableConst_x3f
+0.050   2.86   l_Lean_Meta_checkpointDefEq___at___00Lean_Meta_isExprDefEq_spec__0
+0.050   2.86   l___private_Lean_Meta_Basic_0__Lean_Meta_withNewMCtxDepthImp___redArg
+0.050   2.86   l___private_Lean_Meta_DiscrTree_Main_0__Lean_Meta_DiscrTree_getMatchLoop___redArg
+0.050   2.86   lean::object_ref::~object_ref()
+0.040   2.29   l_Lean_Meta_inferTypeImp___lam__0
+0.040   2.29   l_Lean_Meta_isExprDefEq
+0.040   2.29   lean_infer_type
+0.030   1.71   l_Lean_Meta_CheckAssignmentQuick_checkImpl
+0.030   1.71   l_Lean_Meta_matchesInstance___lam__0
+0.030   1.71   l_Lean_ScopedEnvExtension_getState___redArg
+0.030   1.71   l___private_Lean_Meta_Basic_0__Lean_Meta_forallTelescopeReducingAuxAux_process___redArg
+0.030   1.71   lean::type_checker::state::~state()
+0.020   1.14   l_Lean_Meta_Simp_simpAppUsingCongr
+0.020   1.14   l_Lean_Meta_Simp_simpMatch
+0.020   1.14   l_Lean_PersistentEnvExtension_getModuleEntries___redArg
+0.020   1.14   l_Lean_PersistentHashMap_insertAux___at___00Lean_PersistentHashMap_insert___at___00Lean_assignExp_spec__0_spec__0___redArg
+0.020   1.14   l_Lean_TagAttribute_setTag___at___00Lean_inferDefEqAttr_spec__0
+0.020   1.14   l___private_Lean_Meta_ExprDefEq_0__Lean_Meta_checkTypesAndAssign___lam__6
+0.020   1.14   lean::ir::interpreter::eval_body(lean::object_ref const&)
+0.020   1.14   lean_expr_loose_bvar_range
+0.010   0.57   l_Lean_Core_transform___at___00Lean_Core_betaReduce_spec__0
+0.010   0.57   l_Lean_Elab_Term_checkDeprecated___redArg
+0.010   0.57   l_Lean_ForEachExprWhere_visit___at___00__private_Lean_Elab_PreDefinition_Eqns_0__Lean_Elab_Eqns_simpEqnType_collect_spec__1___redArg
+0.010   0.57   l_Lean_Meta_SimpTheorems_add
+0.010   0.57   l_Lean_Meta_Simp_synthesizeArgs
+0.010   0.57   l_Lean_Meta_SynthInstance_main___lam__0
+0.010   0.57   l_Lean_Meta_SynthInstance_tryResolve___lam__4
+0.010   0.57   l_Lean_Meta_unfoldDefinition_x3f
+0.010   0.57   l_Lean_Meta_whnfEasyCases___at___00Lean_Meta_whnfImp_spec__3
+0.010   0.57   l_Lean_Meta_whnfEasyCases___at___00__private_Lean_Meta_WHNF_0__Lean_Meta_whnfCore_go_spec__3
+0.010   0.57   l_Lean_instantiateMVarsCore___lam__0
+0.010   0.57   l_USize_add___boxed
+0.010   0.57   l___private_Init_Data_Array_Basic_0__Array_findSomeRevM_x3f_find___at___00Lean_PersistentArray_findSomeRevM_x3f___at___00Lean_resolveLocalName___at___00Lean_Elab_Term_isLocalIdent_x3f_spec__0_spec__1_spec__2___redArg___lam__0
+0.010   0.57   l___private_Init_Data_Array_Basic_0__Array_shrink_loop___redArg
+0.010   0.57   l___private_Lean_Elab_PreDefinition_Eqns_0__Lean_Elab_Eqns_saveEqn___lam__0
+0.010   0.57   l___private_Lean_Elab_PreDefinition_Eqns_0__Lean_Elab_Eqns_shouldUseSimpMatch
+0.010   0.57   l___private_Lean_ExtraModUses_0__Lean_recordExtraModUseCore___at___00Lean_recordExtraModUseFromDecl___at___00__private_Lean_Meta_Tactic_Simp_Main_0__Lean_Meta_Simp_recordSimpUses_spec__0_spec__0
+0.010   0.57   l___private_Lean_Meta_ExprDefEq_0__Lean_Meta_checkTypesAndAssign___lam__4
+0.010   0.57   l___private_Lean_Meta_ExprDefEq_0__Lean_Meta_mkCacheKey___redArg
+0.010   0.57   l___private_Lean_Meta_InferType_0__Lean_Meta_inferTypeImp_infer
+0.010   0.57   l___private_Lean_Meta_Tactic_Simp_Main_0__Lean_Meta_Simp_reduceStep
+0.010   0.57   l___private_Lean_Meta_Tactic_Simp_Rewrite_0__Lean_Meta_Simp_tryTheoremCore_go
+0.010   0.57   l___private_Lean_Meta_Tactic_Simp_SimpTheorems_0__Lean_Meta_mkSimpTheoremKeys___lam__0
+0.010   0.57   l___private_Lean_Meta_Tactic_Simp_SimpTheorems_0__Lean_Meta_shouldPreprocess___lam__0___boxed
+0.010   0.57   l___private_Lean_Meta_Tactic_Simp_Types_0__Lean_Meta_Simp_mkCongr_x27
+0.010   0.57   lean_copy_expand_array
+0.010   0.57   lean_dec_ref_known
+0.010   0.57   lean_environment_find
+0.010   0.57   lean_environment_quot_init
+0.010   0.57   lean_expr_quick_lt
+0.010   0.57   lean_is_expr_def_eq
+0.010   0.57   lean_simp
+0.010   0.57   std::__1::__hash_table<std::__1::__hash_value_type<lean::expr, lean::expr>, std::__1::__unordered_map_hasher<lean::expr, std::__1::pair<lean::expr const, lean::expr>, lean::expr_hash, std::__1::equal_to<lean::expr> >, std::__1::__unordered_map_equal<lean::expr, std::__1::pair<lean::expr const, lean::expr>, std::__1::equal_to<lean::expr>, lean::expr_hash>, mi_stl_allocator<std::__1::pair<lean::expr const, lean::expr> > >::__deallocate_node[abi:nqe230100](std::__1::__hash_node<std::__1::__hash_value_type<lean::expr, lean::expr>, void*>*)
+0.010   0.57   std::__1::__hash_table<std::__1::pair<lean::expr, lean::expr>, lean::expr_pair_hash, lean::expr_pair_eq, mi_stl_allocator<std::__1::pair<lean::expr, lean::expr> > >::__deallocate_node[abi:nqe230100](std::__1::__hash_node<std::__1::pair<lean::expr, lean::expr>, void*>*)
+0.010   0.57   std::__1::__optional_destruct_base<lean::expr, false>::~__optional_destruct_base[abi:nqe230100]()
+0.010   0.57   std::__1::optional<lean::constant_info> lean::to_optional<lean::constant_info>(lean_object*)
+
+============== Stack Fragment
+0.610  34.86   lean_dec_ref_cold
+
+============== Callees
+0.771  44.00   lean::lean_del_core_other(lean_object*, unsigned char, lean_object*)
+0.370  21.14   mi_free
+

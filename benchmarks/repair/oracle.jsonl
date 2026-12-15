@@ -1,0 +1,8 @@
+{"id":"lower_stability","replacement":"simplify [pass, lower, upper, List.filter_filter]"}
+{"id":"upper_stability","replacement":"simplify [pass, lower, upper, List.filter_filter]"}
+{"id":"map_transport","replacement":"simplify [pass, lower, upper, List.filter_map, Function.comp_def]"}
+{"id":"chunk_composition","replacement":"simplify [pass, lower, upper, List.filter_append]"}
+{"id":"map_length","replacement":"simplify [len, Length.length]"}
+{"id":"append_length","replacement":"simplify [len, Length.length]"}
+{"id":"map_fusion","replacement":"simplify [List.map_map, Function.comp_def]"}
+{"id":"arithmetic","replacement":"arithmetic []"}

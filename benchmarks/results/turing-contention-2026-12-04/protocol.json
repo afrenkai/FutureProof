@@ -1,0 +1,45 @@
+{
+  "startedAtUtc": "2026-12-04T18:45:16.816Z",
+  "hostname": "compute-3-08.int.turing.wpi.edu",
+  "jobId": "2667226",
+  "affinity": "pid 147724's current affinity list: 14,15,20-23,40-47,64-71,80,81,88-95",
+  "cases": [
+    {
+      "id": "sfp-j8-w8",
+      "threads": 8,
+      "workers": 8
+    },
+    {
+      "id": "sfp-j32-w8",
+      "threads": 32,
+      "workers": 8
+    },
+    {
+      "id": "sfp-j8-w32",
+      "threads": 8,
+      "workers": 32
+    },
+    {
+      "id": "sfp-j32-w32",
+      "threads": 32,
+      "workers": 32
+    },
+    {
+      "id": "native-j8",
+      "threads": 8
+    },
+    {
+      "id": "native-j32",
+      "threads": 32
+    }
+  ],
+  "rounds": 12,
+  "measuredProcesses": 72,
+  "scope": "Unchanged original 64-leaf benchmark snapshot. All cases have identical allocated CPU affinity and interleaved memory policy. Thread-pool size and SFP worker cap vary independently.",
+  "order": "One warmup per case, then twelve measured rounds with rotating positions; each case occupies each position twice.",
+  "limitations": [
+    "Shared node and unfixed CPU frequency.",
+    "Fixed affinity removes placement changes between cases but does not isolate cross-socket from single-socket performance.",
+    "Sampling profiles run after measurements and are excluded from timings."
+  ]
+}

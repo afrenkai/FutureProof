@@ -1,0 +1,55 @@
+{
+  "lean": "4.35.0",
+  "source": "curated",
+  "definitionModule": "BenchmarkFixtures.RadixPass",
+  "holes": [
+    {
+      "id": "length",
+      "goal": "∀ (digit : Nat → Bool) (values : List Nat), (pass digit values).length = values.length",
+      "solution": "by\n  intro digit values\n  induction values with\n  | nil => rfl\n  | cons value rest inductionHypothesis =>\n    cases selected : digit value <;>\n      simp_all [pass, lower, upper] <;> omega",
+      "broken": "by intros; rfl"
+    },
+    {
+      "id": "permutation",
+      "goal": "∀ (digit : Nat → Bool) (values : List Nat), (pass digit values).Perm values",
+      "solution": "by\n  intro digit values\n  simpa [pass, lower, upper] using List.filter_append_perm (fun value => !(digit value)) values",
+      "broken": "by intros; rfl"
+    },
+    {
+      "id": "lower_stability",
+      "goal": "∀ (digit : Nat → Bool) (values : List Nat), lower digit (pass digit values) = lower digit values",
+      "solution": "by\n  intro digit values\n  simp [pass, lower, upper, List.filter_filter]",
+      "broken": "by intros; rfl"
+    },
+    {
+      "id": "upper_stability",
+      "goal": "∀ (digit : Nat → Bool) (values : List Nat), upper digit (pass digit values) = upper digit values",
+      "solution": "by\n  intro digit values\n  simp [pass, lower, upper, List.filter_filter]",
+      "broken": "by intros; rfl"
+    },
+    {
+      "id": "idempotence",
+      "goal": "∀ (digit : Nat → Bool) (values : List Nat), pass digit (pass digit values) = pass digit values",
+      "solution": "by\n  intro digit values\n  have lowerStable : lower digit (pass digit values) = lower digit values := by\n    simp [pass, lower, upper, List.filter_filter]\n  have upperStable : upper digit (pass digit values) = upper digit values := by\n    simp [pass, lower, upper, List.filter_filter]\n  change lower digit (pass digit values) ++ upper digit (pass digit values) =\n    lower digit values ++ upper digit values\n  rw [lowerStable, upperStable]",
+      "broken": "by intros; rfl"
+    },
+    {
+      "id": "key_ordered",
+      "goal": "∀ (digit : Nat → Bool) (values : List Nat), (pass digit values).Pairwise (fun left right => digit left = false ∨ digit right = true)",
+      "broken": "by intros; rfl",
+      "solution": "by\n  intro digit values\n  apply List.pairwise_append.mpr\n  refine ⟨?lowerOrdered, ?upperOrdered, ?separated⟩\n  · apply List.pairwise_of_forall_mem_list\n    intro first firstMember second secondMember\n    cases selected : digit first <;> simp_all [lower]\n  · apply List.pairwise_of_forall_mem_list\n    intro first firstMember second secondMember\n    cases selected : digit second <;> simp_all [upper]\n  · intro first firstMember second secondMember\n    cases selected : digit first <;> simp_all [lower]"
+    },
+    {
+      "id": "map_transport",
+      "goal": "∀ (digit : Nat → Bool) (transform : Nat → Nat) (values : List Nat), pass digit (values.map transform) = (pass (fun value => digit (transform value)) values).map transform",
+      "solution": "by\n  intro digit transform values\n  simp [pass, lower, upper, List.filter_map, Function.comp_def]",
+      "broken": "by intros; rfl"
+    },
+    {
+      "id": "chunk_composition",
+      "goal": "∀ (digit : Nat → Bool) (left right : List Nat), pass digit (left ++ right) = (lower digit left ++ lower digit right) ++ (upper digit left ++ upper digit right)",
+      "solution": "by\n  intro digit left right\n  simp [pass, lower, upper, List.filter_append]",
+      "broken": "by intros; rfl"
+    }
+  ]
+}

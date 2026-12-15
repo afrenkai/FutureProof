@@ -1,0 +1,787 @@
+{
+  "toolchain": "Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)",
+  "affinity": "Cpus_allowed_list:\t0-11",
+  "threads": 8,
+  "rounds": 9,
+  "warmups": 1,
+  "limits": {
+    "serial": 1,
+    "two": 2,
+    "four": 4,
+    "fifo": 8,
+    "serialScan": 8,
+    "radix": 8,
+    "comparison": 8
+  },
+  "peaks": {
+    "serial": 1,
+    "fifo": 8,
+    "serialScan": 8,
+    "radix": 8,
+    "comparison": 8,
+    "two": 2,
+    "four": 4
+  },
+  "medians": {
+    "serial": {
+      "checked": 0.741097,
+      "wall": 1.3375971420027781,
+      "cpu": 1.347154,
+      "rssKiB": 1540472
+    },
+    "fifo": {
+      "checked": 0.464091,
+      "wall": 1.057121809993987,
+      "cpu": 2.400148,
+      "rssKiB": 1573960
+    },
+    "serialScan": {
+      "checked": 0.44115,
+      "wall": 1.0167236590059474,
+      "cpu": 2.382444,
+      "rssKiB": 1571620
+    },
+    "radix": {
+      "checked": 0.416011,
+      "wall": 0.9975090280058794,
+      "cpu": 2.2586999999999997,
+      "rssKiB": 1571864
+    },
+    "comparison": {
+      "checked": 0.435972,
+      "wall": 1.027901394001674,
+      "cpu": 2.396545,
+      "rssKiB": 1573784
+    },
+    "two": {
+      "checked": 0.695706,
+      "wall": 1.2888259359897347,
+      "cpu": 1.746346,
+      "rssKiB": 1547416
+    },
+    "four": {
+      "checked": 0.523141,
+      "wall": 1.1034127170132706,
+      "cpu": 1.948817,
+      "rssKiB": 1554116
+    },
+    "local": {
+      "checked": 0.587351,
+      "wall": 1.1678804510011105,
+      "cpu": 1.501574,
+      "rssKiB": 1548652
+    },
+    "declarations": {
+      "checked": 0.408587,
+      "wall": 0.9965626289922511,
+      "cpu": 2.010669,
+      "rssKiB": 1565260
+    }
+  },
+  "comparisons": [
+    {
+      "mode": "radix",
+      "baseline": "serial",
+      "metric": "checked",
+      "speedup": 1.7814360677962842,
+      "lower": 1.5564787476552182,
+      "upper": 1.8409997217842902,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "serial",
+      "metric": "wall",
+      "speedup": 1.3409373794608848,
+      "lower": 1.2531941231702737,
+      "upper": 1.3819060833690582,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "fifo",
+      "metric": "checked",
+      "speedup": 1.1155738670371695,
+      "lower": 0.9759570494864612,
+      "upper": 1.1388203605793232,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "fifo",
+      "metric": "wall",
+      "speedup": 1.059761646576051,
+      "lower": 0.9881196370702867,
+      "upper": 1.1089787567507734,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "serialScan",
+      "metric": "checked",
+      "speedup": 1.0604286905875084,
+      "lower": 0.9114676498222796,
+      "upper": 1.0743588307352105,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "serialScan",
+      "metric": "wall",
+      "speedup": 1.0192626136311569,
+      "lower": 0.9423482561620277,
+      "upper": 1.089493554348863,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "comparison",
+      "metric": "checked",
+      "speedup": 1.0479819043246452,
+      "lower": 0.8533239121474416,
+      "upper": 1.1336257388271795,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "comparison",
+      "metric": "wall",
+      "speedup": 1.030468261582105,
+      "lower": 0.9010074976336206,
+      "upper": 1.0604354202852775,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "two",
+      "metric": "checked",
+      "speedup": 1.672325972149775,
+      "lower": 1.434482802129861,
+      "upper": 1.7308304644561214,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "two",
+      "metric": "wall",
+      "speedup": 1.2920443823613577,
+      "lower": 1.2009287200490757,
+      "upper": 1.3372060002385615,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "four",
+      "metric": "checked",
+      "speedup": 1.25751722911173,
+      "lower": 1.0514909590193886,
+      "upper": 1.3387609378082252,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "four",
+      "metric": "wall",
+      "speedup": 1.1061681508979455,
+      "lower": 1.003496132714604,
+      "upper": 1.1534062610323947,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "local",
+      "metric": "checked",
+      "speedup": 1.4118641093624926,
+      "lower": 1.2928180281121457,
+      "upper": 1.4304108207892023,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "local",
+      "metric": "wall",
+      "speedup": 1.1707968732231133,
+      "lower": 1.126845912054216,
+      "upper": 1.187132932918887,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "declarations",
+      "metric": "checked",
+      "speedup": 0.9821543180348595,
+      "lower": 0.8373099990747049,
+      "upper": 1.0315081234523162,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "radix",
+      "baseline": "declarations",
+      "metric": "wall",
+      "speedup": 0.9990512376459186,
+      "lower": 0.9235021752751794,
+      "upper": 1.021492088282672,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "fifo",
+      "baseline": "serial",
+      "metric": "checked",
+      "speedup": 1.5968786294067328,
+      "lower": 1.526150772558906,
+      "upper": 1.8152781788430072,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "fifo",
+      "baseline": "serial",
+      "metric": "wall",
+      "speedup": 1.265319785626584,
+      "lower": 1.1716795443306773,
+      "upper": 1.3768428313604042,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "two",
+      "baseline": "serial",
+      "metric": "checked",
+      "speedup": 1.0652445142057132,
+      "lower": 1.0344246643794124,
+      "upper": 1.171768680558414,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "two",
+      "baseline": "serial",
+      "metric": "wall",
+      "speedup": 1.0378415770905405,
+      "lower": 1.0071932067659786,
+      "upper": 1.1163399278855888,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "four",
+      "baseline": "serial",
+      "metric": "checked",
+      "speedup": 1.4166295511152827,
+      "lower": 1.3365983425464187,
+      "upper": 1.5695856715126018,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    },
+    {
+      "mode": "four",
+      "baseline": "serial",
+      "metric": "wall",
+      "speedup": 1.2122364745110066,
+      "lower": 1.1552829335706916,
+      "upper": 1.2901966520505912,
+      "method": "paired percentile bootstrap, 10000 resamples, fixed seed 1729"
+    }
+  ],
+  "samples": {
+    "serial": [
+      {
+        "checked": 0.789963,
+        "wall": 1.373522651992971,
+        "cpu": 1.382273,
+        "rssKiB": 1542096
+      },
+      {
+        "checked": 0.740143,
+        "wall": 1.3137023489980493,
+        "cpu": 1.3259889999999999,
+        "rssKiB": 1540028
+      },
+      {
+        "checked": 0.737929,
+        "wall": 1.325225908003631,
+        "cpu": 1.336014,
+        "rssKiB": 1540324
+      },
+      {
+        "checked": 0.760625,
+        "wall": 1.3594811229995685,
+        "cpu": 1.365013,
+        "rssKiB": 1540472
+      },
+      {
+        "checked": 0.965662,
+        "wall": 1.599315655999817,
+        "cpu": 1.61063,
+        "rssKiB": 1542556
+      },
+      {
+        "checked": 0.741097,
+        "wall": 1.3375971420027781,
+        "cpu": 1.347154,
+        "rssKiB": 1542172
+      },
+      {
+        "checked": 0.733885,
+        "wall": 1.3014016400120454,
+        "cpu": 1.3104330000000002,
+        "rssKiB": 1540032
+      },
+      {
+        "checked": 0.754357,
+        "wall": 1.3740535010001622,
+        "cpu": 1.381402,
+        "rssKiB": 1542372
+      },
+      {
+        "checked": 0.740315,
+        "wall": 1.3189481730078114,
+        "cpu": 1.328136,
+        "rssKiB": 1540212
+      }
+    ],
+    "fifo": [
+      {
+        "checked": 0.418555,
+        "wall": 0.9921668619936099,
+        "cpu": 2.176522,
+        "rssKiB": 1572492
+      },
+      {
+        "checked": 0.41556,
+        "wall": 0.9912845460057724,
+        "cpu": 2.147238,
+        "rssKiB": 1578300
+      },
+      {
+        "checked": 0.483523,
+        "wall": 1.0678999170049792,
+        "cpu": 2.400148,
+        "rssKiB": 1576104
+      },
+      {
+        "checked": 0.540492,
+        "wall": 1.1909638739889488,
+        "cpu": 2.685225,
+        "rssKiB": 1581960
+      },
+      {
+        "checked": 0.499728,
+        "wall": 1.1727212510013487,
+        "cpu": 2.614068,
+        "rssKiB": 1569640
+      },
+      {
+        "checked": 0.464091,
+        "wall": 1.0449153240042506,
+        "cpu": 2.3358410000000003,
+        "rssKiB": 1567768
+      },
+      {
+        "checked": 0.43732,
+        "wall": 1.0679563830053667,
+        "cpu": 2.402372,
+        "rssKiB": 1573960
+      },
+      {
+        "checked": 0.411116,
+        "wall": 0.997588556012488,
+        "cpu": 2.148407,
+        "rssKiB": 1569788
+      },
+      {
+        "checked": 0.467619,
+        "wall": 1.057121809993987,
+        "cpu": 2.459646,
+        "rssKiB": 1576228
+      }
+    ],
+    "serialScan": [
+      {
+        "checked": 0.445732,
+        "wall": 1.0167236590059474,
+        "cpu": 2.382444,
+        "rssKiB": 1573920
+      },
+      {
+        "checked": 0.433628,
+        "wall": 1.0022038129973225,
+        "cpu": 2.277626,
+        "rssKiB": 1578280
+      },
+      {
+        "checked": 0.418204,
+        "wall": 0.9810747890005587,
+        "cpu": 2.2137,
+        "rssKiB": 1573800
+      },
+      {
+        "checked": 0.469074,
+        "wall": 1.1677548059960827,
+        "cpu": 2.70969,
+        "rssKiB": 1573060
+      },
+      {
+        "checked": 0.490579,
+        "wall": 1.0567482430051314,
+        "cpu": 2.51201,
+        "rssKiB": 1563680
+      },
+      {
+        "checked": 0.520145,
+        "wall": 1.2251356710039545,
+        "cpu": 2.9261839999999997,
+        "rssKiB": 1569464
+      },
+      {
+        "checked": 0.44115,
+        "wall": 1.0472572650032816,
+        "cpu": 2.473766,
+        "rssKiB": 1571620
+      },
+      {
+        "checked": 0.432295,
+        "wall": 0.9952056890033418,
+        "cpu": 2.141878,
+        "rssKiB": 1565188
+      },
+      {
+        "checked": 0.406832,
+        "wall": 0.9726955270016333,
+        "cpu": 2.242526,
+        "rssKiB": 1567548
+      }
+    ],
+    "radix": [
+      {
+        "checked": 0.416011,
+        "wall": 0.9975090280058794,
+        "cpu": 2.231857,
+        "rssKiB": 1571608
+      },
+      {
+        "checked": 0.413925,
+        "wall": 0.9700965990050463,
+        "cpu": 2.174039,
+        "rssKiB": 1571864
+      },
+      {
+        "checked": 0.475747,
+        "wall": 1.05747855300433,
+        "cpu": 2.5639629999999998,
+        "rssKiB": 1573612
+      },
+      {
+        "checked": 0.475524,
+        "wall": 1.0718326889909804,
+        "cpu": 2.6186999999999996,
+        "rssKiB": 1573868
+      },
+      {
+        "checked": 0.451555,
+        "wall": 1.0410957759886514,
+        "cpu": 2.4646410000000003,
+        "rssKiB": 1569460
+      },
+      {
+        "checked": 0.506517,
+        "wall": 1.1176386479928624,
+        "cpu": 2.819248,
+        "rssKiB": 1571300
+      },
+      {
+        "checked": 0.410617,
+        "wall": 0.9679524379898794,
+        "cpu": 2.206155,
+        "rssKiB": 1576392
+      },
+      {
+        "checked": 0.409754,
+        "wall": 0.9939334289956605,
+        "cpu": 2.2586999999999997,
+        "rssKiB": 1563072
+      },
+      {
+        "checked": 0.400896,
+        "wall": 0.9921004720090423,
+        "cpu": 2.2552519999999996,
+        "rssKiB": 1573512
+      }
+    ],
+    "comparison": [
+      {
+        "checked": 0.435972,
+        "wall": 1.027901394001674,
+        "cpu": 2.396545,
+        "rssKiB": 1571728
+      },
+      {
+        "checked": 0.424441,
+        "wall": 1.0121061750105582,
+        "cpu": 2.335238,
+        "rssKiB": 1569720
+      },
+      {
+        "checked": 0.465486,
+        "wall": 1.0801264859910589,
+        "cpu": 2.591656,
+        "rssKiB": 1574116
+      },
+      {
+        "checked": 0.402463,
+        "wall": 0.965729288989678,
+        "cpu": 2.2433009999999998,
+        "rssKiB": 1573784
+      },
+      {
+        "checked": 0.526986,
+        "wall": 1.089653946008184,
+        "cpu": 2.437038,
+        "rssKiB": 1573864
+      },
+      {
+        "checked": 0.405776,
+        "wall": 0.9590877080045175,
+        "cpu": 2.2070089999999998,
+        "rssKiB": 1573864
+      },
+      {
+        "checked": 0.450489,
+        "wall": 1.050227261002874,
+        "cpu": 2.5386729999999997,
+        "rssKiB": 1573560
+      },
+      {
+        "checked": 0.399426,
+        "wall": 0.986890766012948,
+        "cpu": 2.210791,
+        "rssKiB": 1563468
+      },
+      {
+        "checked": 0.469465,
+        "wall": 1.052058481000131,
+        "cpu": 2.580536,
+        "rssKiB": 1573828
+      }
+    ],
+    "two": [
+      {
+        "checked": 0.695706,
+        "wall": 1.2602260109997587,
+        "cpu": 1.740869,
+        "rssKiB": 1554024
+      },
+      {
+        "checked": 0.631646,
+        "wall": 1.191441950009903,
+        "cpu": 1.609899,
+        "rssKiB": 1547068
+      },
+      {
+        "checked": 0.682131,
+        "wall": 1.2888259359897347,
+        "cpu": 1.746346,
+        "rssKiB": 1547416
+      },
+      {
+        "checked": 0.703201,
+        "wall": 1.3095284640003229,
+        "cpu": 1.758584,
+        "rssKiB": 1547200
+      },
+      {
+        "checked": 0.712958,
+        "wall": 1.3358966400119243,
+        "cpu": 1.81313,
+        "rssKiB": 1547000
+      },
+      {
+        "checked": 0.716434,
+        "wall": 1.2972189930005698,
+        "cpu": 1.7810489999999999,
+        "rssKiB": 1549892
+      },
+      {
+        "checked": 0.769608,
+        "wall": 1.3624818780081114,
+        "cpu": 1.901525,
+        "rssKiB": 1549712
+      },
+      {
+        "checked": 0.643947,
+        "wall": 1.217802112994832,
+        "cpu": 1.647909,
+        "rssKiB": 1547148
+      },
+      {
+        "checked": 0.610522,
+        "wall": 1.173499776996323,
+        "cpu": 1.583203,
+        "rssKiB": 1547436
+      }
+    ],
+    "four": [
+      {
+        "checked": 0.525341,
+        "wall": 1.1151566810003715,
+        "cpu": 1.98541,
+        "rssKiB": 1556136
+      },
+      {
+        "checked": 0.480609,
+        "wall": 1.0447355849901214,
+        "cpu": 1.83206,
+        "rssKiB": 1551956
+      },
+      {
+        "checked": 0.474806,
+        "wall": 1.0397536240052432,
+        "cpu": 1.811959,
+        "rssKiB": 1554416
+      },
+      {
+        "checked": 0.523141,
+        "wall": 1.1034127170132706,
+        "cpu": 1.948817,
+        "rssKiB": 1558852
+      },
+      {
+        "checked": 0.549718,
+        "wall": 1.1442948959884234,
+        "cpu": 2.103346,
+        "rssKiB": 1553936
+      },
+      {
+        "checked": 0.554465,
+        "wall": 1.153445706993807,
+        "cpu": 2.007171,
+        "rssKiB": 1562600
+      },
+      {
+        "checked": 0.55941,
+        "wall": 1.147100739995949,
+        "cpu": 2.035001,
+        "rssKiB": 1553940
+      },
+      {
+        "checked": 0.464762,
+        "wall": 1.0645839530043304,
+        "cpu": 1.8125390000000001,
+        "rssKiB": 1552240
+      },
+      {
+        "checked": 0.500409,
+        "wall": 1.0605477359931683,
+        "cpu": 1.863721,
+        "rssKiB": 1554116
+      }
+    ],
+    "local": [
+      {
+        "checked": 0.560042,
+        "wall": 1.1153185949951876,
+        "cpu": 1.396566,
+        "rssKiB": 1547112
+      },
+      {
+        "checked": 0.559985,
+        "wall": 1.1439319040073315,
+        "cpu": 1.482581,
+        "rssKiB": 1547020
+      },
+      {
+        "checked": 0.61832,
+        "wall": 1.1925048179982696,
+        "cpu": 1.5305419999999998,
+        "rssKiB": 1548652
+      },
+      {
+        "checked": 0.614766,
+        "wall": 1.207790283995564,
+        "cpu": 1.59255,
+        "rssKiB": 1548340
+      },
+      {
+        "checked": 0.635886,
+        "wall": 1.2359190819988726,
+        "cpu": 1.582039,
+        "rssKiB": 1547348
+      },
+      {
+        "checked": 0.6949,
+        "wall": 1.489923765999265,
+        "cpu": 1.8992299999999998,
+        "rssKiB": 1551880
+      },
+      {
+        "checked": 0.587351,
+        "wall": 1.1678804510011105,
+        "cpu": 1.501574,
+        "rssKiB": 1549284
+      },
+      {
+        "checked": 0.572629,
+        "wall": 1.1352075899922056,
+        "cpu": 1.432717,
+        "rssKiB": 1548952
+      },
+      {
+        "checked": 0.559372,
+        "wall": 1.1244603280065348,
+        "cpu": 1.397251,
+        "rssKiB": 1549016
+      }
+    ],
+    "declarations": [
+      {
+        "checked": 0.370082,
+        "wall": 0.9478720490005799,
+        "cpu": 1.9001759999999999,
+        "rssKiB": 1560300
+      },
+      {
+        "checked": 0.371786,
+        "wall": 0.9686261410097359,
+        "cpu": 2.061961,
+        "rssKiB": 1564268
+      },
+      {
+        "checked": 0.398161,
+        "wall": 0.9765837440063478,
+        "cpu": 1.9509960000000002,
+        "rssKiB": 1566920
+      },
+      {
+        "checked": 0.423101,
+        "wall": 0.9965626289922511,
+        "cpu": 1.9628569999999999,
+        "rssKiB": 1565260
+      },
+      {
+        "checked": 0.453737,
+        "wall": 1.0525504690012895,
+        "cpu": 2.1971089999999998,
+        "rssKiB": 1567212
+      },
+      {
+        "checked": 0.445867,
+        "wall": 1.062528762005968,
+        "cpu": 2.050754,
+        "rssKiB": 1567012
+      },
+      {
+        "checked": 0.384321,
+        "wall": 0.9700395480031148,
+        "cpu": 2.010669,
+        "rssKiB": 1564368
+      },
+      {
+        "checked": 0.426967,
+        "wall": 1.0102387730003102,
+        "cpu": 1.9726529999999998,
+        "rssKiB": 1569460
+      },
+      {
+        "checked": 0.408587,
+        "wall": 1.015295133998734,
+        "cpu": 2.136635,
+        "rssKiB": 1564956
+      }
+    ]
+  }
+}

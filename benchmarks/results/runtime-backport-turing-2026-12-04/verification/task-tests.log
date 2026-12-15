@@ -1,0 +1,165 @@
+make: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+make[1]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+make[2]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+make[3]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+make[3]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+[ 62%] Built target stage1-configure
+make[3]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+make[3]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+make[3]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+[ 75%] Performing build step for 'stage1'
+make[4]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[5]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[  4%] Built target leanmain
+[  4%] Built target leanmanifest
+[  4%] Built target lean-headers
+[  4%] Built target mimalloc_local-exec
+[  4%] Built target mimalloc_initial-exec
+[  4%] Built target copy-cadical
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[  4%] Built target copy-leantar
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[7]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/src'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[  4%] Built target leanshell
+[  4%] Built target initialize
+[  4%] Built target constructions
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[ 19%] Built target util
+[ 28%] Built target kernel
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[ 42%] Built target library
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[ 42%] Built target leaninitialize
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[ 42%] Built target leancpp_1
+[ 42%] Built target leancpp
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[ 71%] Built target leanrt
+[100%] Built target leanrt_initial-exec
+Build completed successfully (5116 jobs).
+make[7]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/src'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[100%] Built target make_stdlib
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[100%] Built target Init_shared
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[100%] Built target leanshared
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[100%] Built target leanir
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[100%] Built target lake_shared
+[100%] Built target leanc
+[100%] Built target leanexport
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[100%] Built target lean
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[6]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[100%] Built target leanchecker
+[100%] Built target lake
+make[5]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[4]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+[ 87%] No install step for 'stage1'
+[100%] Completed 'stage1'
+make[3]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+[100%] Built target stage1
+make[3]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+make[3]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+make[3]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+make[4]: Entering directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+Running tests...
+Test project /scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1
+    Start 1124: elab/async_cancellation.lean
+1/9 Test #1124: elab/async_cancellation.lean ...........   Passed    1.74 sec
+    Start 1125: elab/async_cancellation_reasons.lean
+    Start 1273: elab/cancel_token.lean
+    Start 2948: elab/promise.lean
+    Start 3395: elab/taskState.lean
+2/9 Test #3395: elab/taskState.lean ....................   Passed    0.75 sec
+    Start 3396: elab/task_iterators.lean
+3/9 Test #1273: elab/cancel_token.lean .................   Passed    0.76 sec
+    Start 3397: elab/task_test.lean
+4/9 Test #2948: elab/promise.lean ......................   Passed    0.76 sec
+    Start 3398: elab/task_test2.lean
+5/9 Test #3398: elab/task_test2.lean ...................   Passed    0.46 sec
+    Start 3399: elab/task_test_io.lean
+6/9 Test #1125: elab/async_cancellation_reasons.lean ...   Passed    1.33 sec
+7/9 Test #3399: elab/task_test_io.lean .................   Passed    0.29 sec
+8/9 Test #3397: elab/task_test.lean ....................   Passed    1.46 sec
+9/9 Test #3396: elab/task_iterators.lean ...............   Passed    5.00 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   7.62 sec
+make[4]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release/stage1'
+make[3]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+[100%] Built target test
+make[2]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+make[1]: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
+make: Leaving directory '/scratch/afrenk/sfp-cpu-2026-12-04/runtime-backport/run-2668797/lean4-4.35.0/build/release'
