@@ -1,5 +1,0 @@
-repository = "https://github.com/RemyDegenne/brownian-motion"
-revision = "8fd8dc52830cdd07cf9cc8eadd533e284425fa6f"
-license = "Apache-2.0"
-lean = "4.37.0-rc2"
-changes = "Library sources ported to the project's Lean/Mathlib 4.37.0-rc2 baseline; upstream toolchain was Lean 4.36.0-rc2."

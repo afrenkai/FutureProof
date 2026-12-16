@@ -1,0 +1,48 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros,tikz,pgfplotstable}
+\pgfplotsset{compat=1.18}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{18324A}
+\definecolor{fp}{HTML}{007568}
+\definecolor{base}{HTML}{B54617}
+\pgfplotstableread[col sep=comma]{summary.csv}\data
+\newcommand{\readpoint}[2]{\pgfplotstablegetelem{\rowindex}{#1}\of\data\edef#2{\pgfplotsretval}}
+\newcommand{\series}[3]{%
+  \foreach \slot in {0,...,4}{
+    \pgfmathtruncatemacro{\rowindex}{\startrow+\slot}
+    \readpoint{#1_ms}{\middle}
+    \readpoint{#1_q1}{\low}
+    \readpoint{#1_q3}{\high}
+    \draw[#2,line width=.65pt] (\slot,\low)--(\slot,\high)
+      (\slot-.08,\low)--(\slot+.08,\low) (\slot-.08,\high)--(\slot+.08,\high);
+    \coordinate (#1\slot) at (\slot,\middle);
+  }
+  \draw[#2,line width=1.2pt] (#10)--(#11)--(#12)--(#13)--(#14);
+  \foreach \slot in {0,...,4}{\node[fill=#2,draw=white,line width=.45pt,#3,inner sep=2.1pt] at (#1\slot) {};}
+}
+\newcommand{\panel}[3]{%
+  \begin{scope}[shift={(#1,0)}]
+  \def\startrow{#2}
+  \node[font=\bfseries] at (2,2240) {#3};
+  \foreach \tick in {0,500,...,2000}{
+    \draw[ink!16] (-.2,\tick)--(4.2,\tick);
+    \node[anchor=east,font=\footnotesize] at (-.22,\tick) {\tick};}
+  \foreach \budget [count=\slot from 0] in {2,4,8,16,32}{
+    \node at (\slot,-140) {\budget};}
+  \series{lean}{base}{rectangle}
+  \series{fp}{fp}{circle}
+  \node at (2,-370) {Lean threads};
+  \end{scope}}
+\begin{document}
+\begin{tikzpicture}[x=1.22cm,y=.00165cm,text=ink,font=\small]
+\panel{0}{0}{AMD EPYC 9654}
+\panel{5.8}{6}{Intel Xeon 6767P}
+\node[rotate=90] at (-1.16,1000) {Elapsed time (ms)};
+\node[fill=base,rectangle,inner sep=2.2pt] at (1.2,2640) {};
+\node[anchor=west] at (1.32,2640) {Lean local \texttt{have}};
+\node[fill=fp,circle,inner sep=2.2pt] at (4.25,2640) {};
+\node[anchor=west] at (4.37,2640) {FutureProof};
+\node[anchor=west,text=ink!80,font=\footnotesize] at (6.7,2640) {Median and IQR, six rounds};
+\end{tikzpicture}
+\end{document}

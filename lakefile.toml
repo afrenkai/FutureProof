@@ -1,11 +1,6 @@
 name = "futureproof"
 version = "0.5.0"
-testDriver = "Tests"
-defaultTargets = ["FutureProof", "Examples", "Tests", "DHT", "sde_ode"]
-
-[[lean_lib]]
-name = "sde_ode"
-srcDir = "examples"
+defaultTargets = ["FutureProof"]
 
 [[lean_lib]]
 name = "FutureProof"
@@ -13,47 +8,10 @@ srcDir = "src"
 precompileLibrary = true
 
 [[lean_lib]]
-name = "Examples"
-srcDir = "examples"
-
-[[lean_lib]]
-name = "Tests"
-srcDir = "tests"
-globs = ["Frontend.+", "Backend.+", "Repair.+", "Integration.+"]
-
-[[lean_lib]]
-name = "BenchmarkFixtures"
+name = "Benchmarks"
 srcDir = "benchmarks"
-
-[[lean_lib]]
-name = "DecisionTreeBenchmarks"
-srcDir = "benchmarks"
-leanOptions = {maxRecDepth = 100000}
-
-[[require]]
-name = "DHTFoundations"
-path = "vendor/mathfin"
-
-[[require]]
-name = "checkdecls"
-git = "https://github.com/PatrickMassot/checkdecls.git"
-rev = "3d425859e73fcfbef85b9638c2a91708ef4a22d4"
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.37.0-rc2"
-
-[[lean_lib]]
-name = "DHT"
-srcDir = "examples"
-
-[[lean_exe]]
-name = "futureproofCollectionPerformance"
-srcDir = "benchmarks"
-root = "BenchmarkFixtures.CollectionPerformance"
-
-[[lean_exe]]
-name = "futureproofWalk"
-srcDir = "benchmarks"
-root = "BenchmarkFixtures.Walk"

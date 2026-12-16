@@ -1,0 +1,8 @@
+Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+Architecture:                            x86_64
+CPU(s):                                  12
+Model name:                              AMD Ryzen 5 PRO 4650U with Radeon Graphics
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+CPU(s) scaling MHz:                      69%
