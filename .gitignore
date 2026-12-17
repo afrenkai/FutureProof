@@ -9,16 +9,8 @@ wheels/
 # Virtual environments
 .venv
 
-# Lean and documentation outputs
-/paper/fp.aux
-/paper/fp.bbl
-/paper/fp.blg
-/paper/fp.fdb_latexmk
-/paper/fp.fls
-/paper/fp.log
-/paper/fp.out
-/paper/fp.synctex.gz
-/paper/fp.toc
+# Local paper and Lean build files
+/paper/
 .lake/
 .toolchains/
 

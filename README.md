@@ -40,7 +40,7 @@ theorem arithmeticPair -> (37 * 13 = 481) ∧ (17 * 19 = 323) {
 check arithmeticPair
 ```
 
-For a block dominated by such decisions, also time it with `set_option futureproof.parallel false in` immediately before the theorem. Worker results that introduce declarations require extra work during the merge. See the [matched comparison with ordinary Lean](paper/turing/decision/README.md).
+For a block dominated by such decisions, also time it with `set_option futureproof.parallel false in` immediately before the theorem. Worker results that introduce declarations require extra work during the merge.
 
 ## Repair a proof
 
@@ -70,9 +70,3 @@ The checks use Lean and Lake. Run from the project root:
 Set `futureproof.parallel` to `false` for source-order alternatives and serial proof jobs. `futureproof.maxWorkers` bounds workers per block, `futureproof.searchHeartbeats` bounds solver leaves and `futureproof.timing` reports preparation, proof jobs and term assembly. The separate queue timer is included in the proof jobs interval.
 
 Parallel `fill` blocks use cost-based radix ordering automatically. The scheduler looks at tactic syntax and starts search tactics first, then arithmetic and decisions, simplification, and other terms. Equal priorities keep their source order. No annotations are needed. The experimental `futureproof.asyncLemmas` option uses Lean theorem branches for typed propositions.
-
-## Paper and measurements
-
-[Paper PDF](paper/fp.pdf) · [Preprint source](paper/fp.tex) · [Thread scaling](paper/turing/paired/README.md) · [Size, crossover and profiling](paper/turing/crossover/README.md) · [APRIL corrections](paper/april/README.md)
-
-Run `cd paper && latexmk -pdf fp.tex` to build the preprint from the included figures. The [reproduction archive](paper/FutureProof-preprint.tar.gz) contains the benchmark harness, scripts and data. Extract it into an empty directory and run the measurement instructions from there.
