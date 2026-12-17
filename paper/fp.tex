@@ -19,45 +19,38 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-A lemma can be useful before its proof is finished. A later step may need only the statement, even when its argument explicitly cites the lemma. FutureProof lets a Lean author state local claims in reading order and supply their proofs separately. The elaborator checks these proofs concurrently in the contexts where the claims occur, then assembles one term for Lean's kernel. We mechanize the discharge of the temporary assumptions in a model of propositional blocks. We also compare two presentations of a synthetic proof with 64 independent lemmas, using the same tactics in FutureProof and in ordinary Lean \texttt{have} steps. At eight threads, median elapsed time fell from 1,511 to 494\,ms on AMD EPYC ($3.06\times$) and from 1,741 to 860\,ms on Intel Xeon ($2.03\times$). The gains were smaller on 25 supplied APRIL corrections. At four threads the median speedup across problems was $1.05\times$, and ordinary Lean was faster on eight.
+When formalizing a statement, a lemma can be useful far before the actual proof is completed. Certain logical steps may only need statements or portions of the lemma, even if the argument itself cites the entire lemma. My method, FutureProof lets the author of a Lean-backed proof state locally-bounded claims in a more natural order and supply their proofs separately. Under the hood, Lean's elaborator checks these proofs concurrently in the contexts where the claims occur, then assembles one term for Lean's kernel. I automate the construction of temporary assumptions in a model of propositional "blocks". I also compare two presentations of a synthetic proof with 64 independent lemmas, using the same tactics in FutureProof and in ordinary Lean \texttt{have} steps. At eight threads, the median elapsed time fell from 1,511 to 494\,ms on an AMD EPYC ($\sim 3.06\times$) and from 1,741 to 860\,ms on an Intel Xeon ($\sim 2.03\times$). On 25 small examples from the APRIL proof-repair dataset, the gains were smaller but show promise of scaling with longer and harder repair problems. The implementation of the DSL and benchmarks are located at \href{https://github.com/afrenkai/}{this repository}
 \end{abstract}
 
-\section{When can a proof proceed?}
+\section{Introduction}
+In what seems to be a fleetingly far era of manual proofing, there are many cases where one may want to 
+make a bounded claim on one portion of a proof, and then revisit the claim later down the line. While natural for a human, this is not how proof assistants like Lean function. Take, for example a proof which uses a bound twice. The first time, naturally, the bound would be used to justify an approximation and the second to control the error. When establishing the bound, it makes sense to state the bound right before the approximation. The proof itself, however, might be a long and arduous computation which (in the vein of many mathematical texts) might be "left as an exercise to the reader" as it interrupts the flow of the argument. It is assumed in good faith that the reader can suspend computation for the sake of argument. I ask, how far can this extend to proof assistants?
 
-Suppose a proof uses a bound twice, first to justify an approximation and later to control the error. A natural place to state the bound is just before the approximation. Its proof, however, might be a long calculation that interrupts the argument. A reader can take the bound on trust for a few lines and return to the calculation later. How far can a proof assistant do the same?
-
-Consider a local claim $h:P$ with proposed proof $u$. A later step applies $f:P\to Q$ to $h$. To elaborate $f\,h$, Lean needs to know that $h$ has type $P$. It can check that application while another task works on $u$ (Figure~\ref{fig:jobs}). Both tasks must succeed before the theorem is accepted.
+Consider a local hypothesis $h:P$ with proposed proof $u$. A later step applies $f:P\to Q$ to $h$. To elaborate $f\,h$, Lean needs to know that $h$ has the type $P$. It can, of course check that application while another task works on $u$ (Figure~\ref{fig:jobs}). Unfortunately, both have to successfully complete before the theorem is marked as complete. 
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{design/local-proofs.pdf}
-\caption{A citation need not force a wait. The upper task must prove $P$ without assuming $h$. The lower task may use $h:P$. Binding $h$ to $u$ in the second proof yields the conclusion shown at right.}
+\caption{Citations should not have to wait, but the upper task must prove $P$ without assuming $h$. The lower task may use $h:P$. Binding $h$ to $u$ in the second proof yields the conclusion shown at right.}
 \label{fig:jobs}
 \end{figure}
 
-Data can force a wait. If a proof defines $n$ and then constructs a vector of length $n$, Lean may need to unfold the definition to check the vector's length. The elaborator handles data in order and defers only explicitly typed propositions.
 
-FutureProof embeds this distinction in Lean~4 \citep{lean}. An author can keep claims in one proof, name them where they become useful, and supply the evidence at the end. The statement of each claim doubles as the interface to a task. The price is an explicit type even where Lean could infer one, and a second occurrence of each name when filling a draft.
+Incomplete data can force Lean to wait. For example, if a proof defines a $n \in \mathbb{N}$ and then constructs a vector of length $n$, Lean may need to unfold the definition to check the vector's length. The elaborator handles data in order and defers only explicitly typed propositions, which adds significant overhead to many operations. I propose a domain specific language written in Lean, in Lean~4 \citep{lean}, FutureProof, which takes this into account. With FutureProof, an author can keep their hypotheses in one proof, name them where they become useful, and supply the evidence at the end. The statement of each hypothesis doubles as the interface to a task. FutureProof's strongly-typed interfaces forces Lean to always defer to explicit types, and other optimizations offer significant speedups on keeping large amounts of lemmas in a single theorem. I compare ordinary Lean \texttt{have} steps with the same steps in FutureProof, then ask how much work can overlap in corrections drawn from the APRIL dataset of proof repairs.
 
-We give a mechanized account of how the assumptions can be discharged when jobs finish out of order. We then measure the cost of keeping 64 lemmas inside a single theorem. We compare ordinary Lean \texttt{have} steps with the same steps in FutureProof, then ask how much work can overlap in corrections drawn from APRIL.
-
-\section{Proof structure and parallel work}
+\section{Background}
 
 \paragraph{Local proof futures.}
-The closest precedent is Isabelle/Isar. \citet{wenzel} describes how proof futures let a prover continue reasoning from a statement while its justification is pending. This fits Isar's treatment of the proof as a document for a reader \citep{isar}. FutureProof brings that choice of granularity to a Lean repair language. The author identifies the local statements, and the elaborator captures the context in which each must be proved.
+The closest precedent to my work is Isabelle/Isar. \citet{wenzel} describes how proof futures allow a provers to continue reasoning from a statement while the justification for its logic is ongoing.  pending. Isar's treatment of the proof as a document for a reader \citep{isar} is in line with this, but these both predate Lean. FutureProof brings that choice of granularity to a Lean repair language. Isar identifies the local statements, and Lean's elaborator captures the context in which each must be proved.
 
-\paragraph{Where to divide the work.}
-Mizar uses information from one pass to divide the work of later passes \citep{urban}. Coq can postpone opaque proofs while processing a document \citep{barras} and can run tactics on several focused goals subject to restrictions on unresolved variables \citep{coqpar}. Lean can elaborate separate theorem bodies concurrently \citep{leanasync}. Moving a local argument to a top-level theorem also changes the hypotheses available to automation. We keep the local structure in both arms of our comparison.
-
+\paragraph{How to divide work}
+Mizar uses information from one pass to divide the work of later passes \citep{urban}. The Coq prover can postpone opaque proofs while processing a document \citep{barras} and can run tactics on several focused goals subject to restrictions on unresolved variables \citep{coqpar}. Lean can elaborate separate theorem bodies concurrently \citep{leanasync}. Moving a local argument to a top-level theorem also changes the hypotheses available to automated formalization. We keep the local structure for both of our comparisons
 \paragraph{Which results are needed?}
-Lean offers parallel operations for elaborators and a combinator for racing tactics \citep{api,leanpar}. Reusing a live proof state can also reduce the cost of exploring alternatives \citep{snapshot}. A race can stop at the first success. FutureProof requires every promised proof, even if a later simplification makes one redundant.
-
-\paragraph{Reading order.}
-In experiments with alternative orderings of proof steps, \citet{readability} found that preferences varied with experience. We therefore treat the freedom to group statements as a design choice. Timing the checker tells us little about which presentation readers will prefer.
+Lean offers parallel operations for elaborators and a combinator for racing tactics \citep{api,leanpar}. Reusing live proof states can also reduce the cost of exploring alternatives \citep{snapshot}. A race can stop at the first success. A key difference is that FutureProof requires every potential proof, even if a later simplification makes one redundant. This is because FutureProof is designed with exploration in mind, since a valid but unreadable solution is against the design motivation of the language. 
 
 \section{From local facts to one proof term}
 
-\begin{algorithm}[t]
+\begin{algorithm}[ht]
 \caption{Elaborating a block in context $\Gamma$}
 \label{alg:block}
 \small
@@ -79,115 +72,61 @@ In experiments with alternative orderings of proof steps, \citet{readability} fo
 \end{algorithmic}
 \end{algorithm}
 
-Algorithm~\ref{alg:block} rules out a circular justification. When we encounter a claim $h:P$, we save its proof obligation in the context \emph{before} adding $h$. Otherwise the worker could prove $P$ by citing the very hypothesis it was meant to justify. The next worker may freely use $h$, as in Figure~\ref{fig:jobs}.
+Algorithm~\ref{alg:block} rules out a circular justification. When we encounter a claim $h:P$, we save its proof obligation in the context \emph{before} adding $h$. Otherwise the worker could prove $P$ by citing the very hypothesis it was meant to justify, which would obviously be counterintuitive. The next worker may freely use $h$, as in Figure~\ref{fig:jobs}.
 
-For data and bindings without an explicit type, the elaborator checks the right-hand side immediately and introduces a local definition. Later types can therefore reduce through that definition. At the end of the traversal, the elaborator checks the return expression under all the local bindings. Only then does it dispatch the deferred jobs. An ill-typed use of a fact in the return expression can thus fail before any worker spends time proving the fact.
+For data and bindings without an explicit type, the elaborator checks the right-hand side immediately and introduces a local definition. Later types can therefore reduce through that definition. At the end of that traversal, the elaborator checks the return expression under all the local bindings. Only then does it dispatch the deferred jobs. A badly-typed use of a fact in the return expression can thus fail before any worker spends time proving the fact. This does add slight overhead at the gain of consistent programmatic correctness.
 
 \paragraph{Running and joining jobs.}
-A bounded pool of Lean tasks runs in one process. Each completion frees a slot for another job. The parent merges worker diagnostics and replays new constants when a worker has extended the environment. It records each result by its original position. In particular, a worker inherits earlier hypotheses even when their proofs are pending. Tactics that search the local context can still incur costs as the context grows.
-
-Assembly starts with the return expression and walks the bindings backwards, wrapping the body in a local definition at each step. For the example in Figure~\ref{fig:jobs}, the inner binding uses $h$ and the outer binding supplies it. If $u$ fails to elaborate, the success of $f\,h$ is immaterial. Assembly requires evidence for every binding, including any fact the return expression never uses. The resulting declaration goes through Lean's unmodified kernel.
+When tasks in Lean run in one process. Whenever one finishes, it clears up room for another job. Parent jobs merge worker diagnostics and replay new constants when workers extend the environment. Parents retain the original position in the theorem 
+in order to record results, so that workers can inherit hypotheses even when their proofs are still in the process of verification. It is important to not that tactics which search the local context can still incur costs as the context grows, but this is far less costly than naively searching in Lean. 
+Building a proof starts with the DSL's \texttt{return} expression and walks the DSL's bindings backwards, wrapping the body in a local definition at each step. For the example in Figure~\ref{fig:jobs}, the inner binding uses $h$ and the outer binding supplies $h$. If $u$ fails to elaborate, the success of $f\,h$ is obviously has no bearing and can be cleanly discarded. In order to build the proof, every binding needs evidence  including any fact the return expression never uses. 
+The resulting declaration goes through Lean's unmodified kernel.
 
 \subsection{Why the assumptions can be discharged}
-
-We mechanized the following argument for a block of propositions. Represent the initial context by a type $\Gamma_0$ of assignments to its variables. At position $i$, a claim $P_i$ is a predicate on $\Gamma_i$. Extending the context gives the subtype
+We automate the following argument for a block of propositions. Represent the initial context by a type $\Gamma_0$ of assignments to its variables. At position $i$, a claim $P_i$ is a predicate on $\Gamma_i$. Extending the context gives the subtype
 \[
   \Gamma_{i+1}=\{\gamma:\Gamma_i\mid P_i(\gamma)\}.
 \]
 An element consists of an assignment and evidence for the new claim. Write $\pi_i$ for the projection back to the initial assignment from $\Gamma_i$.
 
-\paragraph{Assembly theorem.}
-Let $G$ be the goal on $\Gamma_0$. Suppose the conclusion establishes $G(\pi_n(\delta))$ for every $\delta:\Gamma_n$, and job $i$ establishes $P_i(\gamma)$ for every $\gamma:\Gamma_i$. Then $G(\gamma_0)$ holds for every $\gamma_0:\Gamma_0$.
+\paragraph{Theorem for building proofs}
+Let $G$ be the goal on $\Gamma_0$. Suppose the conclusion establishes $G(\pi_n(\delta))$ for every $\delta:\Gamma_n$, and a job $i$ establishes $P_i(\gamma)$ for every $\gamma:\Gamma_i$. Then $G(\gamma_0)$ holds for every $\gamma_0:\Gamma_0$.
 
-\emph{Proof.} Start with $\gamma_0$. Applying job zero gives a witness for $P_0(\gamma_0)$, hence an assignment $\gamma_1$ extending $\gamma_0$. Repeat with the remaining jobs. Each extension preserves the initial assignment, so applying the conclusion to $\gamma_n$ proves the goal. The induction also covers an empty block. \hfill$\square$
+\emph{Proof.} Start with $\gamma_0$. Applying job zero gives a witness for $P_0(\gamma_0)$, which means that $\gamma_1$ extends $\gamma_0$. If you do this for all jobs, each extension preserves the initial assignment, so applying the conclusion to $\gamma_n$ proves the goal. This induction also covers an empty block (which would just go from 0 to 0). \hfill$\square$
 
-The construction applies the jobs in order. A worker can nevertheless check each job independently against its own universally quantified statement.
+Construction applies jobs in order. A worker can -- nevertheless -- check each job independently against its own statement. I define completion as a list containing each position exactly once, with evidence for the job at that position. Lean proves that permuting the list preserves this condition and that a list missing a position cannot trivially satisfy completion. Obviously, this definition assumes some form of evidence. It does not verify the parser, merging, cancellation, nor does it guarantee that tactics succeed under every schedule.
 
-We model completion as a list containing each position exactly once, with evidence for the job at that position. Lean proves that permuting the list preserves this condition and that a list missing a position cannot satisfy it. The model assumes the evidence judgments. It does not verify the parser, worker state merging or cancellation, nor does it guarantee that tactics succeed under every schedule.
+\subsection{Experimental design}
 
-\section{Repairing a radix pass}\label{sec:repair}
+Why keep all the claims in one theorem? Moving them into separate declarations would change the hypotheses that a tactic can search. In one version I wrote each proof immediately after its \texttt{have}. In the other I moved the proofs to the end of a FutureProof block, leaving the statements in place (Appendix~\ref{app:syntax}). Each tactic saw the same hypotheses.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{design/stable-partition.pdf}
-\caption{One radix pass on the least significant bit. The even numbers stay in the order $4,2$ and the odd numbers in the order $5,3$. Reading the two subsequences from the output recovers the same two rows.}
-\label{fig:radix}
-\end{figure}
+I enabled asynchronous elaboration in Lean 4.37.0-rc2 and matched the worker limit to the thread count. I alternated which version ran first, timing each declaration through kernel acceptance. This excludes imports, warm-up and the axiom audit. Speedup is the ratio of the Lean and FutureProof medians.
 
-Consider a stable partition of a list $x$ by a Boolean test. A pass $B$ concatenates the two subsequences $L$ and $H$ on which the test returns false and true (Figure~\ref{fig:radix}). To see why a second pass changes nothing, a reader needs just two facts,
-\[
- L(B(x))=L(x),\qquad H(B(x))=H(x).
-\]
-Substitute them into $L(B(x))\mathbin{+\!+}H(B(x))$ and the result is $B(x)$. Preserving just the bucket sizes would leave a gap. A procedure that reversed each bucket would preserve both sizes and fail the claim.
+\paragraph{A proof with room for parallelism.}
+I joined 64 independent claims in a balanced conjunction. Every four claims follow the same pattern, with different constants. Simplification undoes two reversals of a list, \texttt{grind} proves a congruence, and \texttt{omega} proves two inequalities.
 
-An author can write those two equalities and the final argument before supplying either justification. Draft inspection reports both obligations in their local contexts without publishing the theorem. The replacements in Appendix~\ref{app:syntax} cite two earlier results. FutureProof checks the amended declaration afresh. This differs from the task of predicting a correction from diagnostics \citep{april}. Our measurements begin with the evidence already supplied.
+I ran six pairs at each thread count from one to 32 in powers of two on two shared Turing nodes, an EPYC 9654 and a Xeon 6767P. Each pair used a fresh process after a warm-up of four claims per version. In separate allocations at eight threads, I varied the number of claims on EPYC and repeated the largest proof on Xeon, with four pairs per setting.
 
-We audited the ten theorems in the radix development, including permutation, idempotence and pairwise ordering. Their transitive dependencies contain no axioms beyond propositional extensionality, quotient soundness and classical choice.
+\paragraph{Proofs written for Lean.}
+For a less regular workload I drew on APRIL, a collection of broken proofs and proposed corrections \citep{april}. Before timing, I chose 30 problems from the LME training and validation splits whose corrections opened with at least two consecutive named, typed claims. Four corrections failed on this version of Lean. In a fifth case the original proof already passed.
 
-\subsection{Which job starts next?}
-The scheduler faces a second stable partition problem. It has the text of each replacement, but no proof term to inspect and no timing history. A parallel repair assigns each job the highest priority found in its syntax. Search tactics such as \texttt{grind} come first, followed by arithmetic and decision procedures, then simplification, then all remaining terms. The intent is to start potentially long searches while other work is still available. A short search can finish sooner than a complicated simplification, so the ranking is only a heuristic.
+For each of the 25 corrections I turned the opening claims into jobs (two to eleven per proof) and left the remaining tactics in the return expression. I timed checking the supplied solutions on a Ryzen 5 PRO 4650U laptop with four threads. Each of four rounds used a fresh process, a warm-up for both versions and a different starting problem.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=.95\linewidth]{design/repair-order.pdf}
-\caption{The first four jobs of the benchmark, shown in isolation. The two arithmetic jobs retain their relative order. Numbers identify source positions, which also determine where the results belong.}
-\label{fig:order}
-\end{figure}
-
-Four priorities fit in a single radix digit. A stable pass groups the jobs by priority and keeps ties in source order (Figure~\ref{fig:order}). An already ordered queue skips this pass. Priorities have no bearing on which local assumptions a worker may use.
-
-\paragraph{Two uses of prefix sums.}
-A block may interleave pending proofs with definitions that the elaborator has already processed. An exclusive prefix sum of the pending bits counts the jobs preceding each position. For example, the three jobs in $(1,0,1,1)$ go to slots $0,1,2$. A second scan, over counts grouped by priority and chunk, gives the starting offsets for scattering the jobs into the sorted queue.
-
-We use the two passes of \citet{scan}. The upward pass combines subtree totals. In the downward pass a node with incoming offset $a$ and left total $T$ sends $a$ to the left and $a+T$ to the right. An induction for arbitrary $a$ gives the sequential prefix sums when the root starts at zero. We show in Lean that changing the scan worker count preserves the packed indices and the radix order for a fixed histogram partition. Our result concerns functional equality. The verification of \citet{safari} also addresses memory safety.
-
-\section{Elapsed time for one local proof}
+\section{Results}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.91\textwidth]{turing/paired/paired.pdf}
-\caption{Elapsed time for the same 64 local lemmas in ordinary Lean and FutureProof. Points show medians and bars span the middle four of six observations. Each pair shares one Lean process. At eight threads both machines reach their lowest FutureProof median. The one-thread reference appears in Table~\ref{tab:paired}.}
+\includegraphics[width=.84\textwidth]{turing/paired/paired.pdf}
+\caption{Time to check 64 local claims in one theorem. Points mark medians and bars span the middle four of six runs.}
 \label{fig:paired}
 \end{figure*}
 
-\paragraph{A matched pair of proofs.}
-We ask what happens when the author keeps all intermediate claims inside one theorem. In ordinary Lean, the author writes 64 typed \texttt{have} steps. In FutureProof, the author states the same claims in the same order and supplies the same tactic scripts as replacements. Both proofs finish by pairing the 64 results into a balanced conjunction. A separate theorem for each step would give Lean another way to schedule the work, but it would also remove earlier local hypotheses from the tactics' search space.
+\subsection{Thread count and proof size}
 
-\paragraph{Workload.}
-The proof repeats a group of four lemmas sixteen times with different constants. One simplifies a double reversal of a list. A second proves that applying a function preserves an equality. Two more establish linear inequalities over natural numbers. For example, given $a+b\leq k$ and $b\leq c$, one job proves $a+2b\leq c+k$. The tactics are simplification, congruence reasoning with \texttt{grind}, and two calls to \texttt{omega}. Every lemma can be proved without using a previous lemma. This choice exposes parallel work and leaves open how much of it occurs in library proofs.
-
-\paragraph{Measurement.}
-We ran Lean 4.37.0-rc2 on two shared x86-64 nodes of the Turing cluster. Each job reserved 32 CPUs. We varied Lean's thread budget from one to 32 in powers of two and set the FutureProof worker cap to the same number. At one thread the repair runs serially. Lean's ordinary asynchronous elaboration was enabled. FutureProof manages its own tasks inside the repair command.
-
-\paragraph{Paired rounds.}
-We rotated the budgets across six rounds per machine. Each pair ran in a fresh process after both methods warmed up on four lemmas. We alternated which measured proof went first. A monotonic timer started before each declaration and stopped once the theorem appeared in the checked kernel environment. Imports, warm-ups and the subsequent axiom audit fell outside the interval. All 144 declarations passed the audit.
+On EPYC the 64 ordinary \texttt{have} steps took about a second and a half whether Lean had one thread or 32 (Figure~\ref{fig:paired}). FutureProof went from 1.56\,s at one thread to 494\,ms at eight, a speedup over Lean of $3.06$. FutureProof was also fastest at eight threads on Xeon ($2.03\times$). FutureProof finished first in all 60 pairs with at least two threads.
 
 \begin{table}[t]
-\caption{Speedup over local \texttt{have} steps. Each entry divides the Lean median by the FutureProof median at the same thread budget. The first column is the serial reference.}
-\label{tab:paired}
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrr@{}}
-\toprule
-Threads & 1 & 2 & 4 & 8 & 16 & 32\\
-\midrule
-EPYC 9654 & 1.01 & 1.46 & 2.03 & 3.06 & 3.03 & 2.69\\
-Xeon 6767P & 1.08 & 1.14 & 1.70 & 2.03 & 1.80 & 1.73\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Results.}
-FutureProof finished first in all 60 pairs with two or more threads (Figure~\ref{fig:paired}). The largest change came between two and eight threads. On EPYC, the FutureProof median fell from 1,008 to 494\,ms while Lean went from 1,468 to 1,511\,ms. On Xeon, FutureProof fell from 1,484 to 860\,ms while Lean went from 1,691 to 1,741\,ms. At one thread the two presentations were much closer (Table~\ref{tab:paired}).
-
-On EPYC the eight- and sixteen-thread medians were within 4\,ms of each other. On Xeon the median rose to 986\,ms at sixteen threads. Placement and load confound comparisons across machines.
-
-\subsection{How much work justifies a task?}
-
-We ran four paired rounds per size on a separate eight-CPU EPYC allocation, keeping eight threads throughout. Doubling the number of lemmas from 128 to 256 more than tripled elapsed time for both methods (Table~\ref{tab:size}). A linear pass over a queue does not imply linear checking time. Each new tactic inherits a longer context, and the final conjunction grows with the proof.
-
-\begin{table}[t]
-\caption{Median milliseconds over four pairs at eight threads. We repeated the largest mixed proof on Xeon.}
+\caption{Median declaration times in milliseconds at eight threads. This size sweep used separate allocations from Figure~\ref{fig:paired} and four pairs per row.}
 \label{tab:size}
 \centering\small
 \begin{tabular}{@{}lrrrr@{}}
@@ -206,15 +145,14 @@ Xeon & 256 & 25,944 & 6,252 & $4.15\times$\\
 \end{tabular}
 \end{table}
 
-We then kept all 64 positions but replaced a suffix with numeral equalities proved by reflexivity. With no tactics left, the ratio was still $1.13\times$. Restoring the first eight scripts raised it to $1.32\times$, and restoring 32 raised it to $2.12\times$. Even the reflexivity comparison includes differences in how Lean elaborates the two presentations.
+At eight threads the advantage grew from $1.26\times$ for eight claims on EPYC to over $4\times$ for 256 on both machines (Table~\ref{tab:size}). Even so, doubling the block from 128 to 256 claims more than tripled the time for both versions on EPYC.
 
-A further allocation tested smaller blocks. Lean won every pair with one or two reflexivity proofs. At four and eight, each method won twice at each size. At sixteen, FutureProof won all four pairs (23 versus 25\,ms). A block of just four mixed tactics already favored FutureProof in all four rounds. The cost of the proofs matters even at the same block size.
+\subsection{Profiling}
 
-\paragraph{Where the time goes.}
-We profiled four more pairs per workload on the first eight-CPU allocation (Table~\ref{tab:phases}). For the mixed proof, running and joining jobs took nearly five times as long as preparing them. For reflexivity, preparation took four times as long as the jobs. Queue construction and term assembly were small in both cases. These clocks cannot tell us how much time the priority order saves.
+How much of the gain survives if the proofs are easy? I progressively replaced the 64 claims on EPYC with equalities such as $37=37$. With half the original tactics left, the speedup fell from $2.84\times$ to $2.12\times$. With reflexivity alone it was $1.13\times$. For just one or two such equalities, Lean was faster in every round.
 
 \begin{table}[h]
-\caption{Median milliseconds in profiled FutureProof runs with 64 claims. Each row has its own median. Other time includes command processing and profiler overhead.}
+\caption{FutureProof at 64 claims. Medians in ms include profiling. Other time includes command processing.}
 \label{tab:phases}
 \centering\small
 \begin{tabular}{@{}lrr@{}}
@@ -233,34 +171,31 @@ Whole declaration & 102.82 & 658.11\\
 \end{tabular}
 \end{table}
 
-\section{Checking repairs from APRIL}
+I profiled four additional pairs at each extreme (Table~\ref{tab:phases}). For 64 trivial equalities, preparing the contexts and conclusion took 37\,ms. The jobs themselves took just 9\,ms, down from 425\,ms with the original tactics. Both queues took under 3\,ms to build.
+
+\subsection{APRIL}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=.98\linewidth]{april/repairs.pdf}
-\caption{Each point represents one corrected APRIL proof, ordered by the ratio of its Lean and FutureProof medians over four rounds. Eight points fall below parity.}
+\includegraphics[width=.91\linewidth]{april/repairs.pdf}
+\caption{Speedup for each of the 25 APRIL corrections, ordered by the ratio of the two four-run medians. Eight corrections took longer in FutureProof.}
 \label{fig:april}
 \end{figure}
 
-The generated conjunction gives the checker an unusually easy division of labor. In a written proof, several short steps may lead to one long calculation. If that calculation is the conclusion, FutureProof must elaborate it before launching any jobs.
+For 17 of the 25 corrections, FutureProof had the lower median time. The middle point in Figure~\ref{fig:april} sits just above parity at $1.05\times$. Yet over four rounds the total fell from 60.11 to 52.09\,s, a 13.3\% reduction ($1.15\times$). Four proofs accounted for 6.71 of the 8.02 seconds saved.
 
-We chose 30 distinct problems from the training and validation splits of APRIL's LME collection \citep{april} before timing them. We sought corrections that began with at least two consecutive named, typed local claims. On our Lean version, three supplied corrections continued after a goal had closed and one arithmetic tactic failed. In a fifth case the supposedly broken proof already checked. All 25 remaining corrections passed in both presentations.
+\section{Discussion}
 
-We kept the original tactic bodies, moved the leading claims into a block and left the rest of the proof as its return expression. Each correction supplied between two and eleven jobs. We timed the supplied solution, excluding diagnosis and the search for a fix. On a Ryzen 5 PRO 4650U laptop with four Lean threads, each of four fresh processes ran the full set after a warm-up. We rotated the problems and alternated which presentation came first.
+The largest relative gain came from evaluating a quartic at $x=(\sqrt{29}-3)/2$. The author first derives $x^2=5-3x$. From here the arithmetic branches. To reduce $x^3$, multiply the identity by $x$ and substitute again. To reduce $x^4$, square the identity and make the same substitution. Both calculations can cite the identity while a third job proves it. The whole proof took 466\,ms in FutureProof and 840\,ms in Lean.
 
-FutureProof had the lower median for 17 of 25 problems and won 62 of 100 pairs. The median across problem ratios was $1.05\times$ (Figure~\ref{fig:april}). Two examples illustrate the spread.
+The largest slowdown involved a comment. The goal was to show that $p^2\equiv1\pmod 6$ for primes $p>3$. After three claims the author commented on the possible residues of $p$. My translator stopped there, leaving four more claims in the return expression. Lean had to check all four before any worker could start. Time rose from 148 to 255\,ms. I did not time a version with all seven claims in the block.
 
-For $x=(\sqrt{29}-3)/2$, one proof reduces a quartic by first deriving $x^2=5-3x$. Its calculations of $x^3$ and $x^4$ both cite this identity. Each can proceed once the identity is stated. Across eleven claims, time fell from 840 to 466\,ms. In the other direction, a proof that $p^2\equiv 1\pmod 6$ for primes $p>3$ rose from 148 to 255\,ms. Only the first three claims became jobs. A comment ended the extracted block, leaving the remaining congruences in the sequential conclusion. The boundary here reflects a choice in translation.
+In the generated proofs I had left almost nothing to do at the end. Even among APRIL proofs chosen for their explicit claims, the conclusion can carry much of the argument. The sample cannot tell us how often this happens in a library.
 
-\paragraph{The cost of naming claims.}
-The 25 proofs already supplied types for all 87 extracted claims. Filling the blocks repeated each name once. By a simple lexical count, the generated repair bodies used 4,384 tokens against 3,637 in Lean (20.5\% more). This comparison depends on the translation and excludes whitespace. For the short chain in Appendix~\ref{app:syntax}, one could simply write $g(f(p))$. For the partition proof, grouping the invariants lets a reader see which properties matter before working through their proofs. The counts measure the extra text this choice entails.
+Grouping the claims also costs space. Repeating 87 names and adding the surrounding syntax brought the proof bodies from 3,637 to 4,384 tokens by a simple count excluding whitespace (20.5\% more). For the chain in Appendix~\ref{app:syntax}, I would simply write $g(f(p))$. In the quartic proof I would want to see what follows from $x^2=5-3x$ before working through either calculation. That is precisely where Lean, too, can proceed on the strength of the statement alone.
 
-\paragraph{Scope.}
-Selecting proofs with explicit claims favors this translation. We cannot estimate how often a library proof offers such a block, or how much work an author would spend supplying missing types. The laptop and cluster experiments also differ in hardware, imports and thread budget. Their ratios describe each workload in its own setting.
-
-\section{Conclusion}
-
-A local claim can give another proof enough information to proceed while its own justification is pending. The largest gains came from a long series of substantial jobs. The smaller gains and occasional losses on APRIL put a practical limit on that result. Even among proofs chosen for their explicit intermediate steps, much of the work can remain in the conclusion.
+\section*{AI Usage Statement}
+I used OpenAI tools to assist with implementation, benchmarking, figure preparation and drafting. I take responsibility for the analysis and the text.
 
 \clearpage
 \begingroup\small\raggedright
@@ -269,68 +204,27 @@ A local claim can give another proof enough information to proceed while its own
 \endgroup
 \newpage
 \appendix
-\section{The same local argument in two languages}\label{app:syntax}
+\section{Proof syntax}\label{app:syntax}
 
-Both proofs use the same hypotheses. Ordinary Lean pairs each statement with its proof. The repair form of FutureProof groups the statements before the evidence.
+Goal $R$ with $p:P$, $f:P\to Q$ and $g:Q\to R$.
 
-\begin{small}
-\begin{verbatim}
-variable (P Q R : Prop) (p : P)
-  (f : P -> Q) (g : Q -> R)
-include p f g
-\end{verbatim}
-\end{small}
+\medskip
 \noindent
-\begin{minipage}[t]{.47\linewidth}
+\begin{minipage}[t]{.49\linewidth}
 \textbf{Lean}\par\footnotesize
 \begin{verbatim}
-theorem first : R :=
- by
+by
   have h : Q := f p
   have k : R := g h
   exact k
 \end{verbatim}
 \end{minipage}\hfill
-\begin{minipage}[t]{.52\linewidth}
+\begin{minipage}[t]{.49\linewidth}
 \textbf{FutureProof}\par\footnotesize
 \begin{verbatim}
-fill theorem second
-    -> R {
-  h : Q;
-  k : R;
-  return k;
-} with {
-  h = f p;
-  k = g h;
-}
+{ h : Q; k : R;
+  return k; } with {
+  h = f p; k = g h; }
 \end{verbatim}
 \end{minipage}
-
-The proof of $k$ can use $h$ as soon as its type is known. Neither example mentions workers.
-
-\subsection{Supplying missing evidence}
-
-The partition example uses the definitions and stability lemmas from the accompanying radix development. Here $d$ selects a bucket and $xs$ denotes the input. The local definition $ys$ names the result of the first pass.
-
-\begin{small}
-\begin{verbatim}
-variable (d : Nat -> Bool) (xs : List Nat)
-
-fill theorem twice ->
-    pass(d, pass(d, xs)) = pass(d, xs) {
-  let ys = pass(d, xs);
-  lo : lower(d, ys) equals lower(d, xs);
-  hi : upper(d, ys) equals upper(d, xs);
-  by rw [pass, lo, hi]; rfl
-} with {
-  lo = lowerStable(d, xs);
-  hi = upperStable(d, xs);
-}
-
-check twice
-\end{verbatim}
-\end{small}
-
-Reading through the closing brace gives the argument. The last two assignments tell Lean where to find the proofs. To inspect the draft alone, change \texttt{fill} to \texttt{plan} and omit the replacements and the audit.
-
 \end{document}
